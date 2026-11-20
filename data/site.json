@@ -1,0 +1,421 @@
+{
+  "base_url": "https://shuhaozhangyichen.github.io",
+  "updated": "2026-11-20",
+  "name": {
+    "en": "Shuhao Zhang",
+    "zh": "张书豪"
+  },
+  "email": "yichen12@mail.ustc.edu.cn",
+  "arxiv": "https://arxiv.org/a/zhang_s_18.html",
+  "orcid": "https://orcid.org/0009-0006-8212-4489",
+  "intro": {
+    "en": "I am a Ph.D. student in mathematics at the University of Science and Technology of China, advised by Leiye Xu and Song Shao. My research focuses on ergodic theory and topological dynamics, and their connections with combinatorial number theory and fractal geometry.",
+    "zh": "我是中国科学技术大学数学科学学院的博士研究生，导师是许雷叶教授和邵松教授。我的研究主要围绕拓扑动力系统与遍历理论，以及它们与组合数论、分形几何的交叉问题。"
+  },
+  "research_line": {
+    "en": "Ergodic theory & topological dynamics",
+    "zh": "遍历理论与拓扑动力系统"
+  },
+  "affiliation": {
+    "en": "University of Science and Technology of China",
+    "zh": "中国科学技术大学"
+  },
+  "department": {
+    "en": "School of Mathematical Sciences",
+    "zh": "数学科学学院"
+  },
+  "position_location": {
+    "en": "Ph.D. student · Hefei, China",
+    "zh": "博士研究生 · 中国合肥"
+  },
+  "research": [
+    {
+      "title": {
+        "en": "Independence & entropy",
+        "zh": "独立性与熵"
+      },
+      "description": {
+        "en": "Independence, sequence entropy, and mean sensitivity in topological and measure-theoretic dynamics; ergodicity of frame flows.",
+        "zh": "拓扑与测度动力系统中的独立性、序列熵和平均敏感性，以及框架流的遍历性。"
+      }
+    },
+    {
+      "title": {
+        "en": "Recurrence & averages",
+        "zh": "回复与遍历平均"
+      },
+      "description": {
+        "en": "Recurrence along Hardy-field sequences, Bohr obstructions, Khintchin averages, and orbit multiplicity.",
+        "zh": "Hardy 域序列的回复性质、Bohr 障碍、Khintchin 平均与轨道重数。"
+      }
+    },
+    {
+      "title": {
+        "en": "Combinatorics & fractals",
+        "zh": "组合与分形"
+      },
+      "description": {
+        "en": "Sumset configurations, combinatorial number theory, and fractal transference through continued fractions.",
+        "zh": "和集构形、组合数论，以及通过连分数建立的分形转移原理。"
+      }
+    }
+  ],
+  "papers": [
+    {
+      "title_html": "Fractal transference principles for subsets of <span class=\"math\">ℕ<sup>d</sup></span> of positive density",
+      "title": "Fractal transference principles for subsets of ℕd of positive density",
+      "title_url": "https://doi.org/10.1007/s00208-026-03589-0",
+      "authors_html": "Zhuowen Guo, Kangbo Ouyang, Jiahao Qiu, <strong>Shuhao Zhang</strong>",
+      "publication_html": {
+        "en": "<span class=\"journal\">Mathematische Annalen</span> <strong>396</strong>, <span>Article 49 (2026)</span>",
+        "zh": "<span class=\"journal\">Mathematische Annalen</span> <strong>396</strong>, <span>文章编号 49 (2026)</span>"
+      },
+      "status": "published",
+      "links": [
+        {
+          "href": "https://doi.org/10.1007/s00208-026-03589-0",
+          "label": "DOI",
+          "aria_label": "DOI"
+        },
+        {
+          "href": "https://arxiv.org/abs/2601.14418",
+          "label": "arXiv:2601.14418",
+          "aria_label": "arXiv:2601.14418"
+        },
+        {
+          "href": "https://arxiv.org/pdf/2601.14418",
+          "label": "PDF",
+          "aria_label": "PDF: arXiv 2601.14418"
+        }
+      ]
+    },
+    {
+      "title_html": "Uniformly positive entropy and mixing in minimal systems",
+      "title": "Uniformly positive entropy and mixing in minimal systems",
+      "title_url": "https://arxiv.org/abs/2611.24665",
+      "authors_html": "<strong>Shuhao Zhang</strong>, Xiaomin Zhou",
+      "publication_html": {
+        "en": "2026",
+        "zh": "2026"
+      },
+      "status": "preprint",
+      "links": [
+        {
+          "href": "https://arxiv.org/abs/2611.24665",
+          "label": "arXiv:2611.24665",
+          "aria_label": "arXiv:2611.24665"
+        },
+        {
+          "href": "https://arxiv.org/pdf/2611.24665",
+          "label": "PDF",
+          "aria_label": "PDF: arXiv 2611.24665"
+        }
+      ]
+    },
+    {
+      "title_html": "Pointwise convergence of bilinear ergodic averages for commuting transformations",
+      "title": "Pointwise convergence of bilinear ergodic averages for commuting transformations",
+      "title_url": "https://arxiv.org/abs/2610.26388",
+      "authors_html": "Zhuowen Guo, Rongzhong Xiao, <strong>Shuhao Zhang</strong>",
+      "publication_html": {
+        "en": "2026",
+        "zh": "2026"
+      },
+      "status": "preprint",
+      "links": [
+        {
+          "href": "https://arxiv.org/abs/2610.26388",
+          "label": "arXiv:2610.26388",
+          "aria_label": "arXiv:2610.26388"
+        },
+        {
+          "href": "https://arxiv.org/pdf/2610.26388",
+          "label": "PDF",
+          "aria_label": "PDF: arXiv 2610.26388"
+        }
+      ]
+    },
+    {
+      "title_html": "Pinching and Tensorial Rigidity for Ergodicity of Frame Flows",
+      "title": "Pinching and Tensorial Rigidity for Ergodicity of Frame Flows",
+      "title_url": "https://arxiv.org/abs/2608.09600",
+      "authors_html": "<a href=\"https://hengz1231.github.io/zhanghengmath/\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Heng Zhang · 张恒\">Heng Zhang</a>, <strong>Shuhao Zhang</strong>",
+      "publication_html": {
+        "en": "2026",
+        "zh": "2026"
+      },
+      "status": "preprint",
+      "links": [
+        {
+          "href": "https://arxiv.org/abs/2608.09600",
+          "label": "arXiv:2608.09600",
+          "aria_label": "arXiv:2608.09600"
+        },
+        {
+          "href": "https://arxiv.org/pdf/2608.09600",
+          "label": "PDF",
+          "aria_label": "PDF: arXiv 2608.09600"
+        }
+      ]
+    },
+    {
+      "title_html": "A three-dimensional corner configuration involving the Omega function",
+      "title": "A three-dimensional corner configuration involving the Omega function",
+      "title_url": "https://arxiv.org/abs/2608.07278",
+      "authors_html": "Zhuowen Guo, Rongzhong Xiao, <strong>Shuhao Zhang</strong>",
+      "publication_html": {
+        "en": "2026",
+        "zh": "2026"
+      },
+      "status": "preprint",
+      "links": [
+        {
+          "href": "https://arxiv.org/abs/2608.07278",
+          "label": "arXiv:2608.07278",
+          "aria_label": "arXiv:2608.07278"
+        },
+        {
+          "href": "https://arxiv.org/pdf/2608.07278",
+          "label": "PDF",
+          "aria_label": "PDF: arXiv 2608.07278"
+        }
+      ]
+    },
+    {
+      "title_html": "An affirmative answer to Owings's sumset question",
+      "title": "An affirmative answer to Owings's sumset question",
+      "title_url": "https://arxiv.org/abs/2607.17333",
+      "authors_html": "<a href=\"https://faculty.ustc.edu.cn/huangwen1/en/index.htm\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Wen Huang · 黄文\">Wen Huang</a>, Zhengxing Lian, Song Shao, Rongzhong Xiao, Leiye Xu, <strong>Shuhao Zhang</strong>",
+      "publication_html": {
+        "en": "2026",
+        "zh": "2026"
+      },
+      "status": "preprint",
+      "links": [
+        {
+          "href": "https://arxiv.org/abs/2607.17333",
+          "label": "arXiv:2607.17333",
+          "aria_label": "arXiv:2607.17333"
+        },
+        {
+          "href": "https://arxiv.org/pdf/2607.17333",
+          "label": "PDF",
+          "aria_label": "PDF: arXiv 2607.17333"
+        }
+      ]
+    },
+    {
+      "title_html": "Positive Rokhlin Entropy Implies Infinite <span class=\"math\">L<sup>1</sup></span>-Orbit Multiplicity: A Negative Answer to Thouvenot's Question",
+      "title": "Positive Rokhlin Entropy Implies Infinite L1-Orbit Multiplicity: A Negative Answer to Thouvenot's Question",
+      "title_url": "https://arxiv.org/abs/2607.11549",
+      "authors_html": "Zongrui Hu, Leiye Xu, <strong>Shuhao Zhang</strong>",
+      "publication_html": {
+        "en": "2026",
+        "zh": "2026"
+      },
+      "status": "preprint",
+      "links": [
+        {
+          "href": "https://arxiv.org/abs/2607.11549",
+          "label": "arXiv:2607.11549",
+          "aria_label": "arXiv:2607.11549"
+        },
+        {
+          "href": "https://arxiv.org/pdf/2607.11549",
+          "label": "PDF",
+          "aria_label": "PDF: arXiv 2607.11549"
+        }
+      ]
+    },
+    {
+      "title_html": "Perturbed Polynomial Powers and Bourgain Entropy Obstructions for Khintchin Averages",
+      "title": "Perturbed Polynomial Powers and Bourgain Entropy Obstructions for Khintchin Averages",
+      "title_url": "https://arxiv.org/abs/2606.18041",
+      "authors_html": "Zhuowen Guo, <strong>Shuhao Zhang</strong>",
+      "publication_html": {
+        "en": "2026",
+        "zh": "2026"
+      },
+      "status": "preprint",
+      "links": [
+        {
+          "href": "https://arxiv.org/abs/2606.18041",
+          "label": "arXiv:2606.18041",
+          "aria_label": "arXiv:2606.18041"
+        },
+        {
+          "href": "https://arxiv.org/pdf/2606.18041",
+          "label": "PDF",
+          "aria_label": "PDF: arXiv 2606.18041"
+        }
+      ]
+    },
+    {
+      "title_html": "Bohr obstructions to recurrence along Hardy-field sequences",
+      "title": "Bohr obstructions to recurrence along Hardy-field sequences",
+      "title_url": "https://arxiv.org/abs/2605.17529",
+      "authors_html": "Kangbo Ouyang, Saúl Rodríguez-Martín, Leiye Xu, <strong>Shuhao Zhang</strong>",
+      "publication_html": {
+        "en": "2026",
+        "zh": "2026"
+      },
+      "status": "preprint",
+      "links": [
+        {
+          "href": "https://arxiv.org/abs/2605.17529",
+          "label": "arXiv:2605.17529",
+          "aria_label": "arXiv:2605.17529"
+        },
+        {
+          "href": "https://arxiv.org/pdf/2605.17529",
+          "label": "PDF",
+          "aria_label": "PDF: arXiv 2605.17529"
+        }
+      ]
+    },
+    {
+      "title_html": "Independence and mean sensitivity in minimal systems under group actions",
+      "title": "Independence and mean sensitivity in minimal systems under group actions",
+      "title_url": "https://arxiv.org/abs/2501.15622",
+      "authors_html": "<a href=\"https://chunlinliumath.github.io/\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Chunlin Liu · 刘春麟\">Chunlin Liu</a>, Leiye Xu, <strong>Shuhao Zhang</strong>",
+      "publication_html": {
+        "en": "2025",
+        "zh": "2025"
+      },
+      "status": "preprint",
+      "links": [
+        {
+          "href": "https://arxiv.org/abs/2501.15622",
+          "label": "arXiv:2501.15622",
+          "aria_label": "arXiv:2501.15622"
+        },
+        {
+          "href": "https://arxiv.org/pdf/2501.15622",
+          "label": "PDF",
+          "aria_label": "PDF: arXiv 2501.15622"
+        }
+      ]
+    },
+    {
+      "title_html": "Independence, sequence entropy and mean sensitivity for invariant measures",
+      "title": "Independence, sequence entropy and mean sensitivity for invariant measures",
+      "title_url": "https://arxiv.org/abs/2501.08069",
+      "authors_html": "<a href=\"https://chunlinliumath.github.io/\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Chunlin Liu · 刘春麟\">Chunlin Liu</a>, Leiye Xu, <strong>Shuhao Zhang</strong>",
+      "publication_html": {
+        "en": "2025",
+        "zh": "2025"
+      },
+      "status": "preprint",
+      "links": [
+        {
+          "href": "https://arxiv.org/abs/2501.08069",
+          "label": "arXiv:2501.08069",
+          "aria_label": "arXiv:2501.08069"
+        },
+        {
+          "href": "https://arxiv.org/pdf/2501.08069",
+          "label": "PDF",
+          "aria_label": "PDF: arXiv 2501.08069"
+        }
+      ]
+    }
+  ],
+  "talks": [
+    {
+      "date": "2026-09-19",
+      "title_html": "Universal and Simultaneous Fractal Transference for Subsets of <span class=\"math\">ℕ<sup>d</sup></span> via Continued Fractions",
+      "title": "Universal and Simultaneous Fractal Transference for Subsets of ℕd via Continued Fractions",
+      "venue": {
+        "en": "Tianyuan Mathematical Center in Southeast China · Xiamen University",
+        "zh": "国家天元数学东南中心 · 厦门大学"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "title_html": "Universal and simultaneous fractal transference for subsets of <span class=\"math\">ℕ<sup>d</sup></span> via continued fractions",
+      "title": "Universal and simultaneous fractal transference for subsets of ℕd via continued fractions",
+      "venue": {
+        "en": "Young Researchers Workshop on Dynamical Systems and Ergodic Theory · Dalian · 40-minute talk",
+        "zh": "动力系统及遍历论青年研讨会 · 大连 · 40 分钟报告"
+      }
+    },
+    {
+      "date": "2026-01-22",
+      "title_html": "Fractal transference principles for continued fractions: from Nakajima–Takahasi in <span class=\"math\">ℕ</span> to <span class=\"math\">ℕ<sup>d</sup></span>",
+      "title": "Fractal transference principles for continued fractions: from Nakajima–Takahasi in ℕ to ℕd",
+      "venue": {
+        "en": "Workshop on Topological Dynamics and Ergodic Theory · Shantou University · 3-hour short course",
+        "zh": "拓扑动力系统与遍历理论研讨班 · 汕头大学 · 3 小时短课程"
+      }
+    },
+    {
+      "date": "2025-06-14",
+      "title_html": "Independence and Mean Sensitivity: Topological and Measurable Perspectives in Dynamical Systems",
+      "title": "Independence and Mean Sensitivity: Topological and Measurable Perspectives in Dynamical Systems",
+      "venue": {
+        "en": "Young Researchers Workshop on Dynamical Systems · USTC · 30-minute talk",
+        "zh": "动力系统青年研讨会 · 中国科学技术大学 · 30 分钟报告"
+      }
+    },
+    {
+      "date": "2025-01-16",
+      "title_html": "Independence and Sensitivity in Topological and Measure-Theoretic Dynamical Systems",
+      "title": "Independence and Sensitivity in Topological and Measure-Theoretic Dynamical Systems",
+      "venue": {
+        "en": "Workshop on Topological Dynamics and Ergodic Theory · Shantou University · 3-hour short course",
+        "zh": "拓扑动力系统与遍历理论研讨班 · 汕头大学 · 3 小时短课程"
+      }
+    }
+  ],
+  "education": [
+    {
+      "dates": {
+        "en": "2022 – present",
+        "zh": "2022 年至今"
+      },
+      "institution": {
+        "en": "University of Science and Technology of China",
+        "zh": "中国科学技术大学"
+      },
+      "details": [
+        {
+          "en": "Integrated master's–doctoral program in pure mathematics",
+          "zh": "基础数学 · 硕博连读"
+        },
+        {
+          "en": "Advisors: Leiye Xu and Song Shao",
+          "zh": "导师：许雷叶、邵松"
+        }
+      ]
+    },
+    {
+      "dates": {
+        "en": "2018 – 2022",
+        "zh": "2018 – 2022"
+      },
+      "institution": {
+        "en": "Taiyuan University of Technology",
+        "zh": "太原理工大学"
+      },
+      "details": [
+        {
+          "en": "Bachelor's degree in Mechanical Design, Manufacturing and Automation",
+          "zh": "机械设计制造及其自动化 · 本科"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": {
+        "en": "Math Translations",
+        "zh": "数译 · Math Translations"
+      },
+      "href": "https://mathtranslations.org/",
+      "description": {
+        "en": "Chinese translations of mathematical books, lecture notes, and a shared terminology glossary.",
+        "zh": "数学书籍的中文译本、课程讲义与中英术语表。"
+      }
+    }
+  ]
+}
