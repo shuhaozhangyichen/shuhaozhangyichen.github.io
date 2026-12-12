@@ -1,0 +1,39 @@
+$ lake env lean checks/ErgodicReductionAxioms.lean
+LinearPointwiseFull.fullPointwiseStatement_of_standard_ergodic_bounded_real.{u_1} {X : Type u_1} [MeasurableSpace X]
+  (hcore :
+    ∀ (Y : Type) [inst : MeasurableSpace Y] [StandardBorelSpace Y],
+      LinearPointwiseFull.ErgodicBoundedRealPointwiseStatement Y) :
+  LinearPointwiseFull.FullPointwiseStatement X
+LinearPointwiseFull.fullPointwiseStatement_of_standard_ergodic_distinct_bounded_real.{u_1} {X : Type u_1}
+  [MeasurableSpace X]
+  (hcore :
+    ∀ (Y : Type) [inst : MeasurableSpace Y] [StandardBorelSpace Y],
+      LinearPointwiseFull.ErgodicDistinctBoundedRealPointwiseStatement Y) :
+  LinearPointwiseFull.FullPointwiseStatement X
+'LinearPointwiseFull.measurable_integerIterate' depends on axioms: [Quot.sound]
+'LinearPointwiseFull.measurable_multipleAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.measurable_realMultipleAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.measurableSet_multipleAverage_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.measurableSet_realMultipleAverage_converges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.convergesAE_kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.realConvergesAE_kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.convergesAE_of_kernel_barycentre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.realConvergesAE_of_kernel_barycentre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ergodicBoundedRealPointwiseStatement_of_distinct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.boundedRealPointwiseStatement_of_ergodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearPointwiseFull.Published.varadarajan_ergodic_decomposition]
+'LinearPointwiseFull.fullPointwiseStatement_of_standard_ergodic_bounded_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearPointwiseFull.Published.varadarajan_ergodic_decomposition]
+'LinearPointwiseFull.fullPointwiseStatement_of_standard_ergodic_distinct_bounded_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearPointwiseFull.Published.varadarajan_ergodic_decomposition]
+Exit status: 0

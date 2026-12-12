@@ -1,0 +1,31 @@
+$ lake env lean checks/RealReductionAxioms.lean
+LinearPointwiseFull.fullPointwiseStatement_of_real_inputs.{u_1} {X : Type u_1} [MeasurableSpace X]
+  (hreal : LinearPointwiseFull.FullRealPointwiseStatement X) : LinearPointwiseFull.FullPointwiseStatement X
+LinearPointwiseFull.fullPointwiseStatement_of_bounded_real_inputs.{u_1} {X : Type u_1} [MeasurableSpace X]
+  (hreal : LinearPointwiseFull.BoundedRealPointwiseStatement X) : LinearPointwiseFull.FullPointwiseStatement X
+LinearPointwiseFull.fullPointwiseStatement_of_standard_bounded_real.{u_1} {X : Type u_1} [MeasurableSpace X]
+  (hreal :
+    ∀ (Y : Type) [inst : MeasurableSpace Y] [StandardBorelSpace Y],
+      LinearPointwiseFull.BoundedRealPointwiseStatement Y) :
+  LinearPointwiseFull.FullPointwiseStatement X
+'LinearPointwiseFull.ofReal_realMultipleAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.realConvergesAE_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.complex_eq_sum_realComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.norm_realComponent_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.measurable_realInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.memLp_realInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.norm_realInputs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.complex_product_realExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.multipleAverage_realExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.multipleAverage_realExpansion_ae_all_lengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.convergesAE_of_realInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.fullPointwiseStatement_of_real_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.fullPointwiseStatement_of_bounded_real_inputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.fullPointwiseStatement_of_standard_bounded_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Exit status: 0

@@ -1,0 +1,40 @@
+$ /workspace/scratch/e7c59ff94a71/formal-work/lean-4.35.0-linux/bin/lake env lean checks/measurable_spectral_projection_check.lean
+LinearPointwiseFull.MeasurableSpectralProjection.measurable_spectralProjection_of_entries.{u_1, u_2} {ι : Type u_1}
+  [Fintype ι] [DecidableEq ι] {X : Type u_2} [MeasurableSpace X] (A : X → Matrix ι ι ℂ)
+  (hA : ∀ (i j : ι), Measurable fun x => A x i j) (hHerm : ∀ (x : X), (A x).IsHermitian) (c : ℝ) :
+  Measurable fun x => spectralProjection c (A x)
+LinearPointwiseFull.MeasurableSpectralProjection.exists_measurable_spectral_truncation.{u_1, u_2} {ι : Type u_1}
+  [Fintype ι] [DecidableEq ι] {X : Type u_2} [MeasurableSpace X] {m r : ℕ} (hm : 0 < m) (hr : 0 < r)
+  (A : X → Matrix ι ι ℂ) (hA : ∀ (i j : ι), Measurable fun x => A x i j) (hpos : ∀ (x : X), (A x).PosSemidef)
+  (htrace : ∀ (x : X), (A x).trace.re ≤ ↑m) :
+  ∃ P,
+    Measurable P ∧
+      ∀ (x : X),
+        (P x).IsHermitian ∧
+          P x * P x = P x ∧
+            (P x).rank ≤ r ∧
+              Commute (P x) (A x) ∧
+                ((1 - P x) * A x * (1 - P x)).PosSemidef ∧ ((↑m / ↑r) • 1 - (1 - P x) * A x * (1 - P x)).PosSemidef
+LinearPointwiseFull.MeasurableSpectralProjection.finite_gram_spectral_residual_bound {m r : ℕ} (hm : 0 < m) (hr : 0 < r)
+  (A B : Matrix (Fin m) (Fin m) ℂ) (hA : A.IsHermitian) (hB : B.PosSemidef) (hdiag : ∀ (i : Fin m), (B i i).re ≤ 1) :
+  (spectralResidual (↑m / ↑r) A * B).trace.re / ↑m ^ 2 ≤ 1 / ↑r
+'LinearPointwiseFull.MeasurableSpectralProjection.measurable_spectralProjection_of_entries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.MeasurableSpectralProjection.spectralProjection_idempotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.MeasurableSpectralProjection.rank_spectralProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.MeasurableSpectralProjection.spectralResidual_bound_posSemidef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.MeasurableSpectralProjection.exists_measurable_spectral_truncation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.MeasurableSpectralProjection.finite_gram_spectral_residual_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+exit_code=0

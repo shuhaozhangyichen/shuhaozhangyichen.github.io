@@ -1,0 +1,16 @@
+import LinearPointwiseFull.AverageAlgebra
+
+#print axioms LinearPointwiseFull.measurable_groupedInputs
+#print axioms LinearPointwiseFull.memLp_groupedInputs
+#print axioms LinearPointwiseFull.multipleAverage_groupedInputs
+#print axioms LinearPointwiseFull.multipleAverage_groupedInputs_of_factorization
+#print axioms LinearPointwiseFull.convergesAE_groupedInputs_iff
+#print axioms LinearPointwiseFull.exists_distinct_slopes_grouping
+#print axioms LinearPointwiseFull.measurable_zeroSlopeFactor
+#print axioms LinearPointwiseFull.memLp_zeroSlopeFactor
+#print axioms LinearPointwiseFull.multipleAverage_remove_zero_slopes
+#print axioms LinearPointwiseFull.convergesAE_of_remove_zero_slopes
+#print axioms LinearPointwiseFull.tendsto_multipleAverage_empty
+#print axioms LinearPointwiseFull.convergesAE_empty
+#print axioms LinearPointwiseFull.exists_reduced_slopes
+#print axioms LinearPointwiseFull.convergesAE_of_distinct_nonzero_slopes

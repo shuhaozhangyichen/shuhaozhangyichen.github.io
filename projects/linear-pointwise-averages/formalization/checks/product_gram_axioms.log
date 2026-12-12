@@ -1,0 +1,47 @@
+$ lake env lean checks/ProductGramAxioms.lean
+LinearPointwiseFull.ProductGram.integral_productAverage_sq_eq_trace.{u_1, u_2} {X : Type u_1} {Y : Type u_2}
+  [MeasurableSpace X] [MeasurableSpace Y] {μ : MeasureTheory.Measure X} {ν : MeasureTheory.Measure Y} {m : ℕ}
+  [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν] (u : Fin m → X → ℝ) (v : Fin m → Y → ℝ)
+  (hu : ∀ (i : Fin m), MeasureTheory.MemLp (u i) 2 μ) (hv : ∀ (i : Fin m), MeasureTheory.MemLp (v i) 2 ν) :
+  ∫ (z : X × Y), LinearPointwiseFull.ProductGram.productAverage u v z ^ 2 ∂μ.prod ν =
+    (↑m ^ 2)⁻¹ * (LinearPointwiseFull.ProductGram.realGram μ u * LinearPointwiseFull.ProductGram.realGram ν v).trace
+LinearPointwiseFull.ProductGram.weighted_productAverage_le_sqrt_div.{u_1, u_2} {X : Type u_1} {Y : Type u_2}
+  [MeasurableSpace X] [MeasurableSpace Y] {μ : MeasureTheory.Measure X} {ν : MeasureTheory.Measure Y} {m : ℕ}
+  [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν] (u : Fin m → X → ℝ) (v : Fin m → Y → ℝ)
+  (hu : ∀ (i : Fin m), MeasureTheory.MemLp (u i) 2 μ) (hv : ∀ (i : Fin m), MeasureTheory.MemLp (v i) 2 ν)
+  {ρ : X × Y → ℝ} (hρ : MeasureTheory.AEStronglyMeasurable ρ (μ.prod ν))
+  (hrange : ∀ᵐ (z : X × Y) ∂μ.prod ν, 0 ≤ ρ z ∧ ρ z ≤ 1) {p r : ℝ} (hmass : ∫ (z : X × Y), ρ z ∂μ.prod ν = p)
+  (htrace :
+    (↑m ^ 2)⁻¹ * (LinearPointwiseFull.ProductGram.realGram μ u * LinearPointwiseFull.ProductGram.realGram ν v).trace ≤
+      1 / r) :
+  |∫ (z : X × Y), ρ z * LinearPointwiseFull.ProductGram.productAverage u v z ∂μ.prod ν| ≤ √(p / r)
+'LinearPointwiseFull.ProductGram.realGram_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ProductGram.productAverage_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ProductGram.integrable_gram_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ProductGram.integrable_tensor_gram_entry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ProductGram.integrable_productAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ProductGram.integrable_productAverage_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ProductGram.memLp_productAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ProductGram.integral_tensor_gram_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ProductGram.integral_productAverage_sq_eq_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ProductGram.integral_productAverage_sq_eq_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ProductGram.abs_integral_mul_le_sqrt_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ProductGram.memLp_weight_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ProductGram.abs_integral_weight_mul_le_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ProductGram.abs_integral_weight_mul_le_sqrt_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ProductGram.weighted_productAverage_le_sqrt_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Exit status: 0

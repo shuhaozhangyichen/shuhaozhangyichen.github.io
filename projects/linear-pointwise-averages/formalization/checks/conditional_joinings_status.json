@@ -1,0 +1,29 @@
+{
+  "module": "LinearPointwiseFull/ConditionalJoinings.lean",
+  "main_theorem_claimed": false,
+  "steps": [
+    {
+      "command": [
+        "lake",
+        "build",
+        "LinearPointwiseFull.ConditionalJoinings"
+      ],
+      "exit_code": 0,
+      "log": "checks/conditional_joinings_build.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "checks/ConditionalJoiningsCheck.lean"
+      ],
+      "exit_code": 0,
+      "log": "checks/conditional_joinings_axioms.log"
+    }
+  ],
+  "checked_theorems": 38,
+  "unexpected_axioms": {},
+  "source_sha256": "2990867087d56a36bf0d737c2d34c0a67a5b5ed19c5e35055fde3e46c344af3b",
+  "status": "verified_partial_module"
+}

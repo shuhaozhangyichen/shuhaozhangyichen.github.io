@@ -1,0 +1,87 @@
+module
+
+public import LinearPointwiseFull.MainStatement
+public import LinearPointwiseFull.Reductions
+public import LinearPointwiseFull.SignedPowers
+public import LinearPointwiseFull.BilinearInput
+public import LinearPointwiseFull.ExtremalClosure
+public import LinearPointwiseFull.GramEstimate
+public import LinearPointwiseFull.BoundedRepresentatives
+public import LinearPointwiseFull.AverageAlgebra
+public import LinearPointwiseFull.OrbitFactor
+public import LinearPointwiseFull.ConditionalJoinings
+public import LinearPointwiseFull.MeasurableSpectralProjection
+public import LinearPointwiseFull.ExternalPublished
+public import LinearPointwiseFull.QuantitativeClipping
+public import LinearPointwiseFull.RealReduction
+public import LinearPointwiseFull.SpectralFamily
+public import LinearPointwiseFull.SelectedSampling
+
+public import LinearPointwiseFull.ConditionalBessel
+public import LinearPointwiseFull.ConditionalBesselTransfer
+public import LinearPointwiseFull.RealSpectralFamily
+public import LinearPointwiseFull.ConditionalSpectralFamily
+public import LinearPointwiseFull.ProductGram
+public import LinearPointwiseFull.ErgodicReduction
+
+public import LinearPointwiseFull.ConditionalBesselDynamics
+
+public import LinearPointwiseFull.ConditionalCorrelation
+public import LinearPointwiseFull.ConditionalGramSchmidt
+public import LinearPointwiseFull.ConditionalRankAlgebra
+public import LinearPointwiseFull.ConditionalRankStability
+public import LinearPointwiseFull.ConditionalRankTest
+public import LinearPointwiseFull.ConditionalSquareTransfer
+public import LinearPointwiseFull.DifferencedRank
+public import LinearPointwiseFull.FilledJoining
+public import LinearPointwiseFull.FlowAverages
+public import LinearPointwiseFull.HostJoining
+public import LinearPointwiseFull.JoiningDisintegration
+public import LinearPointwiseFull.KernelBesselClosure
+public import LinearPointwiseFull.KernelObservationDynamics
+public import LinearPointwiseFull.KernelSquare
+public import LinearPointwiseFull.MixingCorrelationAverage
+public import LinearPointwiseFull.PublishedSpectral
+public import LinearPointwiseFull.RankBessel
+public import LinearPointwiseFull.RankDifferencing
+public import LinearPointwiseFull.SelectedBoundary
+public import LinearPointwiseFull.SelectedExtension
+public import LinearPointwiseFull.SelectedLaw
+public import LinearPointwiseFull.SelectedLength
+public import LinearPointwiseFull.SelectedMarginals
+public import LinearPointwiseFull.SelectedMeasures
+public import LinearPointwiseFull.SelectedTensor
+public import LinearPointwiseFull.SharedObservation
+public import LinearPointwiseFull.SpectralModel
+public import LinearPointwiseFull.SpectralSquareSingular
+public import LinearPointwiseFull.SquarePairwise
+public import LinearPointwiseFull.TimeShiftAveraging
+public import LinearPointwiseFull.WeakMixingIdentification
+
+public import LinearPointwiseFull.CenteredKernelInputs
+public import LinearPointwiseFull.ComplexSpectralSquare
+public import LinearPointwiseFull.ConditionalClipping
+public import LinearPointwiseFull.CyclicOrthogonality
+public import LinearPointwiseFull.CyclicSpectral
+public import LinearPointwiseFull.DifferencingSlopes
+public import LinearPointwiseFull.ErgodicConditionalSpectral
+public import LinearPointwiseFull.FlowMean
+public import LinearPointwiseFull.ObservationAverages
+public import LinearPointwiseFull.ObservationInductionStep
+public import LinearPointwiseFull.ObservationSystem
+public import LinearPointwiseFull.PolynomialRank
+public import LinearPointwiseFull.QuadraticLimit
+public import LinearPointwiseFull.RadonNikodymTruncation
+public import LinearPointwiseFull.RankTestFamily
+public import LinearPointwiseFull.RealPartBessel
+public import LinearPointwiseFull.RepeatedObservationRank
+public import LinearPointwiseFull.SpectralDecomposition
+
+public section
+
+/-!
+The imported modules are the currently checked part of an unfinished project.
+Neither `mainTheorem` nor `weakMixingLimit` has been proved or declared here.
+Run `python3 tools/verify_full.py`; the full certificate check must fail until
+both exact targets have genuine proofs with audited axiom dependencies.
+-/

@@ -1,0 +1,29 @@
+{
+  "checked_at_utc": "2026-12-11T22:28:06.307855+00:00",
+  "status": "environment_ready_and_two_transformation_input_replayed",
+  "main_theorem_formalized": false,
+  "public_release_performed": false,
+  "lean_version": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "twocommuting_commit": "2c01a4079a79bf59dd7c32906d2544c63aef011e",
+  "upstream_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "remaining_disk_bytes": 3244716032,
+  "record_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lakefile.toml": "f67daffe1ec5c9e55d5bcb474d4df21ee964dfa524eb5b8d211e54be160d6bef",
+    "lake-manifest.json": "f9b92c24cf3494c7bb4764deeafd091dbb24a4cbb9bb87d3a6c4dacf06d95b09",
+    "checks/dependency_setup.log": "fdaa82c48a390df56a1c57c7366f93bb63adc1a5059f3a391abc85340337a9c5",
+    "checks/toolchain_and_pins.log": "ef83b1fd9e2a4f315e667147280cdcf803fa1cd693baeebb18e0186462da28cd",
+    "checks/mainstatement_cache.log": "f97d96fcdbdf947a3960af8e38d24353758835f6fb4b948c9ab1a417eb7ee33a",
+    "checks/mainstatement_initial_compile.log": "53db9813b2920884f9bcaabcccfd18962770b64a028489f9508f892d8bb7712e",
+    "checks/full_mathlib_cache.log": "bc4701764f569b7fe40bbb6237c86fa2fc81ad833b6ca78900c54bccf5190c8e",
+    "checks/twocommuting_build.log": "56e0f08dcd04dc308e55540aae937540421e3843b4ae64401fd4902e9f8dbbf0",
+    "checks/UpstreamAxiomCheck.lean": "4b60d05433c6707a7e6e2f775960d2fbde4c6f68a65bb2f981488dd41b477a22",
+    "checks/twocommuting_axioms.log": "c4b97dc4451f7785f96ca8017154425cc4e4652edb0c61537c9c0d27948d852a"
+  }
+}

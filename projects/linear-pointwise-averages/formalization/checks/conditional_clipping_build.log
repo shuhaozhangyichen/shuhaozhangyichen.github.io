@@ -1,0 +1,81 @@
+ℹ [3434/3533] Replayed LinearPointwiseFull.RealSpectralFamily
+info: LinearPointwiseFull/RealSpectralFamily.lean:585:0: 'LinearPointwiseFull.RealSpectralFamily.measurable_spectralProjection_of_entries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/RealSpectralFamily.lean:586:0: 'LinearPointwiseFull.RealSpectralFamily.finrank_span_spectralPart_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/RealSpectralFamily.lean:587:0: 'LinearPointwiseFull.RealSpectralFamily.spectralPart_eq_starProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/RealSpectralFamily.lean:588:0: 'LinearPointwiseFull.RealSpectralFamily.spectral_family_residual_trace_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/RealSpectralFamily.lean:589:0: 'LinearPointwiseFull.RealSpectralFamily.measurable_spectralRepresentative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3652/3749] Replayed LinearPointwiseFull.ConditionalSpectralFamily
+info: LinearPointwiseFull/ConditionalSpectralFamily.lean:198:0: 'LinearPointwiseFull.ConditionalSpectralFamily.kernelGram_eq_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/ConditionalSpectralFamily.lean:199:0: 'LinearPointwiseFull.ConditionalSpectralFamily.measurable_kernelSpectralProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/ConditionalSpectralFamily.lean:200:0: 'LinearPointwiseFull.ConditionalSpectralFamily.transform_kernelVector_ae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/ConditionalSpectralFamily.lean:201:0: 'LinearPointwiseFull.ConditionalSpectralFamily.conditionalSpectralRepresentative_ae_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/ConditionalSpectralFamily.lean:202:0: 'LinearPointwiseFull.ConditionalSpectralFamily.conditionalSpectralRepresentative_toLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/ConditionalSpectralFamily.lean:203:0: 'LinearPointwiseFull.ConditionalSpectralFamily.conditionalSpectralRepresentative_toLp_norm_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3669/3749] Replayed LinearPointwiseFull.ConditionalGramSchmidt
+warning: LinearPointwiseFull/ConditionalGramSchmidt.lean:177:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/ConditionalGramSchmidt.lean:244:25: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LinearPointwiseFull/ConditionalGramSchmidt.lean:268:10: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integral_finset_̵s̵S̲um
+ℹ [3748/3749] Replayed LinearPointwiseFull.QuantitativeClipping
+info: LinearPointwiseFull/QuantitativeClipping.lean:310:0: 'LinearPointwiseFull.QuantitativeClipping.abs_sub_clip_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LinearPointwiseFull/QuantitativeClipping.lean:311:0: 'LinearPointwiseFull.QuantitativeClipping.approximationDegree_sqrt_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/QuantitativeClipping.lean:312:0: 'LinearPointwiseFull.QuantitativeClipping.tendsto_log_monomial_count_div_log' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/QuantitativeClipping.lean:313:0: 'LinearPointwiseFull.QuantitativeClipping.eventually_monomial_count_le_rpow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/QuantitativeClipping.lean:314:0: 'LinearPointwiseFull.QuantitativeClipping.exists_subpolynomial_clipping_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearPointwiseFull.Published.jackson_lipschitz_polynomial]
+⚠ [3749/3749] Built LinearPointwiseFull.ConditionalClipping (4.0s)
+warning: LinearPointwiseFull/ConditionalClipping.lean:39:31: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: LinearPointwiseFull/ConditionalClipping.lean:50:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalClipping.abs_le_of_mem_goodSet`:
+  [MeasurableSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Build completed successfully (3749 jobs).

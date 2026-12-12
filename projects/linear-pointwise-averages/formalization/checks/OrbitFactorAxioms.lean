@@ -1,0 +1,21 @@
+import LinearPointwiseFull.OrbitFactor
+
+#check LinearPointwiseFull.fullPointwiseStatement_of_standardBorel
+
+#print axioms LinearPointwiseFull.orbitSpace_standardBorel
+#print axioms LinearPointwiseFull.orbitMeasure_isProbability
+#print axioms LinearPointwiseFull.measurable_orbitName
+#print axioms LinearPointwiseFull.measurePreserving_orbitName
+#print axioms LinearPointwiseFull.orbitName_semiconj
+#print axioms LinearPointwiseFull.measurePreserving_orbitShift
+#print axioms LinearPointwiseFull.integerIterate_semiconj
+#print axioms LinearPointwiseFull.multipleAverage_pullback
+#print axioms LinearPointwiseFull.convergesAE_pullback
+#print axioms LinearPointwiseFull.orbitName_integerIterate
+#print axioms LinearPointwiseFull.measurable_orbitCoordinate
+#print axioms LinearPointwiseFull.orbitCoordinate_comp_orbitName
+#print axioms LinearPointwiseFull.memLp_orbitCoordinate
+#print axioms LinearPointwiseFull.multipleAverage_orbitName
+#print axioms LinearPointwiseFull.convergesAE_of_orbitFactor
+#print axioms LinearPointwiseFull.fullPointwiseStatement_of_orbitSpaces
+#print axioms LinearPointwiseFull.fullPointwiseStatement_of_standardBorel

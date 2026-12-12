@@ -1,0 +1,119 @@
+$ /workspace/scratch/e7c59ff94a71/formal-work/lean-4.35.0-linux/bin/lake build LinearPointwiseFull.ConditionalSpectralFamily
+ℹ [3434/3496] Replayed LinearPointwiseFull.RealSpectralFamily
+info: LinearPointwiseFull/RealSpectralFamily.lean:585:0: 'LinearPointwiseFull.RealSpectralFamily.measurable_spectralProjection_of_entries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/RealSpectralFamily.lean:586:0: 'LinearPointwiseFull.RealSpectralFamily.finrank_span_spectralPart_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/RealSpectralFamily.lean:587:0: 'LinearPointwiseFull.RealSpectralFamily.spectralPart_eq_starProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/RealSpectralFamily.lean:588:0: 'LinearPointwiseFull.RealSpectralFamily.spectral_family_residual_trace_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/RealSpectralFamily.lean:589:0: 'LinearPointwiseFull.RealSpectralFamily.measurable_spectralRepresentative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3652/3652] Built LinearPointwiseFull.ConditionalSpectralFamily (4.3s)
+info: LinearPointwiseFull/ConditionalSpectralFamily.lean:198:0: 'LinearPointwiseFull.ConditionalSpectralFamily.kernelGram_eq_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/ConditionalSpectralFamily.lean:199:0: 'LinearPointwiseFull.ConditionalSpectralFamily.measurable_kernelSpectralProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/ConditionalSpectralFamily.lean:200:0: 'LinearPointwiseFull.ConditionalSpectralFamily.transform_kernelVector_ae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/ConditionalSpectralFamily.lean:201:0: 'LinearPointwiseFull.ConditionalSpectralFamily.conditionalSpectralRepresentative_ae_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/ConditionalSpectralFamily.lean:202:0: 'LinearPointwiseFull.ConditionalSpectralFamily.conditionalSpectralRepresentative_toLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/ConditionalSpectralFamily.lean:203:0: 'LinearPointwiseFull.ConditionalSpectralFamily.conditionalSpectralRepresentative_toLp_norm_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3652 jobs).
+
+exit_code=0
+
+$ /workspace/scratch/e7c59ff94a71/formal-work/lean-4.35.0-linux/bin/lake env lean checks/conditional_spectral_family_check.lean
+LinearPointwiseFull.ConditionalSpectralFamily.kernelGram_eq_gram.{u_1, u_2, u_3} {X : Type u_1} {Z : Type u_2}
+  {ι : Type u_3} [MeasurableSpace X] [MeasurableSpace Z] (κ : Kernel Z X) [IsMarkovKernel κ] (u : ι → X → ℝ)
+  (hu : ∀ (i : ι), Measurable (u i)) (hb : ∀ (i : ι) (x : X), ‖u i x‖ ≤ 1) (z : Z) :
+  kernelGram κ u z = Matrix.gram ℝ (kernelVector κ u hu hb z)
+LinearPointwiseFull.ConditionalSpectralFamily.transform_kernelVector_ae.{u_1, u_2, u_3} {X : Type u_1} {Z : Type u_2}
+  {ι : Type u_3} [MeasurableSpace X] [MeasurableSpace Z] [Fintype ι] (κ : Kernel Z X) [IsMarkovKernel κ] (u : ι → X → ℝ)
+  (hu : ∀ (i : ι), Measurable (u i)) (hb : ∀ (i : ι) (x : X), ‖u i x‖ ≤ 1) (z : Z) (M : Matrix ι ι ℝ) (j : ι) :
+  ↑↑(LinearPointwiseFull.RealSpectralFamily.transform (kernelVector κ u hu hb z) M j) =ᵐ[κ z] fun x =>
+    ∑ i, M i j * u i x
+LinearPointwiseFull.ConditionalSpectralFamily.measurable_conditionalSpectralRepresentative.{u_1, u_2, u_3}
+  {X : Type u_1} {Z : Type u_2} {ι : Type u_3} [MeasurableSpace X] [MeasurableSpace Z] [Fintype ι] [DecidableEq ι]
+  [StandardBorelSpace X] [Nonempty X] (μ : Measure X) [IsFiniteMeasure μ] (π : X → Z) (hπ : Measurable π)
+  (u : ι → X → ℝ) (hu : ∀ (i : ι), Measurable (u i)) (hb : ∀ (i : ι) (x : X), ‖u i x‖ ≤ 1) (c : ℝ) (j : ι) :
+  Measurable (conditionalSpectralRepresentative μ π u c j)
+LinearPointwiseFull.ConditionalSpectralFamily.conditionalSpectralRepresentative_ae_fibre.{u_1, u_2, u_3} {X : Type u_1}
+  {Z : Type u_2} {ι : Type u_3} [MeasurableSpace X] [MeasurableSpace Z] [Fintype ι] [DecidableEq ι]
+  [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace Z] [Nonempty Z] (μ : Measure X) [IsFiniteMeasure μ]
+  (π : X → Z) (hπ : Measurable π) (u : ι → X → ℝ) (hu : ∀ (i : ι), Measurable (u i))
+  (hb : ∀ (i : ι) (x : X), ‖u i x‖ ≤ 1) (c : ℝ) (j : ι) :
+  ∀ᵐ (z : Z) ∂Measure.map π μ,
+    ↑↑(LinearPointwiseFull.RealSpectralFamily.spectralPart c
+            (kernelVector (LinearPointwiseFull.ConditionalJoinings.conditionalLaw μ π) u hu hb z)
+            j) =ᵐ[(LinearPointwiseFull.ConditionalJoinings.conditionalLaw μ π) z]
+      conditionalSpectralRepresentative μ π u c j
+LinearPointwiseFull.ConditionalSpectralFamily.conditionalSpectralRepresentative_toLp.{u_1, u_2, u_3} {X : Type u_1}
+  {Z : Type u_2} {ι : Type u_3} [MeasurableSpace X] [MeasurableSpace Z] [Fintype ι] [DecidableEq ι]
+  [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace Z] [Nonempty Z] (μ : Measure X) [IsFiniteMeasure μ]
+  (π : X → Z) (hπ : Measurable π) (u : ι → X → ℝ) (hu : ∀ (i : ι), Measurable (u i))
+  (hb : ∀ (i : ι) (x : X), ‖u i x‖ ≤ 1) (c : ℝ) (j : ι) :
+  ∀ᵐ (z : Z) ∂Measure.map π μ,
+    ∃ (hmem :
+      MemLp (conditionalSpectralRepresentative μ π u c j) 2
+        ((LinearPointwiseFull.ConditionalJoinings.conditionalLaw μ π) z)),
+      MemLp.toLp (conditionalSpectralRepresentative μ π u c j) hmem =
+        LinearPointwiseFull.RealSpectralFamily.spectralPart c
+          (kernelVector (LinearPointwiseFull.ConditionalJoinings.conditionalLaw μ π) u hu hb z) j
+LinearPointwiseFull.ConditionalSpectralFamily.conditionalSpectralRepresentative_toLp_norm_le_one.{u_1, u_2, u_3}
+  {X : Type u_1} {Z : Type u_2} {ι : Type u_3} [MeasurableSpace X] [MeasurableSpace Z] [Fintype ι] [DecidableEq ι]
+  [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace Z] [Nonempty Z] (μ : Measure X) [IsFiniteMeasure μ]
+  (π : X → Z) (hπ : Measurable π) (u : ι → X → ℝ) (hu : ∀ (i : ι), Measurable (u i))
+  (hb : ∀ (i : ι) (x : X), ‖u i x‖ ≤ 1) (c : ℝ) (j : ι) :
+  ∀ᵐ (z : Z) ∂Measure.map π μ,
+    ∃ (hmem :
+      MemLp (conditionalSpectralRepresentative μ π u c j) 2
+        ((LinearPointwiseFull.ConditionalJoinings.conditionalLaw μ π) z)),
+      ‖MemLp.toLp (conditionalSpectralRepresentative μ π u c j) hmem‖ ≤ 1
+'LinearPointwiseFull.ConditionalSpectralFamily.measurable_kernelGram_entry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalSpectralFamily.kernelGram_eq_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalSpectralFamily.norm_kernelVector_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalSpectralFamily.kernelGram_posSemidef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalSpectralFamily.measurable_kernelSpectralProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalSpectralFamily.transform_kernelVector_ae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalSpectralFamily.measurable_conditionalSpectralRepresentative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalSpectralFamily.conditionalSpectralRepresentative_ae_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalSpectralFamily.conditionalSpectralRepresentative_toLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalSpectralFamily.conditionalSpectralRepresentative_toLp_norm_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+exit_code=0

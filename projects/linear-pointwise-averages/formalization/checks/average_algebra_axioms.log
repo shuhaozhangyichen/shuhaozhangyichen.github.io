@@ -1,0 +1,18 @@
+$ lake env lean checks/AverageAlgebraAxioms.lean
+'LinearPointwiseFull.measurable_groupedInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.memLp_groupedInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.multipleAverage_groupedInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.multipleAverage_groupedInputs_of_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.convergesAE_groupedInputs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.exists_distinct_slopes_grouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.measurable_zeroSlopeFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.memLp_zeroSlopeFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.multipleAverage_remove_zero_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.convergesAE_of_remove_zero_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.tendsto_multipleAverage_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.convergesAE_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.exists_reduced_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.convergesAE_of_distinct_nonzero_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit status: 0

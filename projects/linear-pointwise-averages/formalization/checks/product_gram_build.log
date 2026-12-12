@@ -1,0 +1,4 @@
+$ lake build LinearPointwiseFull.ProductGram
+✔ [2987/2987] Built LinearPointwiseFull.ProductGram (2.7s)
+Build completed successfully (2987 jobs).
+Exit status: 0

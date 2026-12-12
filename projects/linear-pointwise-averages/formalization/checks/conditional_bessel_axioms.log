@@ -1,0 +1,166 @@
+@LinearPointwiseFull.ConditionalBessel.IsConditionalBessel : {X : Type u_1} →
+  {Z : Type u_2} →
+    [inst : MeasurableSpace X] →
+      [MeasurableSpace Z] →
+        [StandardBorelSpace X] →
+          [Nonempty X] →
+            (μ : MeasureTheory.Measure X) →
+              [MeasureTheory.IsProbabilityMeasure μ] → (X → Z) → X ≃ᵐ X → ℤ → (X → ℝ) → Prop
+@LinearPointwiseFull.ConditionalBessel.isConditionalBessel_of_integral_bound : ∀ {X : Type u_1} {Z : Type u_2}
+  [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Z] [inst_2 : StandardBorelSpace X] [inst_3 : Nonempty X]
+  (μ : MeasureTheory.Measure X) [inst_4 : MeasureTheory.IsProbabilityMeasure μ] (π : X → Z) (T : X ≃ᵐ X) (a : ℤ),
+  Measurable π →
+    MeasureTheory.MeasurePreserving (⇑T) μ μ →
+      ∀ {u : X → ℝ},
+        MeasureTheory.StronglyMeasurable u →
+          MeasureTheory.MemLp u 2 μ →
+            ∀ {C : ℝ},
+              0 ≤ C →
+                (∀ᵐ (z : Z) ∂MeasureTheory.Measure.map π μ,
+                    ∀ (s : Finset ℤ) (c : ℤ → ℝ),
+                      ∫ (x : X),
+                          LinearPointwiseFull.ConditionalBessel.finiteCombination
+                              (LinearPointwiseFull.ConditionalBessel.orbitSequence T a u) s c x ^
+                            2 ∂(LinearPointwiseFull.ConditionalJoinings.conditionalLaw μ π) z ≤
+                        C * ∑ n ∈ s, c n ^ 2) →
+                  LinearPointwiseFull.ConditionalBessel.IsConditionalBessel μ π T a u
+@LinearPointwiseFull.ConditionalBessel.SequenceBesselBound.sum_sq_integral_le : ∀ {X : Type u_1}
+  [inst : MeasurableSpace X] {ρ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure ρ] {F : ℤ → X → ℝ}
+  {C : ℝ},
+  LinearPointwiseFull.ConditionalBessel.SequenceBesselBound ρ F C →
+    ∀ (s : Finset ℤ), ∑ n ∈ s, (∫ (x : X), F n x ∂ρ) ^ 2 ≤ C
+@LinearPointwiseFull.ConditionalBessel.equivariantConditionalLaw_of_factor : ∀ {X : Type u_1} {Z : Type u_2}
+  [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Z] [inst_2 : StandardBorelSpace X] [inst_3 : Nonempty X]
+  (μ : MeasureTheory.Measure X) [inst_4 : MeasureTheory.IsProbabilityMeasure μ] (π : X → Z) (T : X ≃ᵐ X),
+  Measurable π →
+    ∀ (S : Z ≃ᵐ Z),
+      MeasureTheory.MeasurePreserving (⇑T) μ μ →
+        Function.Semiconj π ⇑T ⇑S → LinearPointwiseFull.ConditionalBessel.EquivariantConditionalLaw μ π T S
+@LinearPointwiseFull.ConditionalBessel.IsConditionalBessel.comp_integer : ∀ {X : Type u_1} {Z : Type u_2}
+  [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Z] [inst_2 : StandardBorelSpace X] [inst_3 : Nonempty X]
+  (μ : MeasureTheory.Measure X) [inst_4 : MeasureTheory.IsProbabilityMeasure μ] (π : X → Z) (T : X ≃ᵐ X) (a : ℤ)
+  {u : X → ℝ},
+  LinearPointwiseFull.ConditionalBessel.IsConditionalBessel μ π T a u →
+    ∀ (S : Z ≃ᵐ Z),
+      MeasureTheory.MeasurePreserving (⇑T) μ μ →
+        MeasureTheory.MeasurePreserving (⇑S) (MeasureTheory.Measure.map π μ) (MeasureTheory.Measure.map π μ) →
+          LinearPointwiseFull.ConditionalBessel.EquivariantConditionalLaw μ π T S →
+            ∀ (k : ℤ),
+              LinearPointwiseFull.ConditionalBessel.IsConditionalBessel μ π T a
+                (u ∘ LinearPointwiseFull.integerIterate T k)
+@LinearPointwiseFull.ConditionalBessel.IsConditionalBessel.mean_eq_zero : ∀ {X : Type u_1} {Z : Type u_2}
+  [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Z] [inst_2 : StandardBorelSpace X] [inst_3 : Nonempty X]
+  (μ : MeasureTheory.Measure X) [inst_4 : MeasureTheory.IsProbabilityMeasure μ] (π : X → Z) (T : X ≃ᵐ X) (a : ℤ)
+  {u : X → ℝ},
+  LinearPointwiseFull.ConditionalBessel.IsConditionalBessel μ π T a u →
+    ∀ (S : Z ≃ᵐ Z),
+      MeasureTheory.MeasurePreserving (⇑T) μ μ →
+        MeasureTheory.MeasurePreserving (⇑S) (MeasureTheory.Measure.map π μ) (MeasureTheory.Measure.map π μ) →
+          LinearPointwiseFull.ConditionalBessel.EquivariantConditionalLaw μ π T S →
+            LinearPointwiseFull.ConditionalBessel.conditionalMean μ π u =ᵐ[MeasureTheory.Measure.map π μ] 0
+@LinearPointwiseFull.ConditionalBessel.IsConditionalBessel.condExp_eq_zero_of_factor : ∀ {X : Type u_1} {Z : Type u_2}
+  [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Z] [inst_2 : StandardBorelSpace X] [inst_3 : Nonempty X]
+  (μ : MeasureTheory.Measure X) [inst_4 : MeasureTheory.IsProbabilityMeasure μ] (π : X → Z) (T : X ≃ᵐ X) (a : ℤ)
+  {u : X → ℝ},
+  LinearPointwiseFull.ConditionalBessel.IsConditionalBessel μ π T a u →
+    Measurable π →
+      ∀ (S : Z ≃ᵐ Z),
+        MeasureTheory.MeasurePreserving (⇑T) μ μ →
+          Function.Semiconj π ⇑T ⇑S → μ[u | MeasurableSpace.comap π inferInstance] =ᵐ[μ] 0
+@LinearPointwiseFull.ConditionalBessel.besselClosure_orthogonal_base_of_factor : ∀ {X : Type u_1} {Z : Type u_2}
+  [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Z] [inst_2 : StandardBorelSpace X] [inst_3 : Nonempty X]
+  (μ : MeasureTheory.Measure X) [inst_4 : MeasureTheory.IsProbabilityMeasure μ] (π : X → Z) (T : X ≃ᵐ X) (a : ℤ),
+  Measurable π →
+    ∀ (S : Z ≃ᵐ Z),
+      MeasureTheory.MeasurePreserving (⇑T) μ μ →
+        Function.Semiconj π ⇑T ⇑S →
+          ∀ {F G : ↥(MeasureTheory.Lp ℝ 2 μ)},
+            F ∈ LinearPointwiseFull.ConditionalBessel.besselClosure μ π T a →
+              MeasureTheory.AEStronglyMeasurable (↑↑G) μ → inner ℝ F G = 0
+@LinearPointwiseFull.ConditionalBessel.besselClosure_comp_integer : ∀ {X : Type u_1} {Z : Type u_2}
+  [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Z] [inst_2 : StandardBorelSpace X] [inst_3 : Nonempty X]
+  (μ : MeasureTheory.Measure X) [inst_4 : MeasureTheory.IsProbabilityMeasure μ] (π : X → Z) (T : X ≃ᵐ X) (a : ℤ)
+  (S : Z ≃ᵐ Z) (hT : MeasureTheory.MeasurePreserving (⇑T) μ μ),
+  MeasureTheory.MeasurePreserving (⇑S) (MeasureTheory.Measure.map π μ) (MeasureTheory.Measure.map π μ) →
+    LinearPointwiseFull.ConditionalBessel.EquivariantConditionalLaw μ π T S →
+      ∀ (k : ℤ) {F : ↥(MeasureTheory.Lp ℝ 2 μ)},
+        F ∈ LinearPointwiseFull.ConditionalBessel.besselClosure μ π T a →
+          (MeasureTheory.Lp.compMeasurePreserving (LinearPointwiseFull.integerIterate T k) ⋯) F ∈
+            LinearPointwiseFull.ConditionalBessel.besselClosure μ π T a
+'LinearPointwiseFull.ConditionalBessel.measurable_integerIterate' depends on axioms: [Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.coe_integerMeasurableEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.factor_semiconj_integer' depends on axioms: [propext, Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.sequenceBesselBound_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.SequenceBesselBound.memLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.SequenceBesselBound.add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.SequenceBesselBound.const_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.sq_integral_le_integral_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.SequenceBesselBound.sum_sq_integral_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.isConditionalBessel_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.ae_memLp_conditionalLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.isConditionalBessel_of_integral_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.IsConditionalBessel.add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.IsConditionalBessel.const_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.isClosed_besselClosure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.IsConditionalBessel.mem_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.equivariantConditionalLaw_of_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.IsConditionalBessel.comp_integer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.IsConditionalBessel.mean_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.IsConditionalBessel.mean_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.IsConditionalBessel.condExp_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.besselSubmodule_le_condExpL2_ker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.besselClosure_le_condExpL2_ker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.besselClosure_orthogonal_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.besselClosure_comp_integer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.IsConditionalBessel.condExp_eq_zero_of_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBessel.besselClosure_orthogonal_base_of_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

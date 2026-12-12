@@ -1,0 +1,4 @@
+$ lake build LinearPointwiseFull.BoundedRepresentatives
+✔ [2614/2614] Built LinearPointwiseFull.BoundedRepresentatives (2.4s)
+Build completed successfully (2614 jobs).
+Exit status: 0

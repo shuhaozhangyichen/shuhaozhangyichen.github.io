@@ -1,0 +1,4 @@
+$ lake build LinearPointwiseFull.OrbitFactor
+✔ [2616/2616] Built LinearPointwiseFull.OrbitFactor (2.8s)
+Build completed successfully (2616 jobs).
+Exit status: 0

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "policy": "Relative verification of new arguments with explicit, published, source-audited external inputs. All manuscript-specific new steps require proofs.",
+  "logical_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "inputs": [
+    {
+      "id": "HA2000",
+      "lean_name": "LinearPointwiseFull.Published.host_assani_singular_joining",
+      "citation": "Idris Assani, Multiple return times theorems for weakly mixing systems, Ann. Inst. H. Poincare Probab. Statist. 36(2) (2000), 153–165.",
+      "theorem_location": "Theorem 1, printed p. 156",
+      "urls": [
+        "https://www.numdam.org/item/AIHPB_2000__36_2_153_0/",
+        "https://www.numdam.org/item/AIHPB_2000__36_2_153_0.pdf"
+      ],
+      "specialization": "Singular spectral vector orthogonal to all L2 eigenfunctions in the first slot. Three ergodic probability systems; an invariant pairwise-independent joining; first function L2 and other functions Linfinity. The joining itself need not be ergodic. The recurrence assumption of Theorem 2 is not used.",
+      "planned_use": "Conditional spectral square, after actual pairwise-independent joining and ergodic marginal systems are established.",
+      "source_file": "LinearPointwiseFull/ExternalPublished.lean",
+      "declaration_sha256": "1b6912b4fe23a894cc2f995a2e3bebf188b7cde610e4cab9114fb42d48861040",
+      "publication_status": "published",
+      "source_audit_status": "checked",
+      "formal_proof_status": "explicit_external_axiom",
+      "authorized_on": "2026-12-12",
+      "replaceable_by_theorem_of_identical_type": true
+    },
+    {
+      "id": "J1912",
+      "lean_name": "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
+      "citation": "Dunham Jackson, On Approximation by Trigonometric Sums and Polynomials, Trans. Amer. Math. Soc. 13(4) (1912), 491–515.",
+      "theorem_location": "Theorem II, pp. 495–496",
+      "urls": [
+        "https://doi.org/10.1090/S0002-9947-1912-1500930-2",
+        "https://www.jstor.org/stable/1988583",
+        "https://paperzz.com/doc/9235281/full-text-pdf"
+      ],
+      "specialization": "Lipschitz polynomial approximation on [-A,A]. The factor 2 for interval length is absorbed in a universal C >= 1; a globally Lipschitz function satisfies the interval hypothesis. No optimal numerical constant is asserted.",
+      "planned_use": "QuantitativeClipping: actual construction of an O_delta(sqrt r) polynomial approximation and subpolynomial rank bound.",
+      "source_file": "LinearPointwiseFull/ExternalPublished.lean",
+      "declaration_sha256": "1272801c92385bdb38469774edd812f14e6b25b0e0caf035bc47a536df624857",
+      "publication_status": "published",
+      "source_audit_status": "checked",
+      "formal_proof_status": "explicit_external_axiom",
+      "authorized_on": "2026-12-12",
+      "replaceable_by_theorem_of_identical_type": true
+    },
+    {
+      "id": "V1963",
+      "lean_name": "LinearPointwiseFull.Published.varadarajan_ergodic_decomposition",
+      "citation": "V. S. Varadarajan, Groups of Automorphisms of Borel Spaces, Trans. Amer. Math. Soc. 109 (1963), 191–220.",
+      "theorem_location": "Theorems 4.2 and 4.4; definition of decomposition map and formula (D), pp.203–204",
+      "urls": [
+        "https://doi.org/10.1090/S0002-9947-1963-0159923-5",
+        "https://www.researchgate.net/publication/243771684_Groups_of_Automorphisms_of_Borel_Spaces"
+      ],
+      "specialization": "A standard Borel probability-preserving integer action. The Borel decomposition map to ergodic probability measures is represented as a Markov kernel; only the barycentre identity and a.e. ergodicity are retained. The existence of the given invariant probability measure supplies nonemptiness of the invariant-measure space.",
+      "planned_use": "ErgodicReduction: measurable convergence event transferred from ergodic component measures to the original measure.",
+      "source_file": "LinearPointwiseFull/ExternalPublished.lean",
+      "publication_status": "published",
+      "source_audit_status": "checked",
+      "formal_proof_status": "explicit_external_axiom",
+      "authorized_on": "2026-12-12",
+      "replaceable_by_theorem_of_identical_type": true,
+      "declaration_sha256": "580a18cb55167958a5ab9c31b7458cbc667e3b80e42170bd819b06a91dbd8784"
+    },
+    {
+      "id": "B1987",
+      "lean_name": "LinearPointwiseFull.Published.bergelson_weak_mixing_linear_L2",
+      "citation": "Vitaly Bergelson, Weakly mixing PET, Ergodic Theory and Dynamical Systems 7(3) (1987), 337–349. DOI:10.1017/S0143385700004090.",
+      "theorem_location": "Theorem 1.2, p.337; explicit signed-linear statement (i), p.340; uniform formulation (3.1)_k in Section 3.",
+      "urls": [
+        "https://doi.org/10.1017/S0143385700004090",
+        "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/2E7EE4B1AD5ECBA6F592CFE3476B1CC4/S0143385700004090a.pdf/weakly-mixing-pet.pdf"
+      ],
+      "specialization": "A positive finite number of pairwise distinct nonzero integer linear slopes. Arbitrary invertible weakly mixing probability-preserving transformation and complex essentially bounded functions. Norm convergence only, from n=1 to N, expressed by the extended L2 seminorm. Weak mixing is in its standard equivalent square-ergodicity form. Empty tuples are proved separately. No almost-everywhere convergence is assumed.",
+      "planned_use": "WeakMixingIdentification: identifies the a.e. limit once the full pointwise theorem has separately been proved.",
+      "source_file": "LinearPointwiseFull/ExternalPublished.lean",
+      "declaration_sha256": "18c1b6ca42590a5b2c3dac3a327fa3476a0e3b4ffb7ab4b66345ca737b324b88",
+      "publication_status": "published",
+      "source_audit_status": "checked",
+      "formal_proof_status": "explicit_external_axiom",
+      "authorized_on": "2026-12-12",
+      "replaceable_by_theorem_of_identical_type": true
+    },
+    {
+      "citation": "Friedrich Philipp, Bessel orbits of normal operators, J. Math. Anal. Appl. 448 (2017), 767–785.",
+      "urls": [
+        "https://doi.org/10.1016/j.jmaa.2016.11.009",
+        "https://arxiv.org/pdf/1605.07299"
+      ],
+      "source_file": "LinearPointwiseFull/ExternalPublished.lean",
+      "publication_status": "published",
+      "source_audit_status": "checked",
+      "formal_proof_status": "explicit_external_axiom",
+      "authorized_on": "2026-12-12",
+      "replaceable_by_theorem_of_identical_type": true,
+      "id": "P2017-CYCLIC",
+      "lean_name": "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation",
+      "theorem_location": "Author version arXiv:1605.07299v3: Lemma 7.4, printed pp.18–19; Lemma 7.5(ii), statement p.19 and proof p.20; normal spectral-calculus setup in Section 2.",
+      "specialization": "Unitary Koopman specialization of the cyclic spectral representation. Inverse of the isometric isomorphism in Lemma 7.5(ii), with range identified by Lemma 7.4; the generator corresponds to 1, and integer Koopman powers correspond to multiplication by Fourier characters. The unit circle is parametrized by AddCircle 1. No real-structure, Lebesgue-decomposition, RN-truncation, or joining consequence is assumed.",
+      "planned_use": "Construct the classical singular/ac split and ordinary Bessel approximants by separately checked measure and Hilbert-space arguments.",
+      "declaration_sha256": "718f24715a71cc4cdb289eb2b73b85a12e9cb4d882c340c5be07002f8cef3a3e"
+    },
+    {
+      "citation": "Friedrich Philipp, Bessel orbits of normal operators, J. Math. Anal. Appl. 448 (2017), 767–785.",
+      "urls": [
+        "https://doi.org/10.1016/j.jmaa.2016.11.009",
+        "https://arxiv.org/pdf/1605.07299"
+      ],
+      "source_file": "LinearPointwiseFull/ExternalPublished.lean",
+      "publication_status": "published",
+      "source_audit_status": "checked",
+      "formal_proof_status": "explicit_external_axiom",
+      "authorized_on": "2026-12-12",
+      "replaceable_by_theorem_of_identical_type": true,
+      "id": "P2017-BESSEL",
+      "lean_name": "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
+      "theorem_location": "Author version arXiv:1605.07299v3: Theorem 3.2 (iii)⇒(ii), printed pp.5–6; Proposition 2.1, printed pp.3–4; normalized arc length fixed on p.3.",
+      "specialization": "For an actual probability-preserving invertible transformation and actual complex L2 function, domination of its Fourier-correlation spectral measure by C times normalized Haar measure, C>0, gives the bilateral integer orbit finite-synthesis Bessel bound with the same C. It has no conditional/fibrewise hypothesis or conclusion.",
+      "planned_use": "Obtain the ordinary Bessel bound only after an actual spectral restriction has been constructed and its domination proved.",
+      "declaration_sha256": "9a9d8b350b0db69eb54bc534c50afae7b43fc46f2493f649ad0f9c3195f52248"
+    }
+  ]
+}

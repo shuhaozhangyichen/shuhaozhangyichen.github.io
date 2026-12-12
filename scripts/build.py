@@ -11,19 +11,21 @@ DATA = json.loads((ROOT / 'data/site.json').read_text(encoding='utf-8'))
 BASE = DATA['base_url'].rstrip('/')
 UPDATED = date.fromisoformat(DATA['updated'])
 PAGES = ('home', 'research', 'talks', 'about')
+VISIBLE_PAPERS = [p for p in DATA['papers']
+                  if p['status'] == 'published' or p.get('selected', False)]
 
 WORDS = {
     'en': {
         'home': 'Home', 'research': 'Research', 'talks': 'Talks', 'about': 'About',
         'skip': 'Skip to content', 'nav': 'Main navigation', 'language': '中文',
         'language_label': 'Read this page in Chinese', 'interests': 'Research interests',
-        'published': 'Published', 'preprints': 'Preprints', 'recent': 'Recent papers',
+        'published': 'Published', 'preprints': 'Selected preprints', 'recent': 'Recent papers',
         'education': 'Education', 'contact': 'Contact', 'resources': 'Mathematical resources',
-        'all_papers': 'All research papers', 'all_talks': 'Talks & short courses',
+        'all_papers': 'Selected research papers', 'all_talks': 'Talks & short courses',
         'arxiv': 'arXiv profile', 'updated': 'Last update', 'about_heading': 'Education & contact',
-        'talks_heading': 'Talks & short courses', 'home_title': 'Mathematics, USTC',
+        'talks_heading': 'Talks & short courses', 'home_title': 'Ergodic Theory and Mathematics | USTC',
         'description': {
-            'home': 'Shuhao Zhang (张书豪), Ph.D. student in mathematics at USTC. Ergodic theory, topological dynamics, combinatorial number theory and fractal geometry.',
+            'home': 'Official academic homepage of Shuhao Zhang (张书豪), Ph.D. student in mathematics at the University of Science and Technology of China (USTC). Research in ergodic theory, topological dynamics, combinatorial number theory and fractal geometry; papers and preprints.',
             'research': 'Research and papers by Shuhao Zhang (张书豪), USTC: ergodic theory, topological dynamics, recurrence, independence, entropy and fractal geometry.',
             'talks': 'Academic talks and short courses by Shuhao Zhang (张书豪), USTC, in dynamical systems, ergodic theory and fractal geometry.',
             'about': 'Education and contact information for Shuhao Zhang (张书豪), Ph.D. student at the School of Mathematical Sciences, University of Science and Technology of China.'
@@ -33,13 +35,13 @@ WORDS = {
         'home': '首页', 'research': '研究', 'talks': '报告', 'about': '关于',
         'skip': '跳转到正文', 'nav': '主导航', 'language': 'English',
         'language_label': 'Read this page in English', 'interests': '研究方向',
-        'published': '已发表论文', 'preprints': '预印本', 'recent': '近期论文',
+        'published': '已发表论文', 'preprints': '部分预印本', 'recent': '近期论文',
         'education': '教育经历', 'contact': '联系方式', 'resources': '数学资源',
-        'all_papers': '全部研究论文', 'all_talks': '学术报告与短课程',
+        'all_papers': '部分研究论文', 'all_talks': '学术报告与短课程',
         'arxiv': 'arXiv 主页', 'updated': '更新日期', 'about_heading': '教育经历与联系',
-        'talks_heading': '学术报告与短课程', 'home_title': '数学 · 中国科学技术大学',
+        'talks_heading': '学术报告与短课程', 'home_title': '基础数学与遍历论 · 中国科学技术大学',
         'description': {
-            'home': '张书豪（Shuhao Zhang），中国科学技术大学数学科学学院博士研究生，研究遍历理论、拓扑动力系统、组合数论与分形几何。',
+            'home': '张书豪（Shuhao Zhang）学术个人主页，中国科学技术大学（中国科大、USTC）数学科学学院基础数学博士研究生。研究遍历理论、拓扑动力系统、组合数论和分形几何；论文、预印本与学术报告。',
             'research': '张书豪（Shuhao Zhang）的研究与论文：中国科学技术大学，遍历理论、拓扑动力系统、回复、独立性、熵与分形几何。',
             'talks': '张书豪（Shuhao Zhang）在动力系统、遍历理论与分形几何方向的学术报告及短课程。',
             'about': '张书豪（Shuhao Zhang）的教育经历与联系方式：中国科学技术大学数学科学学院基础数学硕博连读，导师为许雷叶、邵松。'
@@ -104,7 +106,8 @@ def profile_schema(lang):
             'email': 'mailto:' + DATA['email'],
             'jobTitle': 'Ph.D. student in mathematics',
             'affiliation': {'@type': 'CollegeOrUniversity', 'name': DATA['affiliation']['en'], 'alternateName': DATA['affiliation']['zh']},
-            'sameAs': [DATA['arxiv'], DATA['orcid']]
+            'sameAs': [DATA['arxiv'], DATA['orcid'], DATA['github_profile']],
+            'knowsAbout': ['Ergodic theory', 'Topological dynamics', 'Combinatorial number theory', 'Fractal geometry']
         }
     }
 
@@ -112,7 +115,8 @@ def profile_schema(lang):
 def document(page, lang, body):
     w = WORDS[lang]
     title_section = w['home_title'] if page == 'home' else w[page]
-    title = f'Shuhao Zhang (张书豪) | {title_section}'
+    name = '张书豪 (Shuhao Zhang)' if page == 'home' and lang == 'zh' else 'Shuhao Zhang (张书豪)'
+    title = f'{name} | {title_section}'
     alternate = '\n'.join(
         f'<link rel="alternate" hreflang="{code}" href="{absolute(page, language)}">'
         for code, language in [('en', 'en'), ('zh-Hans', 'zh'), ('x-default', 'en')]
@@ -176,13 +180,13 @@ def home(lang):
         biography = f'<p>{escape(first)}。</p><p>我的研究{escape(second)}</p>'
         name = '张书豪 <span class="name-secondary" lang="en">Shuhao Zhang</span>'
     recent = []
-    for paper in [p for p in DATA['papers'] if p['status'] == 'preprint'][:2]:
-        recent.append(f'''<li><div class="paper-title">{extlink(paper['title_url'], paper['title_html'])}<span class="paper-links">{extlink(paper['title_url'], 'arXiv')}</span></div><p class="authors">{paper['authors_html']}</p></li>''')
+    for paper in [p for p in VISIBLE_PAPERS if p['status'] == 'preprint'][:2]:
+        recent.append(f'''<li><h3 class="paper-title">{extlink(paper['title_url'], paper['title_html'])}</h3><p class="authors">{paper['authors_html']}</p><div class="paper-links">{paper_links(paper)}</div></li>''')
     return f'''<div class="home-content" id="home">
 <h1 class="home-heading">{name}</h1>
 <p class="contact-line"><a href="mailto:{DATA['email']}">{DATA['email']}</a> · {'中国科学技术大学数学科学学院' if lang == 'zh' else 'School of Mathematical Sciences, USTC'}</p>
 <div class="biography">{biography}</div>
-<div class="profile-links">{extlink(DATA['arxiv'], w['arxiv'])}{extlink(DATA['orcid'], 'ORCID')}<a href="{url_for('research', lang)}#papers">{w['all_papers']}</a><a href="{url_for('talks', lang)}">{w['all_talks']}</a></div>
+<div class="profile-links">{extlink(DATA['arxiv'], w['arxiv'])}{extlink(DATA['orcid'], 'ORCID')}{extlink(DATA['github_profile'], 'GitHub')}<a href="{url_for('research', lang)}#papers">{w['all_papers']}</a><a href="{url_for('talks', lang)}">{w['all_talks']}</a></div>
 <section aria-labelledby="recent-heading"><h2 id="recent-heading">{w['recent']}</h2><ul class="latest-papers">{''.join(recent)}</ul></section>
 <div class="quick-links"><a href="{url_for('about', lang)}">{w['about_heading']}</a><a href="{url_for('about', lang)}#resources">{w['resources']}</a></div>
 </div>'''
@@ -192,7 +196,7 @@ def research(lang):
     w = WORDS[lang]
     interests = ''.join(f'<li><strong>{escape(item["title"][lang])}.</strong> {escape(item["description"][lang])}</li>' if lang == 'en' else f'<li><strong>{escape(item["title"][lang])}：</strong>{escape(item["description"][lang])}</li>' for item in DATA['research'])
     rows = {status: [] for status in ['published', 'preprint']}
-    for number, paper in enumerate(DATA['papers'], 1):
+    for number, paper in enumerate(VISIBLE_PAPERS, 1):
         rows[paper['status']].append(paper_row(paper, number, lang))
     return f'''<h1>{w['research']}</h1>
 <section class="research-intro" id="interests" aria-labelledby="interests-heading"><h2 id="interests-heading">{w['interests']}</h2><ul class="interest-list">{interests}</ul></section>
@@ -232,6 +236,13 @@ def build():
     for lang in ['en', 'zh']:
         for page in PAGES:
             sitemap += f'  <url><loc>{absolute(page, lang)}</loc><lastmod>{DATA["updated"]}</lastmod></url>\n'
+    # Local article landing pages are maintained separately as static HTML.
+    for paper in VISIBLE_PAPERS:
+        path = paper['title_url']
+        if path.startswith('/') and path.endswith('.html'):
+            if not (ROOT / path.lstrip('/')).is_file():
+                raise FileNotFoundError(path)
+            sitemap += f'  <url><loc>{BASE}{path}</loc><lastmod>{DATA["updated"]}</lastmod></url>\n'
     (ROOT / 'sitemap.xml').write_text(sitemap + '</urlset>\n', encoding='utf-8')
     (ROOT / 'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: ' + BASE + '/sitemap.xml\n', encoding='utf-8')
     error = f'''<!doctype html>

@@ -1,0 +1,33 @@
+'LinearPointwiseFull.SelectedSampling.lintegral_event_test_le_of_joint_domination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.SelectedSampling.lintegral_selected_event_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.SelectedSampling.sum_selected_event_tests_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.SelectedSampling.tsum_selected_event_tests_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.SelectedSampling.tendsto_tail_sup_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.SelectedSampling.tendsto_selected_event_tests_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.SelectedSampling.sum_sqrt_weighted_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.SelectedSampling.tsum_sqrt_weighted_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.SelectedSampling.tendsto_tsum_sqrt_selected_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.SelectedSampling.summable_inverse_rankBudget_of_log_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.SelectedSampling.eventually_logScale_dyadicBlockLength_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.SelectedSampling.summable_inverse_rankBudget_dyadicBlockLength' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.SelectedSampling.tendsto_finiteGrid_selected_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

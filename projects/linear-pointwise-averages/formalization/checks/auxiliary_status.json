@@ -1,0 +1,4654 @@
+{
+  "checked_at_utc": "2026-12-12T01:23:10.334836+00:00",
+  "status": "verified_auxiliary_only",
+  "scope": "auxiliary modules only",
+  "full_certificate_checked_by_this_script": false,
+  "main_theorem_claimed": false,
+  "reasons": [],
+  "steps": [
+    {
+      "name": "auxiliary_lean_version",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "checks/auxiliary_lean_version.log"
+    },
+    {
+      "name": "auxiliary_project_build",
+      "command": [
+        "lake",
+        "build",
+        "LinearPointwiseFull.AverageAlgebra",
+        "LinearPointwiseFull.BilinearInput",
+        "LinearPointwiseFull.BoundedRepresentatives",
+        "LinearPointwiseFull.CenteredKernelInputs",
+        "LinearPointwiseFull.ComplexSpectralSquare",
+        "LinearPointwiseFull.ConditionalBessel",
+        "LinearPointwiseFull.ConditionalBesselDynamics",
+        "LinearPointwiseFull.ConditionalBesselTransfer",
+        "LinearPointwiseFull.ConditionalClipping",
+        "LinearPointwiseFull.ConditionalCorrelation",
+        "LinearPointwiseFull.ConditionalGramSchmidt",
+        "LinearPointwiseFull.ConditionalJoinings",
+        "LinearPointwiseFull.ConditionalRankAlgebra",
+        "LinearPointwiseFull.ConditionalRankStability",
+        "LinearPointwiseFull.ConditionalRankTest",
+        "LinearPointwiseFull.ConditionalSpectralFamily",
+        "LinearPointwiseFull.ConditionalSquareTransfer",
+        "LinearPointwiseFull.CyclicOrthogonality",
+        "LinearPointwiseFull.CyclicSpectral",
+        "LinearPointwiseFull.DifferencedRank",
+        "LinearPointwiseFull.DifferencingSlopes",
+        "LinearPointwiseFull.ErgodicConditionalSpectral",
+        "LinearPointwiseFull.ErgodicReduction",
+        "LinearPointwiseFull.ExternalPublished",
+        "LinearPointwiseFull.ExtremalClosure",
+        "LinearPointwiseFull.FilledJoining",
+        "LinearPointwiseFull.FlowAverages",
+        "LinearPointwiseFull.FlowMean",
+        "LinearPointwiseFull.GramEstimate",
+        "LinearPointwiseFull.HostJoining",
+        "LinearPointwiseFull.JoiningDisintegration",
+        "LinearPointwiseFull.KernelBesselClosure",
+        "LinearPointwiseFull.KernelObservationDynamics",
+        "LinearPointwiseFull.KernelSquare",
+        "LinearPointwiseFull.MainStatement",
+        "LinearPointwiseFull.MeasurableSpectralProjection",
+        "LinearPointwiseFull.MixingCorrelationAverage",
+        "LinearPointwiseFull.ObservationAverages",
+        "LinearPointwiseFull.ObservationInductionStep",
+        "LinearPointwiseFull.ObservationSystem",
+        "LinearPointwiseFull.OrbitFactor",
+        "LinearPointwiseFull.PolynomialRank",
+        "LinearPointwiseFull.ProductGram",
+        "LinearPointwiseFull.PublishedSpectral",
+        "LinearPointwiseFull.QuadraticLimit",
+        "LinearPointwiseFull.QuantitativeClipping",
+        "LinearPointwiseFull.RadonNikodymTruncation",
+        "LinearPointwiseFull.RankBessel",
+        "LinearPointwiseFull.RankDifferencing",
+        "LinearPointwiseFull.RankTestFamily",
+        "LinearPointwiseFull.RealPartBessel",
+        "LinearPointwiseFull.RealReduction",
+        "LinearPointwiseFull.RealSpectralFamily",
+        "LinearPointwiseFull.Reductions",
+        "LinearPointwiseFull.RepeatedObservationRank",
+        "LinearPointwiseFull.SelectedBoundary",
+        "LinearPointwiseFull.SelectedExtension",
+        "LinearPointwiseFull.SelectedLaw",
+        "LinearPointwiseFull.SelectedLength",
+        "LinearPointwiseFull.SelectedMarginals",
+        "LinearPointwiseFull.SelectedMeasures",
+        "LinearPointwiseFull.SelectedSampling",
+        "LinearPointwiseFull.SelectedTensor",
+        "LinearPointwiseFull.SharedObservation",
+        "LinearPointwiseFull.SignedPowers",
+        "LinearPointwiseFull.SpectralDecomposition",
+        "LinearPointwiseFull.SpectralFamily",
+        "LinearPointwiseFull.SpectralModel",
+        "LinearPointwiseFull.SpectralSquareSingular",
+        "LinearPointwiseFull.SquarePairwise",
+        "LinearPointwiseFull.TimeShiftAveraging",
+        "LinearPointwiseFull.WeakMixingIdentification",
+        "LinearPointwiseFull"
+      ],
+      "exit_code": 0,
+      "log": "checks/auxiliary_project_build.log"
+    },
+    {
+      "name": "auxiliary_axioms",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "checks/VerifiedModules.lean"
+      ],
+      "exit_code": 0,
+      "log": "checks/auxiliary_axioms.log"
+    }
+  ],
+  "dependency_revisions": {
+    "lean-twocommuting": "2c01a4079a79bf59dd7c32906d2544c63aef011e",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "source_sha256": {
+    "LinearPointwiseFull/AverageAlgebra.lean": "e64cb87676d3f7d0698a952c2e8ee4096684a318c70ab8adde5be5da2aaec638",
+    "LinearPointwiseFull/BilinearInput.lean": "3205b871a635fdd2b0c6d69ceb131da54a4c758eae47f8b2a021a4e99577ff21",
+    "LinearPointwiseFull/BoundedRepresentatives.lean": "d564aa796af17906cb28c007af76bdbb8232032a8199deef1c5f25575dbf0d0c",
+    "LinearPointwiseFull/CenteredKernelInputs.lean": "40595d6094719577bacc01d9c22ae592321999454ba36aba107f816a77fa20d3",
+    "LinearPointwiseFull/ComplexSpectralSquare.lean": "7f75f2b18c5151c47d62f0e9d945deecd3d1f2e4ebaf3ed4f74bbb36fa67cbaf",
+    "LinearPointwiseFull/ConditionalBessel.lean": "581b9202b0e63c12ea80a672bb2fe323fd5e6dda832235cafd35b408e971b2fe",
+    "LinearPointwiseFull/ConditionalBesselDynamics.lean": "f83b24721da30ffcfe1ce42c36ab0d9d5913bad4aeb054cde0957f80719040a0",
+    "LinearPointwiseFull/ConditionalBesselTransfer.lean": "b4ba4f5e8a9f4101f46380cbc4d2300a9a479f3f74a47760bbf4654f8b020108",
+    "LinearPointwiseFull/ConditionalClipping.lean": "f0d58567278d633cbf09f7a2d658f52181d79a18ad92818b7a0ec89fa4bcbc1a",
+    "LinearPointwiseFull/ConditionalCorrelation.lean": "fdb2be73c90de8e616679ab8f8d57a744e4e3b981130b3b5aa82cb02d4acc527",
+    "LinearPointwiseFull/ConditionalGramSchmidt.lean": "0ae3915eca23dd8b1e73f8af766f45ea94b0918b00d44b6212db50f80911c00c",
+    "LinearPointwiseFull/ConditionalJoinings.lean": "2990867087d56a36bf0d737c2d34c0a67a5b5ed19c5e35055fde3e46c344af3b",
+    "LinearPointwiseFull/ConditionalRankAlgebra.lean": "44861e5393abe2edc8b94f4b447d1fb87ff7d8f35ae89ea526468711538b9e6c",
+    "LinearPointwiseFull/ConditionalRankStability.lean": "b2c77d1262689d9997c8775151e5678abef46702298fb932f79b1b0db95eb7ca",
+    "LinearPointwiseFull/ConditionalRankTest.lean": "a20b5824a6a62637fc6fe00ef0ebb0107ad6a93054f3409472e218ea96b8004c",
+    "LinearPointwiseFull/ConditionalSpectralFamily.lean": "975ae981a621a3bdfc680a7257d75ad7d76107ffa051839b70f074d459ce2f48",
+    "LinearPointwiseFull/ConditionalSquareTransfer.lean": "47b60b81209af14a9752c17240aa4ad3e85301434a4420d5407d8c0034182a4b",
+    "LinearPointwiseFull/CyclicOrthogonality.lean": "fa24f88db5fdcd4cadbb718c596370d3d80e6df10d9fa45b84bfc5fb80b34bf3",
+    "LinearPointwiseFull/CyclicSpectral.lean": "743ab50180e43dfc1c54e2222c94a65886749d03468a54a4988e3873e12c0105",
+    "LinearPointwiseFull/DifferencedRank.lean": "84d70a43076e8e188ed3c695725c090506184288cd36cc658d9024dd2e18f2b9",
+    "LinearPointwiseFull/DifferencingSlopes.lean": "b95d6e46e2f6dddbaffcdea21d2f1f4ff92bd9ea0515c7b52d539eb4ccac7773",
+    "LinearPointwiseFull/ErgodicConditionalSpectral.lean": "5694d9c8d37d24b38f9b9f1304a2a630eae996d8b110d8910b89e3093d4b129b",
+    "LinearPointwiseFull/ErgodicReduction.lean": "0aa2cd4237a59fcdc246309d693da99962ec34c8f525b86b2a399422612d5ddf",
+    "LinearPointwiseFull/ExternalPublished.lean": "91b760f07f9367a6357c6e927bc2063708443afecd4e5f4877e0ee5a8660c094",
+    "LinearPointwiseFull/ExtremalClosure.lean": "c6e3529c4d626a392afb7f8fc093a28027d19bf69afa3bb8d3cc0ff944fb114f",
+    "LinearPointwiseFull/FilledJoining.lean": "c571af62f23e385d06edc401c90ce7e15c66d0f29d45c3f66c2904b2a07b41e7",
+    "LinearPointwiseFull/FlowAverages.lean": "0308cde392ffd14ff333832bf771a52dd4ab8daa69592e3cf6d98df5ecc1d9e5",
+    "LinearPointwiseFull/FlowMean.lean": "55154fe34cdad1509c468cb6588534ce90d22d11cc0f63724e7a188a5d4134ea",
+    "LinearPointwiseFull/GramEstimate.lean": "5d193760a6dedbdd5c166da73b93d922988dbb202f1abf303dd9274a0f9cb9ab",
+    "LinearPointwiseFull/HostJoining.lean": "8b831deeeb4a515af7a300aa87bf433f2a12e95c608820dc97181373afa24d58",
+    "LinearPointwiseFull/JoiningDisintegration.lean": "848ab7789006e47b21cdf282a06086b4e4da521cbbba916e0ba812ccb7e8f5fa",
+    "LinearPointwiseFull/KernelBesselClosure.lean": "f0a8af975c9e8a0b7a49d22e78775ff0a0a80a5c2564cd14fa917caa8600da28",
+    "LinearPointwiseFull/KernelObservationDynamics.lean": "afcd68f9a4a5d73fbdf895eda09c6216c8aae977bc6041cba3833aaa39a891a3",
+    "LinearPointwiseFull/KernelSquare.lean": "2e03ed2a1a703e4e4590cc6e77f56a0880df082d455bb506e78c5b62765f38c9",
+    "LinearPointwiseFull/MainStatement.lean": "9e624c4ac0eb937e1a4377a2311aa5a36068d75123b621a89c3c61d9a767d06b",
+    "LinearPointwiseFull/MeasurableSpectralProjection.lean": "e4c91daf1148700badc3fe15085e666a7626f0d7dc61232573abe30588fddd2e",
+    "LinearPointwiseFull/MixingCorrelationAverage.lean": "b8734580d3ff020df7ec8f74734ef7da2de9ddc50a6708c60c445d78ef303253",
+    "LinearPointwiseFull/ObservationAverages.lean": "f36559863dba4e0b3f9bd7f86cc0f1c18d6dd17b2c4f8d97f70db26ff6d49dc5",
+    "LinearPointwiseFull/ObservationInductionStep.lean": "d4bf9d082c75c614eaa043dec8b66d8283e0257a82b12872c5296dbfc13e3523",
+    "LinearPointwiseFull/ObservationSystem.lean": "42c9b4812ea6c9a53f4d710df6d9e9d49ecb8b809644fcb4f2dfe0e4491a8487",
+    "LinearPointwiseFull/OrbitFactor.lean": "3e1c5541f068f91a50c5ea76e38e6a645d16d561ca9e61563e2af13a1a550197",
+    "LinearPointwiseFull/PolynomialRank.lean": "ce1badc9db8d776911dc63b3e51b6aab9abbc70caa7b246be6a479d5bf984885",
+    "LinearPointwiseFull/ProductGram.lean": "08e2ae18750d0c48594e4e8553accf5daf73cfe5287a8c3e387d07e50959bc2e",
+    "LinearPointwiseFull/PublishedSpectral.lean": "beff50614cc23ba795a37672a6ae50754a35e27e039b06ae3e21ab21103a746d",
+    "LinearPointwiseFull/QuadraticLimit.lean": "c78d7811aebb2eedd8227c9a4d30f40137faf7ec681fbb8d12607163f66a55e0",
+    "LinearPointwiseFull/QuantitativeClipping.lean": "26d6da9e79e2b922fcafb2864a23b2aa79d9e91ddb930bca4cab19d9cdc1cc39",
+    "LinearPointwiseFull/RadonNikodymTruncation.lean": "a49c30da11bd4994af614bc2b23fa8c16d72475ac6f243426be5d66dbd6839e0",
+    "LinearPointwiseFull/RankBessel.lean": "ce51a928d8da99f81b0b6212e4618c3b29c39fd600ac99b901d04c77137053bb",
+    "LinearPointwiseFull/RankDifferencing.lean": "6be1a5ef3a9cf1de543c097eeb1faeab8c053659391e594d5232a4d7fe4330e3",
+    "LinearPointwiseFull/RankTestFamily.lean": "9f03cdc828d1689196beabf329315e9b52a6d35db4981092b0329146c7f495a6",
+    "LinearPointwiseFull/RealPartBessel.lean": "21ee1d1bdb998ca17c2fc8d97604e13dde8c514b7f1cdf902aae47d979ac8300",
+    "LinearPointwiseFull/RealReduction.lean": "d26732f1ea117b556ff110acc7d62b3e6dd8bb33215a42216eb16187d70675cc",
+    "LinearPointwiseFull/RealSpectralFamily.lean": "3c18326485ce71b38bafa9acf0f9eb508ea855edeb7d038776d7238ef9e2b567",
+    "LinearPointwiseFull/Reductions.lean": "db70c1d8c328eb5d9f8c51c926d75d4bb136d7c04072afee0c23e329d1ec55c0",
+    "LinearPointwiseFull/RepeatedObservationRank.lean": "28bfe708d2ad8738a247da147d9edec993c76dd385cf36af53f2a9158b6ba4c5",
+    "LinearPointwiseFull/SelectedBoundary.lean": "c7dac1bc074308548b5d404e1fdc3804af8f998b8d803621d081a8ab7a89ea2e",
+    "LinearPointwiseFull/SelectedExtension.lean": "49e3fae3ad8a86aef184f9425c335173ff311959d59c6758a579344a6c7122b2",
+    "LinearPointwiseFull/SelectedLaw.lean": "88183a1ddb2958c83cf2bc5aaf826f2156c00e6bb60e1d81d5d891668559ea36",
+    "LinearPointwiseFull/SelectedLength.lean": "0ef5e7db501d23356ad0ff382cbcc9c97eafb43e4fd212f4e3db0ec2bfbed765",
+    "LinearPointwiseFull/SelectedMarginals.lean": "70e6c165adce7b98f1ae3d0f161661cd18109619fab66a24ad51fa71c8cbd3f8",
+    "LinearPointwiseFull/SelectedMeasures.lean": "507cfb1f666ee45e5ac08bbff0317eef3536cf713343326fb44d8fd189dfe895",
+    "LinearPointwiseFull/SelectedSampling.lean": "7bd8fd80c30b61d29601025f35f26e6151c8c8df040a4a55552a4fb24e834c12",
+    "LinearPointwiseFull/SelectedTensor.lean": "cd151ba5f23b1a220216ecfb30bfbb42c47350cdb8c09e2ab10ef8630551a9b3",
+    "LinearPointwiseFull/SharedObservation.lean": "155f0b35268262accb08055d30b911b3f0887a5cd08e3d2918daa2fc17fba0c6",
+    "LinearPointwiseFull/SignedPowers.lean": "66fb9db09c26794f9b98af9079e47f54f88dfa17199346f3713fee998242656c",
+    "LinearPointwiseFull/SpectralDecomposition.lean": "cddef0efb27976fd6ea568ed9f3a96a98525e30446972418ec1b3746b7158c58",
+    "LinearPointwiseFull/SpectralFamily.lean": "a80d9b829c52b7d3be69c6e7a0455fa1268bc1442c3a0a10d2ddb868d76f6984",
+    "LinearPointwiseFull/SpectralModel.lean": "cfb7d9c44319e25df1ad3153258233c0a62f8ae7f7c09de7a1cfeb29caa92cb9",
+    "LinearPointwiseFull/SpectralSquareSingular.lean": "78292b956d25c49f674e9d340f78e5041e09c2b5b7cfdb921586ec02635f2906",
+    "LinearPointwiseFull/SquarePairwise.lean": "07d74deed658311d717de80e3150f9acfc0f9351743bfbe8fd1768c57d778a98",
+    "LinearPointwiseFull/TimeShiftAveraging.lean": "936550544a90c3f0b5fc87a94ec108eeb13efff68a037bba52a368be71f1529b",
+    "LinearPointwiseFull/WeakMixingIdentification.lean": "8deb92702cbb718e4ae1c975677ce2d350d03be19e0e7939dfbe3cad09658a4a",
+    "LinearPointwiseFull.lean": "c0531d08fd5face92ec147cb72a3f25d85e6197fc8f7cbfc55d13acb4403fdbc"
+  },
+  "axiom_audit": {
+    "theorems": {
+      "LinearPointwiseFull.measurePreserving_integerIterate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ae_all_integer_translates_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.multipleAverage_ae_eq_all_lengths": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.convergesAE_congr": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.convergesAE_of_pointwise_difference": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.integerIterate_eq_zpow": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.integerIterate_add": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.integerIterate_commute": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.iterate_integerIterate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "pointwise_convergence_two_commuting": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.signed_bilinear_convergence": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.signed_single_convergence": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.GramEstimate.trace_mul_re_nonneg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.GramEstimate.trace_mul_re_le_of_posSemidef_sub": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.GramEstimate.finite_gram_residual_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwise.existsLeastIndex": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwise.existsGreatestBoundedIndex": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwise.existsExtremalWitness": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwise.noWitnessOfExtremalUpgrade": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.exists_measurable_bounded_representative": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.exists_measurable_bounded_representatives": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.exists_bounded_representatives_convergesAE_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.convergesAE_of_bounded_measurable_inputs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.measurable_groupedInputs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.memLp_groupedInputs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.multipleAverage_groupedInputs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.multipleAverage_groupedInputs_of_factorization": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.convergesAE_groupedInputs_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.exists_distinct_slopes_grouping": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.measurable_zeroSlopeFactor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.memLp_zeroSlopeFactor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.multipleAverage_remove_zero_slopes": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.convergesAE_of_remove_zero_slopes": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.tendsto_multipleAverage_empty": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.convergesAE_empty": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.exists_reduced_slopes": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.convergesAE_of_distinct_nonzero_slopes": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.orbitSpace_standardBorel": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.orbitMeasure_isProbability": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.measurable_orbitName": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.measurePreserving_orbitName": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.orbitName_semiconj": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.measurePreserving_orbitShift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.integerIterate_semiconj": [
+        "propext",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.multipleAverage_pullback": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.convergesAE_pullback": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.orbitName_integerIterate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.measurable_orbitCoordinate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.orbitCoordinate_comp_orbitName": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.memLp_orbitCoordinate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.multipleAverage_orbitName": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.convergesAE_of_orbitFactor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.fullPointwiseStatement_of_orbitSpaces": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.fullPointwiseStatement_of_standardBorel": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.conditionalLaw_reconstruct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.conditionalLaw_comp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.conditionalLaw_unique": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.measurable_conditionalLaw_apply": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.stronglyMeasurable_conditionalLaw_integral": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.conditionalLaw_condExp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.conditionalLaw_map_factor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.conditionalLaw_ae_fibre": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeKernel_apply": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeKernel_apply_rectangle": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoining_fst": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoining_snd": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoiningWithBase_fst": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoiningWithBase_snd": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoining_isProbabilityMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoiningWithBase_isProbabilityMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoining_rectangle": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoiningWithBase_rectangle": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.measurable_relativeKernel_apply": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeKernel_integral_mul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoiningWithBase_integral_mul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoining_integral_mul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoiningWithBase_condDistrib": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoiningWithBase_condExp_mul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoiningWithBase_ae_fibres": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoining_ae_same_fibre": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoining_map_factor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoining_map_factor_pair": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoining_conditionalLaw": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoining_condExp_mul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.stronglyMeasurable_conditional_product": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoining_condExp_mul_of_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.comp_comap_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.map_compProd_equiv": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.factor_measurePreserving": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.conditionalLaw_equivariant": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.conditionalLaw_equivariant_family": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoining_measurePreserving": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.measurable_spectralProjection_of_entries": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.spectralProjection_idempotent": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.rank_spectralProjection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.spectralResidual_bound_posSemidef": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.exists_measurable_spectral_truncation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.finite_gram_spectral_residual_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.lipschitzWith_clip": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.abs_sub_clip_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.approximationDegree_sqrt_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.tendsto_log_monomial_count_div_log": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.eventually_monomial_count_le_rpow": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.exists_clipping_polynomial_degree_sqrt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.exists_subpolynomial_clipping_family": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
+      ],
+      "LinearPointwiseFull.ofReal_realMultipleAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.realConvergesAE_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.complex_eq_sum_realComponents": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.norm_realComponent_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.measurable_realInputs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.memLp_realInputs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.norm_realInputs_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.complex_product_realExpansion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.multipleAverage_realExpansion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.multipleAverage_realExpansion_ae_all_lengths": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.convergesAE_of_realInputs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.fullPointwiseStatement_of_real_inputs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.fullPointwiseStatement_of_bounded_real_inputs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.fullPointwiseStatement_of_standard_bounded_real": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.gram_transform": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.gram_spectralRemainder": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.inner_spectralPart_original": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.norm_spectralPart_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.finrank_span_spectralPart_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.spectralPart_eq_starProjection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.spectral_family_residual_trace_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.measurable_spectralRepresentative": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedSampling.lintegral_event_test_le_of_joint_domination": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedSampling.lintegral_selected_event_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedSampling.sum_selected_event_tests_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedSampling.tsum_selected_event_tests_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedSampling.tendsto_tail_sup_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedSampling.tendsto_selected_event_tests_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedSampling.sum_sqrt_weighted_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedSampling.tsum_sqrt_weighted_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedSampling.tendsto_tsum_sqrt_selected_tail": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedSampling.summable_inverse_rankBudget_of_log_lower": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedSampling.eventually_logScale_dyadicBlockLength_lower": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedSampling.summable_inverse_rankBudget_dyadicBlockLength": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedSampling.tendsto_finiteGrid_selected_residual": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.measurable_integerIterate": [
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.coe_integerMeasurableEquiv": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.factor_semiconj_integer": [
+        "propext",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.sequenceBesselBound_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.SequenceBesselBound.memLp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.SequenceBesselBound.add": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.SequenceBesselBound.const_mul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.sq_integral_le_integral_sq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.SequenceBesselBound.sum_sq_integral_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.isConditionalBessel_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.ae_memLp_conditionalLaw": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.isConditionalBessel_of_integral_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.IsConditionalBessel.add": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.IsConditionalBessel.const_smul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.isClosed_besselClosure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.IsConditionalBessel.mem_closure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.equivariantConditionalLaw_of_factor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.IsConditionalBessel.comp_integer": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.IsConditionalBessel.mean_orbit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.IsConditionalBessel.mean_eq_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.IsConditionalBessel.condExp_eq_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.besselSubmodule_le_condExpL2_ker": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.besselClosure_le_condExpL2_ker": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.besselClosure_orthogonal_base": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.besselClosure_comp_integer": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.IsConditionalBessel.condExp_eq_zero_of_factor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.besselClosure_orthogonal_base_of_factor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBesselTransfer.stronglyMeasurable_kernelAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBesselTransfer.integral_comp_kernel": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBesselTransfer.kernelAverage_memLp_two": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBesselTransfer.sequenceBesselBound_kernelAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBesselTransfer.productSequence_memLp_two": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBesselTransfer.productSequence_besselBound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBesselTransfer.movingCoefficients_besselBound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.measurable_spectralProjection_of_entries": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.spectralProjection_idempotent": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.spectralPart_eq_starProjection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.inner_spectralPart_original": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.norm_spectralPart_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.finrank_span_spectralPart_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.gram_spectralRemainder_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.spectral_family_residual_trace_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.measurable_spectralRepresentative": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalSpectralFamily.measurable_kernelGram_entry": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalSpectralFamily.kernelGram_eq_gram": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalSpectralFamily.norm_kernelVector_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalSpectralFamily.kernelGram_posSemidef": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalSpectralFamily.measurable_kernelSpectralProjection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalSpectralFamily.transform_kernelVector_ae": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalSpectralFamily.measurable_conditionalSpectralRepresentative": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalSpectralFamily.conditionalSpectralRepresentative_ae_fibre": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalSpectralFamily.conditionalSpectralRepresentative_toLp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalSpectralFamily.conditionalSpectralRepresentative_toLp_norm_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ProductGram.realGram_symmetric": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ProductGram.productAverage_sq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ProductGram.integrable_gram_entry": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ProductGram.integrable_tensor_gram_entry": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ProductGram.integrable_productAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ProductGram.integrable_productAverage_sq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ProductGram.memLp_productAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ProductGram.integral_tensor_gram_entry": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ProductGram.integral_productAverage_sq_eq_sum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ProductGram.integral_productAverage_sq_eq_trace": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ProductGram.abs_integral_mul_le_sqrt_sq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ProductGram.memLp_weight_two": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ProductGram.abs_integral_weight_mul_le_sqrt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ProductGram.abs_integral_weight_mul_le_sqrt_div": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ProductGram.weighted_productAverage_le_sqrt_div": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.measurable_integerIterate": [
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.measurable_multipleAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.measurable_realMultipleAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.measurableSet_multipleAverage_converges": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.measurableSet_realMultipleAverage_converges": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.convergesAE_kernel_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.realConvergesAE_kernel_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.convergesAE_of_kernel_barycentre": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.realConvergesAE_of_kernel_barycentre": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ergodicBoundedRealPointwiseStatement_of_distinct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.boundedRealPointwiseStatement_of_ergodic": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.varadarajan_ergodic_decomposition"
+      ],
+      "LinearPointwiseFull.fullPointwiseStatement_of_standard_ergodic_bounded_real": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.varadarajan_ergodic_decomposition"
+      ],
+      "LinearPointwiseFull.fullPointwiseStatement_of_standard_ergodic_distinct_bounded_real": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.varadarajan_ergodic_decomposition"
+      ],
+      "LinearPointwiseFull.ConditionalBesselDynamics.sequenceBesselBound_congr_ae": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBesselDynamics.kernelAverage_orbit_ae": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBesselDynamics.conditionalKernelAverage_sequenceBesselBound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBesselDynamics.isConditionalBessel_kernelAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.groupedInputs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.zeroSlopeFactor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.integerMeasurableEquiv": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.finiteCombination": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.SequenceBesselBound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.orbitSequence": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.besselSubmodule": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.besselClosure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.EquivariantConditionalLaw": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBessel.conditionalMean": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBesselTransfer.kernelAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalBesselTransfer.productSequence": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalCorrelation.kernelAverage_integrable_norm_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalCorrelation.abs_integral_test_kernelAverage_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalCorrelation.correlation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalCorrelation.correlationL1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalCorrelation.correlationSquare": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalCorrelation.stronglyMeasurable_correlation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalCorrelation.norm_correlation_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalCorrelation.correlationL1_nonneg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalCorrelation.correlationL1_sq_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalCorrelation.integral_norm_doubleCorrelation_eq_lag": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalCorrelation.correlationL1_neg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalCorrelation.correlationL1_sub_eq_dist": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalCorrelation.integral_norm_pairCorrelation_eq_dist": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalCorrelation.tendsto_double_correlationL1_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalCorrelation.tendsto_double_conditionalMean_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalCorrelation.tendsto_double_conditionalMean_succ_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalCorrelation.integral_norm_condExp_eq_factorAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.coefficient": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.residual": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.residual_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.measurable_coefficient": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.measurable_residual": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.normalized": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.measurable_normalized": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.coefficient_eq_inner_div": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.residual_ae_gramSchmidt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.residual_toLp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.normalized_ae_gramSchmidtNormed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.normalized_toLp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.gramSchmidtNormed_inner_eq_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.sum_norm_gramSchmidtNormed_sq_le_finrank": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.sum_inner_gramSchmidtNormed_smul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.sum_inner_gramSchmidtNormed_sq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.conditionalLaw": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeKernel": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoining": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalJoinings.relativeJoiningWithBase": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankAlgebra.finrank_span_bilinear_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankAlgebra.germ_smul_mul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankAlgebra.germMul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankAlgebra.lpToGerm": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankAlgebra.lpToGerm_injective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankAlgebra.lpToGerm_toLp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankAlgebra.finrank_span_toLp_eq_germ": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankAlgebra.finrank_span_product_toLp_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankStability.finrank_span_reindex_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankStability.finrank_span_smul_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankStability.finiteSpan_zero_extend_reindex_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankStability.finrank_span_comp_toLp_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankStability.finrank_span_factor_mul_toLp_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankStability.conditional_factor_mul_rank_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankStability.conditional_comp_rank_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankStability.conditionalTestRank_comp_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankStability.maskedReindex": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankStability.measurable_maskedReindex": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankStability.norm_maskedReindex_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankStability.kernelVector_maskedReindex": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankStability.conditionalTestRank_maskedReindex_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankStability.conditionalTestRank_maskedReindex_comp_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.conditionalTestRank": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.conditional_bessel_sq_sum_integral_le_rank": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.conditionalBessel_rank_test_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.integerInterval": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.card_integerInterval": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.pairingAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.conditionalBessel_pairingAverage_tendsto_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.boundedTestLp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.norm_boundedTestLp_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.pairingAverageLp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.pairingAverageLp_toLp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.pairingAverageLp_dist_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.besselClosure_pairingAverageLp_tendsto_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.besselClosure_pairingAverage_tendsto_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.SubpolynomialGrowth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.LogSubpolynomialRank": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.LogSubpolynomialRank.subpolynomialGrowth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.SubpolynomialGrowth.mul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.SubpolynomialGrowth.sublinear": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalRankTest.one_input_rank_test": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalSpectralFamily.kernelGram": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalSpectralFamily.memLp_kernel_input": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalSpectralFamily.kernelVector": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalSpectralFamily.kernelVector_ae": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalSpectralFamily.spectralPart_kernelVector_ae": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalSpectralFamily.conditionalSpectralRepresentative": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalSquareTransfer.kernelAverage_mem_besselClosure_of_spectral_approximation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.host_assani_singular_joining"
+      ],
+      "LinearPointwiseFull.DifferencedRank.conditionalTestRank_product_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DifferencedRank.conditionalTestRank_shiftedTest_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DifferencedRank.conditionalTestRank_differencedTest_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ErgodicBoundedRealPointwiseStatement": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ErgodicDistinctBoundedRealPointwiseStatement": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SingularSpectralVector": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.OrthogonalToEigenfunctions": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.Published.host_assani_singular_joining": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.host_assani_singular_joining"
+      ],
+      "LinearPointwiseFull.Published.jackson_lipschitz_polynomial": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
+      ],
+      "LinearPointwiseFull.Published.varadarajan_ergodic_decomposition": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.varadarajan_ergodic_decomposition"
+      ],
+      "LinearPointwiseFull.Published.bergelson_weak_mixing_linear_L2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.bergelson_weak_mixing_linear_L2"
+      ],
+      "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
+      ],
+      "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination"
+      ],
+      "LinearPointwiseFull.FilledJoining.filledMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FilledJoining.kernel_fill_identity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FilledJoining.filledMeasure_map": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FilledJoining.filledMeasure_isProbabilityMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FilledJoining.absolutelyContinuous_filledMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FilledJoining.measurePreserving_remainder": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FilledJoining.filledMeasure_measurePreserving": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FilledJoining.remainder_eq_withDensity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FilledJoining.inverse_smul_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FilledJoining.filledMeasure_inv_isProbabilityMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.intervalIntegrable_of_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.abs_intervalIntegral_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.tendsto_intervalAverage_of_nat": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.phaseAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.measurable_phaseAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.abs_phaseAverage_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.integral_phaseAverage_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.ae_exists_timeAverage_limit_of_phase": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.ae_bilinear_real_convergence": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.iterate_flow": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.ae_bilinear_timeAverage_convergence": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.ae_single_timeAverage_convergence": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.stronglyMeasurable_timeAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.abs_timeAverage_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.exists_measurable_timeAverage_limit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.flowSample": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.measurable_flowSample": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.integral_single_timeAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.exists_single_timeAverage_limit_integral": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.exists_bilinear_selected_limit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowAverages.exists_flow_selected_law": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.GramEstimate.trace_mul_re_le_of_le_smul_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.GramEstimate.trace_re_le_card_of_diagonal_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.GramEstimate.normalized_trace_mul_re_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.GramEstimate.inv_sq_mul_trace_re_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.GramEstimate.normalized_trace_mul_re_le_nat": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.HostJoining.host_singular_joining_L2_second": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.host_assani_singular_joining"
+      ],
+      "LinearPointwiseFull.JoiningDisintegration.joiningKernel": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.JoiningDisintegration.joiningKernel_reconstruct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.JoiningDisintegration.joiningKernel_comp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.JoiningDisintegration.joiningKernel_map": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.JoiningDisintegration.joiningKernel_equivariant": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.JoiningDisintegration.integerIterate_prodCongr": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.JoiningDisintegration.integerIterate_power": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.JoiningDisintegration.joiningKernel_equivariant_integer": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.JoiningDisintegration.product_map_factor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.JoiningDisintegration.conditionalLaw_product_reconstruct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.JoiningDisintegration.kernel_ae_same_factor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.JoiningDisintegration.kernel_comp_conditionalLaw_product": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.JoiningDisintegration.joiningKernel_component_laws": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelBesselClosure.kernelAverage_product_memLp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelBesselClosure.kernelAverage_product_norm_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelBesselClosure.kernelAverage_product_sub_ae": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelBesselClosure.kernelAverage_product_dist_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelBesselClosure.kernelAverage_mem_besselClosure_of_bessel_approximation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelObservationDynamics.kernel_covariant_of_invariant_compProd": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelObservationDynamics.integerIterate_integerMeasurableEquiv": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelObservationDynamics.integerIterate_prodCongr": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelObservationDynamics.kernel_covariant_integer_of_invariant_joining": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelObservationDynamics.kernelAverage_integer_covariance": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelObservationDynamics.shifted_exponent_identity": [
+        "propext",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelObservationDynamics.kernelAverage_shift_after_translate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelObservationDynamics.integral_observation_shift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelSquare.square": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelSquare.square_fst": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelSquare.square_snd": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelSquare.square_swap": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelSquare.square_measurePreserving": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelSquare.square_integrable_mul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelSquare.square_integral_mul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.KernelSquare.kernelAverage_ae_zero_of_square_integral_eq_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.integerIterate": [
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.integerIterate_zero": [
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.integerIterate_ofNat": [
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.integerIterate_negSucc": [
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.multipleAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.multipleAverage_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConvergesAE": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FullPointwiseStatement": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.WeaklyMixing": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.WeakMixingLimitStatement": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.thresholdStep": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.thresholdRamp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.continuous_thresholdRamp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.eventually_thresholdRamp_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.continuousOn_real_spectrum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.spectralProjection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.eventually_cfc_thresholdRamp_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.tendsto_cfc_thresholdRamp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.continuous_cfc_on_hermitian": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.measurable_cfc_of_continuous": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.measurable_spectralProjection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.spectralProjection_isHermitian": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.spectralProjection_commute": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.spectralProjection_posSemidef": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.spectralProjection_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.spectralResidual": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.spectralResidual_eq_cfc": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.spectralResidual_posSemidef": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.spectralResidual_le_smul_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.trace_cfc_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.trace_spectralProjection_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.threshold_mul_rank_le_trace": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.rank_spectralProjection_le_trace_div": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.rank_spectralProjection_le_nat": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MeasurableSpectralProjection.measurable_spectralResidual": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MixingCorrelationAverage.sum_dist_row_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MixingCorrelationAverage.sum_dist_pairs_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MixingCorrelationAverage.average_dist_pairs_le_sqrt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MixingCorrelationAverage.tendsto_cesaro_zero_of_succ": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.MixingCorrelationAverage.tendsto_average_dist_pairs_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.OrbitSpace": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.orbitName": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.orbitShift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.orbitMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.orbitCoordinate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ProductGram.realGram": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ProductGram.productAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.clip": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.continuous_clip": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.abs_clip_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.clip_eq_self": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.abs_polynomial_le_of_clip_approximation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.abs_sub_polynomial_le_of_clip_approximation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.approximationDegree": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.approximationDegree_pos": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.approximationDegree_lower": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.approximationDegree_upper": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.jackson_error_at_approximationDegree": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.logScale": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.rankBudget": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.one_le_logScale": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.logScale_pos": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.one_le_rankBudget": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.tendsto_logScale": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.tendsto_logScale_three_halves": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.rankBudget_isEquivalent": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.sqrt_rankBudget_isBigO": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.log_rankBudget_add_one_isLittleO": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.degree_log_rankBudget_isLittleO": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.exists_clipping_polynomial": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
+      ],
+      "LinearPointwiseFull.RankBessel.HilbertBesselBound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankBessel.finiteSpan": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankBessel.mem_finiteSpan": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankBessel.HilbertBesselBound.sum_sq_inner_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankBessel.HilbertBesselBound.sum_sq_starProjection_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankBessel.HilbertBesselBound.sq_sum_inner_le_card_mul_finrank": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankBessel.norm_toLp_sq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankBessel.inner_toLp_eq_integral": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankBessel.sequenceBesselBound_toLp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankBessel.sequenceBesselBound_sum_sq_integral_mul_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankBessel.sequenceBesselBound_sum_sq_starProjection_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankBessel.sequenceBesselBound_sq_sum_integral_le_rank": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.norm_finite_average_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.orbitProduct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.observedTerm": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.zeroTest": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.shiftedTest": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.measurable_zeroTest": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.norm_zeroTest_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.measurable_shiftedTest": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.norm_shiftedTest_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.norm_observedTerm_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.observedTerm_zero_outside": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.observedAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.observedAverage_zeroTest": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.norm_observedAverage_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.sharedAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.observedTerm_shift_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.sharedAverage_eq_average_shifts": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.norm_observedAverage_sub_sharedAverage_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.norm_sharedAverage_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.correlationAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.sharedAverage_sq_le_correlationAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RankDifferencing.observedAverage_sq_le_correlationAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.realMultipleAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealConvergesAE": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.realComponent": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.componentWeight": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.expansionWeight": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.realInputs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FullRealPointwiseStatement": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.BoundedRealPointwiseStatement": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.thresholdStep": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.thresholdRamp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.continuous_thresholdRamp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.eventually_thresholdRamp_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.continuousOn_real_spectrum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.spectralProjection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.eventually_cfc_thresholdRamp_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.tendsto_cfc_thresholdRamp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.continuous_cfc_on_hermitian": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.measurable_cfc_of_continuous": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.measurable_spectralProjection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.spectralProjection_isHermitian": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.spectralProjection_commute": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.spectralProjection_posSemidef": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.spectralProjection_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.spectralResidual": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.spectralResidual_eq_cfc": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.spectralResidual_posSemidef": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.spectralResidual_le_smul_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.spectralResidual_bound_posSemidef": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.rank_spectralProjection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.trace_cfc": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.trace_spectralProjection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.threshold_mul_rank_le_trace": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.rank_spectralProjection_le_trace_div": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.rank_spectralProjection_le_nat": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.measurable_spectralResidual": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.exists_measurable_spectral_truncation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.trace_mul_nonneg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.trace_mul_le_of_posSemidef_sub": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.trace_le_card_of_diagonal_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.finite_gram_spectral_residual_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.transform": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.residual": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.inner_transform": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.gram_transform": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.transform_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.transform_sub": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.residual_eq_transform": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.gram_residual": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.inner_transform_residual": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.inner_transform_original": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.norm_transform_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.finrank_span_transform_le_rank": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.transformedSpan": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.starProjection_original": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.spectralPart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.spectralRemainder": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.gram_spectralPart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.gram_spectralRemainder": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.inner_spectralPart_remainder": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.finrank_span_spectralPart_le_of_trace": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.gram_diag_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.projectedRepresentative": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.projectedRepresentative_eq_transform": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.measurable_projectedRepresentative": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealSpectralFamily.measurable_spectralRemainderRepresentative": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedBoundary.intervalIntegrable_of_unit_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedBoundary.abs_interval_shift_sub_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedBoundary.timeAverage_eq_intervalIntegral": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedBoundary.abs_timeAverage_shift_sub_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedBoundary.abs_timeAverage_action_sub_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedBoundary.abs_integral_lengthSelectedMeasure_action_sub_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedBoundary.measurePreserving_lengthSelectedLimit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedBoundary.exists_flow_invariant_lengthSelected_law": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedExtension.factorAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedExtension.stronglyMeasurable_factorAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedExtension.factorAverage_condExp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedExtension.weighted_factorAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedExtension.factorAverage_comp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedExtension.weighted_factorAverage_comp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedExtension.norm_factorAverage_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedExtension.weighted_factorAverage_comp_of_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedExtension.integral_factorAverage_sq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedExtension.integral_factorAverage_sq_pos": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedExtension.integrated_weighted_factorAverage_comp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedExtension.square_identity_of_selected_limits": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.abs_prod_sub_prod_le_sum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.integrable_of_abs_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.slotProduct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.measurable_slotProduct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.abs_slotProduct_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.integrable_slotProduct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.integral_slotProduct_sub_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.clipUnit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.abs_clipUnit_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.abs_sub_clipUnit_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.continuous_clipUnit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.exists_continuous_unit_approximation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.tendsto_measurable_slotProduct_of_continuous": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.exists_compact_selected_law": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.tendsto_bounded_slotProduct_of_unit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.measurable_coordinateMap": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.integral_slotProduct_map": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.map_eval_coordinateMap": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.CompactModel": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.compactEmbedding": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.measurableEmbedding_compactEmbedding": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.exists_selected_law": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.slotProduct_indicators": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.measure_eq_of_slotProduct_integrals": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.measurable_coordinateAction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.measurePreserving_of_slotProduct_integrals": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.measurePreserving_of_selected_limits": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedLaw.exists_invariant_selected_law": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedMeasures.lengthWeight": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedMeasures.measurable_lengthWeight": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedMeasures.lintegral_lengthWeight": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedMeasures.lengthSelectedMeasure_isProbabilityMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedMarginals.weightedTimeAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedMarginals.stronglyMeasurable_weightedTimeAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedMarginals.norm_weightedTimeAverage_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedMarginals.integral_selectedMeasure_symm": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedMarginals.tendsto_integral_selectedMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedMarginals.timeAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedMarginals.weightedTimeAverage_lengthWeight": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedMarginals.tendsto_integral_lengthSelectedMeasure_of_timeAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedMarginals.exists_lengthSelected_law": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedMeasures.weightedMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedMeasures.selectedMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedMeasures.weightedMeasure_isProbabilityMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedMeasures.selectedMeasure_isProbabilityMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedMeasures.integral_selectedMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedMeasures.map_selectedMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedSampling.dyadicBlockLength": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedTensor.mulAt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedTensor.slotProduct_mulAt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedTensor.measurable_mulAt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedTensor.norm_mulAt_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedTensor.norm_slotProduct_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedTensor.rowColumnSlots": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedTensor.slotProduct_rowColumnSlots": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedTensor.measurable_rowColumnSlots": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedTensor.norm_rowColumnSlots_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedTensor.orbitSample": [
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedTensor.measurable_orbitSample": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedTensor.factorWeight": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedTensor.measurable_factorWeight": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedTensor.finite_square_identity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedTensor.IsSlotLimit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedTensor.square_identity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.sampleProduct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.sampleSum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.measurable_sampleProduct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.norm_sampleProduct_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.memLp_sampleProduct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.memLp_sampleSum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.integral_sampleSum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.sampleSum_sq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.integral_sampleSum_sq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.shared_sample_quadratic_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.shared_kernel_quadratic_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.norm_kernelAverage_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.kernelProduct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.measurable_kernelProduct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.norm_kernelProduct_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.norm_mul_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.memLp_weighted_kernelProduct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.shared_integral_quadratic_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.shared_finite_time_quadratic_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SharedObservation.shared_finite_time_average_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.transform": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.residual": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.inner_transform": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.transform_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.transform_sub": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.residual_eq_transform": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.gram_residual": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.inner_transform_residual": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.inner_transform_original": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.norm_transform_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.finrank_span_transform_le_rank": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.transformedSpan": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.starProjection_original": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.spectralPart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.spectralRemainder": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.gram_spectralPart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.inner_spectralPart_remainder": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.finrank_span_spectralPart_le_of_trace": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.gram_diag_re_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.gram_spectralRemainder_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.projectedRepresentative": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.projectedRepresentative_eq_transform": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.measurable_projectedRepresentative": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralFamily.measurable_spectralRemainderRepresentative": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralModel.Circle": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralModel.koopmanLp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralModel.memLp_fourier_mul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralModel.fourierMultiplier": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralModel.cyclicSubspace": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralModel.HasSpectralMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralModel.ComplexSequenceBesselBound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralSquareSingular.kernelAverage_singular_ae_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.host_assani_singular_joining"
+      ],
+      "LinearPointwiseFull.SpectralSquareSingular.conditionalKernelAverage_singular_ae_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.host_assani_singular_joining"
+      ],
+      "LinearPointwiseFull.SquarePairwise.square_secondCoordinates": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SquarePairwise.square_mixedCoordinates": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SquarePairwise.hostMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SquarePairwise.hostMeasure_pairwise": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SquarePairwise.hostMeasure_measurePreserving": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SquarePairwise.conditionalKernel_stable": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SquarePairwise.compProd_conditionalLaw_eq_relativeJoining": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.TimeShiftAveraging.sum_integerInterval_eq_sum_range": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.TimeShiftAveraging.sum_range_sub_sum_shift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.TimeShiftAveraging.norm_average_sub_shift_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.TimeShiftAveraging.norm_integer_average_sub_shift_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.TimeShiftAveraging.norm_average_sub_average_shifts_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.TimeShiftAveraging.norm_average_sub_finite_shifts_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.TimeShiftAveraging.sq_le_sq_add_twice_error": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.TimeShiftAveraging.fixed_shift_error_tendsto_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.WeakMixingIdentification.ae_tendsto_of_exists_limit_of_tendstoInMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.WeakMixingIdentification.weakMixingLimit_of_fullPointwise": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.bergelson_weak_mixing_linear_L2"
+      ],
+      "LinearPointwiseFull.CenteredKernelInputs.factorPart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CenteredKernelInputs.centeredHalf": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CenteredKernelInputs.measurable_factorPart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CenteredKernelInputs.norm_factorPart_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CenteredKernelInputs.measurable_centeredHalf": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CenteredKernelInputs.norm_centeredHalf_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CenteredKernelInputs.factorAverage_factorPart_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CenteredKernelInputs.factorAverage_centeredHalf_eq_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CenteredKernelInputs.kernelAverage_centered_decomposition": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CenteredKernelInputs.mixedScalar": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CenteredKernelInputs.prod_mixedScalar": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CenteredKernelInputs.prod_sub_prod_eq_twice_sum_mixed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CenteredKernelInputs.mixedInput": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CenteredKernelInputs.mixedInput_self": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CenteredKernelInputs.norm_mixedInput_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CenteredKernelInputs.measurable_mixedInput": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ComplexSpectralSquare.square_integrable_mul_conj": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ComplexSpectralSquare.kernelAverage_re_ae_zero_of_complex_square_eq_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ComplexSpectralSquare.kernelAverage_re_singular_ae_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.host_assani_singular_joining"
+      ],
+      "LinearPointwiseFull.ComplexSpectralSquare.conditionalKernelAverage_re_singular_ae_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.host_assani_singular_joining"
+      ],
+      "LinearPointwiseFull.ConditionalClipping.goodSet": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalClipping.polynomialTest": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalClipping.measurableSet_goodSet": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalClipping.measurable_polynomialTest": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalClipping.abs_le_of_mem_goodSet": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalClipping.abs_polynomialTest_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalClipping.quadratic_abs_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalClipping.pointwise_polynomialTest_error": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalClipping.integral_polynomialTest_error_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.frameEnergy": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.frameEnergy_nonneg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.measurable_frameEnergy": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.frameEnergy_integrable": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.integral_frameEnergy_le_finrank": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.ae_sq_le_norm_sq_mul_frameEnergy": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ConditionalGramSchmidt.ae_sq_le_frameEnergy": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CyclicOrthogonality.ae_eigen_iterate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CyclicOrthogonality.ae_eigen_integerIterate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CyclicOrthogonality.koopmanLp_eigen": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CyclicOrthogonality.orthogonalToEigenfunctions_of_mem_cyclic": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CyclicOrthogonality.exists_singular_bessel_approximation_orthogonal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
+      ],
+      "LinearPointwiseFull.CyclicSpectral.indicatorLp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CyclicSpectral.indicatorLp_ae": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CyclicSpectral.indicatorLp_add_compl": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CyclicSpectral.koopman_inner": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CyclicSpectral.spectralVector": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CyclicSpectral.spectralVector_mem_cyclic": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CyclicSpectral.spectralVector_add_compl": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CyclicSpectral.spectralVector_hasSpectralMeasure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CyclicSpectral.spectralVector_singular": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.CyclicSpectral.spectralVector_bessel": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.exists_differencing_parameters": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ErgodicConditionalSpectral.kernelAverage_mem_besselClosure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.host_assani_singular_joining",
+        "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
+      ],
+      "LinearPointwiseFull.FlowMean.invariantSigma": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.invariantSigma_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.invariants_le_invariantSigma": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.measurable_invariantSigma": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.measurable_birkhoffAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.abs_birkhoffAverage_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.integral_birkhoffAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.ae_birkhoffAverage_tendsto_condExp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.phaseMean": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.integral_phaseAverage_eq_birkhoff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.tendsto_integral_phaseAverage_phaseMean": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.integral_timeAverage_eq_integral_phaseAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.tendsto_integral_nat_timeAverage_phaseMean": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.integral_limit_eq_phaseMean": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.timeAverage_rescale": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.integral_limit_eq_scaled_phaseMean": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.tendsto_selected_bilinear_phaseMean": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.condExp_comp_eq_zero_of_commute": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.pairSlots": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.slotProduct_pairSlots": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.measurable_pairSlots": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.bounded_pairSlots": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.tendsto_pair_of_slotLimit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.integral_selectedLaw_pair_eq_phaseMean": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.FlowMean.integral_selectedLaw_pair_eq_zero_of_centered": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.systemProduct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.systemAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.measurable_systemProduct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.norm_systemProduct_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.integrable_test_systemProduct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.meanInputs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.halfInputs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.measurable_meanInputs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.norm_meanInputs_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.measurable_halfInputs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.norm_halfInputs_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.halfInputs_centered": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.norm_systemProduct_le_one_factor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.norm_integral_test_meanInputs_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.norm_systemAverage_meanInputs_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.telescopingInputs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.measurable_telescopingInputs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.norm_telescopingInputs_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.telescopingInputs_centered": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.systemProduct_centered_telescope": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.systemAverage_centered_telescope": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.CenteredTesting": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.sub_mean_average_tendsto_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.frozen_observation_step": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.memLp_boundedKernelAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PolynomialRank.wordProduct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PolynomialRank.wordSpan": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PolynomialRank.wordProduct_cons": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PolynomialRank.one_mem_wordSpan": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PolynomialRank.wordSpan_le_succ": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PolynomialRank.wordSpan_mono": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PolynomialRank.mul_smul_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PolynomialRank.mul_mem_wordSpan_succ": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PolynomialRank.pow_mem_wordSpan": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PolynomialRank.powerSum_mem_wordSpan": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PolynomialRank.finrank_wordSpan_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PolynomialRank.maskLinear": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PolynomialRank.finrank_masked_powerSums_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PolynomialRank.germ_polynomial_eq_powerSum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PolynomialRank.finrank_masked_polynomial_germs_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PolynomialRank.finrank_masked_polynomial_toLp_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PolynomialRank.finrank_masked_polynomial_toLp_le_budget": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.tendsto_zero_of_quadratic_errors": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RadonNikodymTruncation.exists_singular_ac_restriction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RadonNikodymTruncation.densityCut": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RadonNikodymTruncation.measurableSet_densityCut": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RadonNikodymTruncation.densityCut_mono": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RadonNikodymTruncation.densityCut_domination": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RadonNikodymTruncation.densityCut_compl_tendsto_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RadonNikodymTruncation.restrict_densityCut_domination": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RadonNikodymTruncation.indicator_densityCut_tendsto": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.RankTestFamily.difference": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.rankTestFamily_one_input": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealPartBessel.sequenceBesselBound_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealPartBessel.realPartLp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealPartBessel.realPartLp_ae": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealPartBessel.realPartLp_toLp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealPartBessel.realPartLp_toLp_ofReal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealPartBessel.realPartLp_coe": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RealPartBessel.real_bessel_approximation_of_complex": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.centeredTesting_of_card": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.centeredTesting_finite": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.repeated_observation_rank_test": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SpectralDecomposition.exists_singular_bessel_approximation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
+      ],
+      "LinearPointwiseFull.SelectedLaw.coordinateMap": [],
+      "LinearPointwiseFull.SelectedLaw.coordinateAction": [],
+      "LinearPointwiseFull.PolynomialRank.letter": []
+    },
+    "published_dependencies": {
+      "LinearPointwiseFull.QuantitativeClipping.exists_clipping_polynomial_degree_sqrt": [
+        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.exists_subpolynomial_clipping_family": [
+        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
+      ],
+      "LinearPointwiseFull.boundedRealPointwiseStatement_of_ergodic": [
+        "LinearPointwiseFull.Published.varadarajan_ergodic_decomposition"
+      ],
+      "LinearPointwiseFull.fullPointwiseStatement_of_standard_ergodic_bounded_real": [
+        "LinearPointwiseFull.Published.varadarajan_ergodic_decomposition"
+      ],
+      "LinearPointwiseFull.fullPointwiseStatement_of_standard_ergodic_distinct_bounded_real": [
+        "LinearPointwiseFull.Published.varadarajan_ergodic_decomposition"
+      ],
+      "LinearPointwiseFull.ConditionalSquareTransfer.kernelAverage_mem_besselClosure_of_spectral_approximation": [
+        "LinearPointwiseFull.Published.host_assani_singular_joining"
+      ],
+      "LinearPointwiseFull.Published.host_assani_singular_joining": [
+        "LinearPointwiseFull.Published.host_assani_singular_joining"
+      ],
+      "LinearPointwiseFull.Published.jackson_lipschitz_polynomial": [
+        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
+      ],
+      "LinearPointwiseFull.Published.varadarajan_ergodic_decomposition": [
+        "LinearPointwiseFull.Published.varadarajan_ergodic_decomposition"
+      ],
+      "LinearPointwiseFull.Published.bergelson_weak_mixing_linear_L2": [
+        "LinearPointwiseFull.Published.bergelson_weak_mixing_linear_L2"
+      ],
+      "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation": [
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
+      ],
+      "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination": [
+        "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination"
+      ],
+      "LinearPointwiseFull.HostJoining.host_singular_joining_L2_second": [
+        "LinearPointwiseFull.Published.host_assani_singular_joining"
+      ],
+      "LinearPointwiseFull.QuantitativeClipping.exists_clipping_polynomial": [
+        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
+      ],
+      "LinearPointwiseFull.SpectralSquareSingular.kernelAverage_singular_ae_zero": [
+        "LinearPointwiseFull.Published.host_assani_singular_joining"
+      ],
+      "LinearPointwiseFull.SpectralSquareSingular.conditionalKernelAverage_singular_ae_zero": [
+        "LinearPointwiseFull.Published.host_assani_singular_joining"
+      ],
+      "LinearPointwiseFull.WeakMixingIdentification.weakMixingLimit_of_fullPointwise": [
+        "LinearPointwiseFull.Published.bergelson_weak_mixing_linear_L2"
+      ],
+      "LinearPointwiseFull.ComplexSpectralSquare.kernelAverage_re_singular_ae_zero": [
+        "LinearPointwiseFull.Published.host_assani_singular_joining"
+      ],
+      "LinearPointwiseFull.ComplexSpectralSquare.conditionalKernelAverage_re_singular_ae_zero": [
+        "LinearPointwiseFull.Published.host_assani_singular_joining"
+      ],
+      "LinearPointwiseFull.CyclicOrthogonality.exists_singular_bessel_approximation_orthogonal": [
+        "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
+      ],
+      "LinearPointwiseFull.CyclicSpectral.spectralVector_bessel": [
+        "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination"
+      ],
+      "LinearPointwiseFull.ErgodicConditionalSpectral.kernelAverage_mem_besselClosure": [
+        "LinearPointwiseFull.Published.host_assani_singular_joining",
+        "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
+      ],
+      "LinearPointwiseFull.SpectralDecomposition.exists_singular_bessel_approximation": [
+        "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
+      ]
+    },
+    "unexpected_axioms": {}
+  }
+}

@@ -1,0 +1,20 @@
+import LinearPointwiseFull.ProductGram
+
+#check LinearPointwiseFull.ProductGram.integral_productAverage_sq_eq_trace
+#check LinearPointwiseFull.ProductGram.weighted_productAverage_le_sqrt_div
+
+#print axioms LinearPointwiseFull.ProductGram.realGram_symmetric
+#print axioms LinearPointwiseFull.ProductGram.productAverage_sq
+#print axioms LinearPointwiseFull.ProductGram.integrable_gram_entry
+#print axioms LinearPointwiseFull.ProductGram.integrable_tensor_gram_entry
+#print axioms LinearPointwiseFull.ProductGram.integrable_productAverage
+#print axioms LinearPointwiseFull.ProductGram.integrable_productAverage_sq
+#print axioms LinearPointwiseFull.ProductGram.memLp_productAverage
+#print axioms LinearPointwiseFull.ProductGram.integral_tensor_gram_entry
+#print axioms LinearPointwiseFull.ProductGram.integral_productAverage_sq_eq_sum
+#print axioms LinearPointwiseFull.ProductGram.integral_productAverage_sq_eq_trace
+#print axioms LinearPointwiseFull.ProductGram.abs_integral_mul_le_sqrt_sq
+#print axioms LinearPointwiseFull.ProductGram.memLp_weight_two
+#print axioms LinearPointwiseFull.ProductGram.abs_integral_weight_mul_le_sqrt
+#print axioms LinearPointwiseFull.ProductGram.abs_integral_weight_mul_le_sqrt_div
+#print axioms LinearPointwiseFull.ProductGram.weighted_productAverage_le_sqrt_div

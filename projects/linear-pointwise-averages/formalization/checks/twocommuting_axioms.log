@@ -1,0 +1,9 @@
+$ lake env lean checks/UpstreamAxiomCheck.lean
+pointwise_convergence_two_commuting.{u_1} {X : Type u_1} [MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] {T S : X → X} (hT : MeasureTheory.MeasurePreserving T μ μ)
+  (hS : MeasureTheory.MeasurePreserving S μ μ) (hTS : T ∘ S = S ∘ T) {p q : ENNReal} (hp : 1 ≤ p) (hq : 1 ≤ q)
+  (hpq : p⁻¹ + q⁻¹ ≤ 1) {f g : X → ℂ} (hf : MeasureTheory.MemLp f p μ) (hg : MeasureTheory.MemLp g q μ) :
+  ∀ᵐ (x : X) ∂μ,
+    ∃ L, Filter.Tendsto (fun N => (↑N)⁻¹ * ∑ n ∈ Finset.range N, f (T^[n] x) * g (S^[n] x)) Filter.atTop (nhds L)
+'pointwise_convergence_two_commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit status: 0

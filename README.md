@@ -14,7 +14,7 @@ python3 scripts/build.py
 
 The generator uses only the Python standard library. Commit both the source data and the generated HTML, sitemap, and robots file. GitHub Pages serves the committed files directly from `main`; it does not run the generator.
 
-Keep the paper array in the intended order: published papers first, followed by preprints. All author orders, publication details, and external links are stored in the data file. Update `updated` only when the site changes. The shared design is in `styles.css`.
+Keep the paper array in the intended order: published papers first, followed by preprints. Set `selected: true` only for preprints that should appear in the selected list. Unselected preprints remain in the source data and are not rendered. The current selection has five preprints: two from 2025 and three from 2026. All author orders, publication details, and external links are stored in the data file. Update `updated` only when the site changes. The shared design is in `styles.css`.
 
 ## Preview
 
@@ -26,7 +26,7 @@ Open the site at the server root. English pages are `/`, `/research/`, `/talks/`
 
 ## Search and compatibility
 
-The pages include distinct titles and descriptions, self-referencing canonical URLs, reciprocal English/Chinese language alternatives, and profile structured data on both home pages. `sitemap.xml` lists the eight public content pages; `robots.txt` permits crawling. These files support discovery and interpretation but do not guarantee search indexing or ranking.
+The pages include distinct titles and descriptions, self-referencing canonical URLs, reciprocal English/Chinese language alternatives, and profile structured data on both home pages. `sitemap.xml` lists the eight bilingual content pages and local article landing pages; `robots.txt` permits crawling. The paper landing page `papers/linear-pointwise-averages.html` is maintained as static HTML next to its PDF; it provides the full abstract and Google Scholar citation metadata. When changing the paper, keep the abstract, title, date and PDF link in sync. The generator adds local HTML article URLs from the selected paper records to the sitemap. These files support discovery and interpretation but do not guarantee search indexing or ranking.
 
 The small `main.js` preserves links to sections of the previous one-page site. It only redirects known old hash URLs to the corresponding new page; language selection uses ordinary links.
 
