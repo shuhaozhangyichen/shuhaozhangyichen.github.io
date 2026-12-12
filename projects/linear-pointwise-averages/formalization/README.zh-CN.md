@@ -1,96 +1,75 @@
-# 点态遍历论文的 Lean 形式化证书
+# Lean 4 形式化验证
 
-**状态：完整主定理和弱混合极限公式，已在明确登记的已发表外部输入下完成形式化验证。**
-最终命令 `python3 tools/verify_full.py` 的退出码为 **0**，状态为
-`complete_relative_to_published_inputs`。
+**[单一变换下线性多重遍历平均的点态收敛](https://shuhaozhangyichen.github.io/papers/linear-pointwise-averages.pdf)**
 
-论文作者：Zhuowen Guo, Zongrui Hu, Renhui Wan, Rongzhong Xiao, and Shuhao Zhang。
+Zhuowen Guo, Zongrui Hu, Renhui Wan, Rongzhong Xiao, Shuhao Zhang
 
-## 已证明的精确目标
+[English](README.md) · [证明入口](LinearPointwiseFull/MainTheorem.lean#L26-L34) · [公理依赖清单](checks/full_certificate.log) · [最终验证报告](checks/verification_status.json) · [源代码](LinearPointwiseFull/)
 
-证明入口是 [`MainTheorem.lean`](LinearPointwiseFull/MainTheorem.lean)。
-原始 [`MainStatement.lean`](LinearPointwiseFull/MainStatement.lean) 的锁定内容未改动。
+**Lean 4.35.0 验证了定理 1.1 在变换可逆、函数本质有界时的两项结论。** 证明将已发表的数学结果按所用形式登记为外部公理。点态收敛依赖其中 12 项，弱混合极限公式还用到 Bergelson 的 $L^2$ 定理，共 13 项。各项的假设、结论和文献出处见[外部公理登记表](EXTERNAL_INPUTS.json)。
 
-| 定理 | 验收类型 |
-|---|---|
-| `LinearPointwiseFull.mainTheorem` | 任意可测空间 `X` 上的 `FullPointwiseStatement X` |
-| `LinearPointwiseFull.weakMixingLimit` | 任意可测空间 `X` 上的 `WeakMixingLimitStatement X` |
+| 论文中的结论 | Lean 中的命题 | Lean 中的证明 |
+|---|---|---|
+| 定理 1.1 的几乎处处收敛 | [`FullPointwiseStatement`](LinearPointwiseFull/MainStatement.lean#L75-L79) | [`mainTheorem`](LinearPointwiseFull/MainTheorem.lean#L26-L29) |
+| 公式 (1.2) 的弱混合极限 | [`WeakMixingLimitStatement`](LinearPointwiseFull/MainStatement.lean#L88-L95) | [`weakMixingLimit`](LinearPointwiseFull/MainTheorem.lean#L33-L34) |
 
-对于任意概率空间、同一可逆双可测保测变换 $T$、任意有限整数斜率组
-$a_1,\ldots,a_d$ 及复值 $L^\infty$ 输入，平均
+论文还证明了满足 $\sum_i 1/p_i\le 1$ 的一般 $L^{p_i}$ 情形，以及各指数均非负时的不可逆情形。这两项推广尚未纳入 Lean 验证。
 
-\[
-\frac1N\sum_{n=1}^N\prod_{j=1}^d f_j(T^{a_jn}x)
-\]
+## 验证的数学命题
 
-沿全部正整数 $N$ 几乎处处收敛。包括空输入组、重复斜率、零斜率及负斜率；
-原概率空间不需要标准性、遍历性或混合性。零测集可依赖所固定的函数和斜率。
-当 $T$ 弱混合且斜率互异、非零时，极限为 $\prod_j\int f_j\,d\mu$。
-弱混合使用笛卡尔平方遍历的原始定义。
+设 $(X,\mathcal B,\mu)$ 为任意概率空间，$T$ 为可逆保测变换，且 $T^{-1}$ 可测。固定整数 $a_1,\ldots,a_d$ 和复值函数 $f_j\in L^\infty(\mu)$。[Lean 中定义的平均](LinearPointwiseFull/MainStatement.lean#L57-L61)为
 
-两个最终定理没有附加“复制律成立”“存在升级证人”“条件独立性成立”或
-“中心化平均已经收敛”等未完成证明的前提。
+$$
+A_N(x)=\frac{1}{N}\sum_{n=1}^{N}\prod_{j=1}^{d} f_j(T^{a_j n}x).
+$$
 
-## 验收记录
+**点态收敛。** 当 $N$ 沿全体正整数趋于无穷时，$A_N(x)$ 对 $\mu$ 几乎处处的 $x$ 收敛。允许指数为负、为零或重复，形式化命题还允许空乘积。此处无需假设概率空间具有标准性，也无需假设 $T$ 遍历。例外零测集可以依赖于所选的函数和指数。
 
-本次统一检查包含 **228 个工程模块**（另有总入口）、
-**1992 个公开具名声明**以及 **1993 项公理依赖检查**。
-全部工程模块构建通过，公开声明审计覆盖无缺项，未发现未经登记的公理。
-源码禁用项扫描没有 `sorry`、`admit`、`sorryAx` 或 `native_decide`。
+**弱混合极限。** 若 $T\times T$ 关于 $\mu\otimes\mu$ 遍历，且 $a_j$ 两两不同、均非零，则
 
-- [完整验收报告](checks/verification_status.json)：精确目标、全部源码哈希、工具链及依赖版本。
-- [最终目标证书输出](checks/full_certificate.log)：两个定理实际使用的传递公理。
-- [全工程审计报告](checks/auxiliary_status.json)：构建、覆盖检查及全部 1993 项依赖结果。
-- [审计命令清单](checks/VerifiedModules.lean)：保留原有检查并补齐全部新公开声明。
+$$
+\lim_{N\to\infty} A_N(x)=\prod_{j=1}^{d}\int_X f_j\,d\mu
+\qquad\mu\text{-a.e.}
+$$
 
-统一验收启动时间（UTC）：`2026-12-12T04:10:35.084097+00:00`。当前完成状态以完整验收报告为准；
-较早的局部检查点保留其对应阶段的信息。
+额外使用的第 13 项是 [Bergelson 的弱混合收敛定理](LinearPointwiseFull/ExternalPublished.lean#L134)。[极限识别的证明](LinearPointwiseFull/WeakMixingIdentification.lean#L24-L55)由 $L^2$ 收敛提取一个几乎处处收敛到积分乘积的子列。`mainTheorem` 已给出全序列几乎处处收敛，故两者极限相同。
 
-## 公理边界
+## 与定理 1.2 的关系
 
-主定理依赖 **12 项**已明确登记的经典输入；弱混合极限识别另用 Bergelson 的
-$L^2$ 极限定理，合计 **13 项**。完整登记见
-[`EXTERNAL_INPUTS.json`](EXTERNAL_INPUTS.json)，实际依赖列表见
-[依赖审查](audit/dependency_audit_20261212.md)。
+定理 1.2 中向远因子的归约出现在点态收敛的证明中。在标准遍历系统上，设 $\mathcal D$ 为[远因子](LinearPointwiseFull/DistalModel.lean#L119-L134)，且原系统在该因子上相对弱混合。若整数 $a_j$ 两两不同、均非零，实值可测函数满足 $|r_j|\le 1$，则 [`centeredUnitZero`](LinearPointwiseFull/CenteredPointwise.lean#L23-L39) 给出
 
-这些已经发表的外部结果仍是显式数学公理，其证明本身尚未在本工程重建。
-通往两个目标的新增论证已经以 Lean 证明接通。其余逻辑公理仅为
-`propext`、`Classical.choice`、`Quot.sound`。
+$$
+\exists j,\ \mathbb E(r_j\mid\mathcal D)=0
+\quad\Longrightarrow\quad
+A_N(r_1,\ldots,r_d)\longrightarrow 0\quad\mu\text{-a.e.}
+$$
 
-外部输入包括经典谱与 Bessel 结果、Jackson 逼近、遍历分解、Furstenberg–Zimmer
-结构定理、distal 系统点态定理、相对弱混合的 $L^2$ 定理及 distal joining 的
-经典因子结论。每项的精确前提、原文位置、特化方式和声明指纹均有记录。
-两项最新来源审查见 [distal 闭包](checks/DISTAL_CLOSURE_SOURCE_REVIEW.md) 与
-[distal joining](checks/DISTAL_DISJOINTNESS_SOURCE_REVIEW.md)。
+再由[多线性展开](LinearPointwiseFull/CenteredPointwiseReduction.lean#L76-L100)得到公式 (1.3) 在上述条件下的结论，具体应用见[条件期望归约](LinearPointwiseFull/CenteredPointwiseReduction.lean#L131-L144)。最终检查的两个命题均来自定理 1.1，未单独对定理 1.2 的完整表述出具验证结果。
 
-## 本轮闭合的主链
+正文第 4–7 节采用有限族加权平均的最大值估计和剩余类分解。Lean 证明采用[有限秩投影](LinearPointwiseFull/LowRankProjection.lean)和[悬挂流](LinearPointwiseFull/InitialSuspension.lean)。各论证与源文件的对应关系见[证明索引](../MANUSCRIPT_MAPPING.md)。
 
-实际条件平方与谱分解给出条件 Bessel 逼近；秩估计与可测低秩逼近接入实际选择测度，
-得到完整输出复制律。单坐标、同槽与异槽的条件分布被提升到完整参数数组，
-从而给实际新系统填满全部原系统律。新参数的 distality、两次选择同一原始长度
-子列的组合以及保持支撑、增加一个输出的证人构造都有证明。
+## 如何核对验证结果
 
-极端证人的全输出端点和单初始项端点被消去，其余情形与输出数极大性矛盾。
-真实非收敛事件又会产生同一类 dyadic-grid 证人，因此中心化平均必须几乎处处趋零。
-最后通过条件均值分解、distal 点态收敛及已验证的标准空间、遍历、实复输入归约，
-得到完整主定理，并用 $L^2$ 极限唯一性识别弱混合极限。
+1. [`MainStatement.lean`](LinearPointwiseFull/MainStatement.lean) 固定了两个命题的精确定义，其中的注释记录了提出目标时的状态。两个命题的证明见 [`MainTheorem.lean` 第 26–34 行](LinearPointwiseFull/MainTheorem.lean#L26-L34)。
+2. [`FullCertificate.lean`](checks/FullCertificate.lean#L11-L20) 核对两个证明的类型与原命题是否一致，再用 `#print axioms` 列出所有直接或间接依赖的公理。由[实际输出](checks/full_certificate.log)可见，除已登记的数学公理外，仅有 `propext`、`Classical.choice` 和 `Quot.sound`。
+3. 2026 年 12 月 12 日的[最终报告](checks/verification_status.json)记录的状态为 `complete_relative_to_published_inputs`。Lean 检查了从[外部公理](LinearPointwiseFull/ExternalPublished.lean)到两个结论的推导。外部定理本身的证明，以及登记的命题与原文是否相符，需另行核实。[依赖对照表](audit/dependency_audit_20261212.md)逐项列出两个结论所用的数学公理。另附[远扩张和连接](checks/DISTAL_DISJOINTNESS_SOURCE_REVIEW.md)以及[非遍历远系统](checks/DISTAL_CLOSURE_SOURCE_REVIEW.md)的文献核对记录。
 
-## 复现
+[辅助检查报告](checks/auxiliary_status.json)覆盖 228 个模块、1,992 个公开具名声明和 1,993 项公理依赖检查。其中的 `main_theorem_claimed: false` 只说明该步骤负责辅助检查。两个目标的验证结果记录在上面的最终报告中。源码检查未发现 `sorry`、`admit`、`sorryAx`、`native_decide` 或未经登记的公理。
 
-使用 Lean **4.35.0**，保留 `lake-manifest.json` 固定版本：
+Floris van Doorn、Polona Durcik、Joris Roos、Lenka Slavíková 和 Christoph Thiele 关于两个交换变换的点态定理已有 [Lean 证明](https://github.com/roos-j/lean-twocommuting/blob/2c01a4079a79bf59dd7c32906d2544c63aef011e/TwoCommuting/Theorems.lean)。本工程直接导入该证明，其[公理清单](checks/twocommuting_axioms.log)只含上述三项逻辑公理。
+
+## 复现方法
+
+按[环境说明](ENVIRONMENT.md)安装固定版本的工具链，保留 `lake-manifest.json`。在仓库根目录运行
 
 ```sh
+cd projects/linear-pointwise-averages/formalization
 lake exe cache get
 python3 tools/sync_auxiliary.py --check
 python3 tools/verify_auxiliary.py
 python3 tools/verify_full.py
 ```
 
-`--foundational` 模式会额外拒绝全部登记的外部数学公理；本次完成的是用户授权的
-相对形式化证书。后续可逐项用同类型的 Lean 定理替换这些外部公理。
-
-已导入的双交换点态定理保留 Floris van Doorn、Polona Durcik、Joris Roos、
-Lenka Slavikova、Christoph Thiele 的来源与归属，并以其固定版本的已有 Lean
-证明参与核查。
+最后一条命令的预期退出码为 `0`，状态为 `complete_relative_to_published_inputs`。另加 `--foundational` 会排除全部外部数学公理，包括本工程登记的 13 项。各次在线检查的结果见 [GitHub Actions](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/actions/workflows/linear-pointwise-formalization.yml)。
 
 形式化工作使用了 AI 辅助。

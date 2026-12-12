@@ -4,24 +4,26 @@
 
 **Lean verifies Theorem 1.1 for invertible transformations and essentially bounded inputs, including the weak-mixing limit (1.2), relative to the registered published theorems.** The paper also proves the extension to the stated $L^{p_i}$ range and the noninvertible case for nonnegative powers. These extensions are outside the two Lean targets.
 
-[Read the PDF](../../papers/linear-pointwise-averages.pdf) · [TeX](../../papers/linear-pointwise-averages.tex) · [Formalization status](FORMALIZATION_STATUS.md) · [Lean source and certificate](formalization/)
+[Read the PDF](../../papers/linear-pointwise-averages.pdf) · [TeX](../../papers/linear-pointwise-averages.tex) · [Lean verification](formalization/README.md) · [中文验证说明](formalization/README.zh-CN.md) · [Source](formalization/LinearPointwiseFull/) · [Axiom lists](formalization/checks/full_certificate.log)
 
 ## Verified statements
 
-The proof entry point is [`MainTheorem.lean`](formalization/LinearPointwiseFull/MainTheorem.lean). It proves both original targets from [`MainStatement.lean`](formalization/LinearPointwiseFull/MainStatement.lean):
+[MainStatement.lean](formalization/LinearPointwiseFull/MainStatement.lean#L75-L95) defines both propositions. The links below open their proofs in [MainTheorem.lean](formalization/LinearPointwiseFull/MainTheorem.lean#L26-L34).
 
 | Declaration | Conclusion |
 |---|---|
-| `LinearPointwiseFull.mainTheorem` | Almost-everywhere convergence along all positive integer lengths for any finite tuple of integer powers of one invertible probability-preserving transformation, with complex essentially bounded inputs. |
-| `LinearPointwiseFull.weakMixingLimit` | Under weak mixing and distinct nonzero integer powers, the limit is the product of the integrals of the inputs. |
+| [mainTheorem](formalization/LinearPointwiseFull/MainTheorem.lean#L26-L29) | Almost-everywhere convergence along all positive integer lengths for any finite tuple of integer powers of one invertible probability-preserving transformation, with complex essentially bounded inputs. |
+| [weakMixingLimit](formalization/LinearPointwiseFull/MainTheorem.lean#L33-L34) | Under weak mixing and distinct nonzero integer powers, the limit is the product of the integrals of the inputs. |
 
 The main statement allows arbitrary measurable probability spaces, nonergodic systems, repeated or zero powers, negative powers, and the empty tuple. The exceptional null set may depend on the fixed powers and functions.
+
+The proof uses the [centered case](formalization/LinearPointwiseFull/CenteredPointwise.lean#L23-L39) of the reduction in Theorem 1.2. The [final check](formalization/checks/FullCertificate.lean#L11-L20) tests the two conclusions in the table. See the [verification summary](FORMALIZATION_STATUS.md) for the scope of these checks.
 
 ## Certificate and scope
 
 The checked source contains **228 modules plus one aggregate entry point: 229 Lean source files**, with **1992 named public declarations** and **1993 axiom-dependency checks**. The full build and audit passed. No `sorry`, `admit`, `sorryAx`, `native_decide`, or unregistered mathematical axiom was found.
 
-The main theorem uses **12 registered published inputs**; the weak-mixing formula uses **13**, including Bergelson's published L² limit theorem. These external proofs are not reconstructed in this project. Their exact statements, sources, theorem locations and fingerprints are recorded in [`EXTERNAL_INPUTS.json`](formalization/EXTERNAL_INPUTS.json). The new argument connecting them to the two targets is proved in Lean.
+The convergence proof uses **12 registered mathematical axioms**. The weak-mixing formula uses **13**, including Bergelson's published L² limit theorem. These external proofs are not reconstructed in this project. Their exact statements, sources, theorem locations and fingerprints are recorded in [`EXTERNAL_INPUTS.json`](formalization/EXTERNAL_INPUTS.json). The new argument connecting them to the two targets is proved in Lean.
 
 The reproducible records are the [full acceptance report](formalization/checks/verification_status.json), [final target and axiom output](formalization/checks/full_certificate.log), and [whole-project build and audit](formalization/checks/auxiliary_status.json). The [proof mapping](MANUSCRIPT_MAPPING.md) explains the main modules and the differences between the discrete proof and the Lean argument.
 

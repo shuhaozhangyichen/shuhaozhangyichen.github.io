@@ -1,31 +1,16 @@
-# 完整形式化检查点
+# Lean 验证结果
 
-**已完成：完整主定理及弱混合极限公式通过 Lean 4.35.0 内核检查和传递公理审计。**
-本结论明确相对于 `EXTERNAL_INPUTS.json` 中登记的已发表外部输入。
+[论文](https://shuhaozhangyichen.github.io/papers/linear-pointwise-averages.pdf) · [中文说明](README.zh-CN.md) · [English](README.md) · [最终验证报告](checks/verification_status.json)
 
-作者：Zhuowen Guo, Zongrui Hu, Renhui Wan, Rongzhong Xiao, and Shuhao Zhang。
+2026 年 12 月 12 日的验证记录显示，Lean 4.35.0 在已登记的外部数学公理下通过了以下两项检查。两项均假定 $T$ 可逆、双可测且保测，$f_j\in L^\infty(\mu)$。
 
-最终验收状态：`complete_relative_to_published_inputs`；退出码：`0`。
-统一验收启动时间（UTC）：`2026-12-12T04:10:35.084097+00:00`。
+| 结论 | 假设 | 证明及外部公理 |
+|---|---|---|
+| 定理 1.1 的几乎处处收敛 | 任意有限组整数指数 | [`mainTheorem`](LinearPointwiseFull/MainTheorem.lean#L26-L29) · [12 项](checks/full_certificate.log#L1-L15) |
+| 公式 (1.2) 的积分乘积极限 | 另假设弱混合，指数互异且均非零 | [`weakMixingLimit`](LinearPointwiseFull/MainTheorem.lean#L33-L34) · [13 项](checks/full_certificate.log#L16-L31) |
 
-精确定理为 `LinearPointwiseFull.mainTheorem` 和
-`LinearPointwiseFull.weakMixingLimit`，证明文件为
-[`MainTheorem.lean`](LinearPointwiseFull/MainTheorem.lean)。
-`MainStatement.lean` 的原始锁定哈希未变。
+第 13 项是 Bergelson 的弱混合 $L^2$ 收敛定理。各项已发表结果的陈述、出处和使用方式见[登记表](EXTERNAL_INPUTS.json)。Lean 验证了从这些假设到上述结论的推导，外部数学公理本身的证明未在本工程中重建。
 
-| 项目 | 结果 |
-|---|---|
-| 完整目标证书 | 两个原始目标均通过 |
-| 工程模块 | 228 个，另有总入口；全部构建通过 |
-| 公开具名声明 | 1992 个，审计覆盖完整 |
-| 传递公理检查 | 1993 项，未经登记公理 0 项 |
-| 主定理外部输入 | 12 项已发表结果的明确登记 |
-| 弱混合公式外部输入 | 13 项，包括 Bergelson $L^2$ 极限定理 |
-| 禁用证明逃逸 | `sorry` / `admit` / `sorryAx` / `native_decide` 均未出现 |
+一般 $L^{p_i}$ 输入及不可逆变换的推广未纳入上述检查。定理 1.2 中的[中心化论证](LinearPointwiseFull/CenteredPointwise.lean#L23-L39)用于证明收敛，定理 1.2 的完整表述没有单独列为验证目标。
 
-没有剩余的主定理证明缺口。尚可继续的独立工作是将登记的经典外部公理逐项替换为
-相同类型的 Lean 定理；这不属于当前授权验收口径下的缺口。
-
-详见 [完整验收报告](checks/verification_status.json)、
-[最终证书输出](checks/full_certificate.log)、[中文说明](README.zh-CN.md)
-及 [外部输入登记](EXTERNAL_INPUTS.json)。
+[最终检查](checks/FullCertificate.lean#L11-L20)核对了两个命题的类型并输出公理依赖。最终状态为 `complete_relative_to_published_inputs`。源码与公开声明的覆盖情况另见[辅助报告](checks/auxiliary_status.json)。

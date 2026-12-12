@@ -2,20 +2,22 @@
 
 [论文](../../papers/linear-pointwise-averages.pdf)的定理 1.1 在 $T$ 可逆、$f_i\in L^\infty(\mu)$ 时的点态收敛结论及弱混合极限公式 (1.2) 是本工程的两个验证目标。正文第 7 节还证明了 $\sum_i1/p_i\le1$ 时的推广，以及各指数非负时不可逆变换的情形。这两项推广未纳入 Lean 的验证目标。
 
-## 完整证明入口
+## 两个验证目标
 
-[`MainTheorem.lean`](formalization/LinearPointwiseFull/MainTheorem.lean) 给出 `LinearPointwiseFull.mainTheorem` 与 `LinearPointwiseFull.weakMixingLimit`。二者分别具有原始锁定目标 `FullPointwiseStatement X` 与 `WeakMixingLimitStatement X` 的类型。完整目标与实际传递公理见[验收报告](formalization/checks/verification_status.json)及[证书输出](formalization/checks/full_certificate.log)。
+[`MainTheorem.lean`](formalization/LinearPointwiseFull/MainTheorem.lean) 给出 `LinearPointwiseFull.mainTheorem` 与 `LinearPointwiseFull.weakMixingLimit`。二者分别具有 `FullPointwiseStatement X` 与 `WeakMixingLimitStatement X` 的类型。精确定义和公理依赖见[验收报告](formalization/checks/verification_status.json)及[证书输出](formalization/checks/full_certificate.log)。
+
+定理 1.2 对应的[中心化命题](formalization/LinearPointwiseFull/CenteredPointwise.lean#L23-L39)与[条件期望归约](formalization/LinearPointwiseFull/CenteredPointwiseReduction.lean#L76-L100)用于证明定理 1.1。最终核对的两个命题见 [FullCertificate.lean](formalization/checks/FullCertificate.lean#L11-L20)。[中文说明](formalization/README.zh-CN.md)列出了每个命题的假设、证明入口和外部公理。
 
 | 证明环节 | 主要模块 |
 |---|---|
 | 任意可测空间、有界代表元、实复输入及遍历归约 | `OrbitFactor`、`BoundedRepresentatives`、`AverageAlgebra`、`RealReduction`、`ErgodicReduction` |
-| 实际条件平方、谱分解与条件 Bessel 逼近 | `ActualFilledSquare`、`JoiningComponentMixture`、`RelativeJoiningSpectral`、`ConditionalSquareLemma`、`ComplementaryBesselFromSquare` |
+| 条件平方、谱分解与条件 Bessel 逼近 | `ActualFilledSquare`、`JoiningComponentMixture`、`RelativeJoiningSpectral`、`ConditionalSquareLemma`、`ComplementaryBesselFromSquare` |
 | 重复观察的秩估计、可测正交化与低秩逼近 | `RepeatedObservationRank`、`ConditionalGramSchmidt`、`ConditionalClipping`、`PolynomialRank`、`LowRankProjection` |
 | 可测谱投影及纤维代表元 | `RealSpectralFamily`、`ConditionalSpectralFamily` |
-| 实际选择测度、完整参数条件律及输出乘积律 | `SelectedLaw`、`SelectedFullParameterLaws`、`SelectedCopyBessel`、`SelectedCopyTheorem` |
+| 选择测度、给定全部参数的条件分布及输出乘积分布 | `SelectedLaw`、`SelectedFullParameterLaws`、`SelectedCopyBessel`、`SelectedCopyTheorem` |
 | 可容许扩张与极端见证矛盾 | `AnalyticWitnessExtension`、`AnalyticWitnessDistal`、`AnalyticWitnessLaws`、`AnalyticWitnessElimination` |
 | 从实际非收敛事件构造见证并推出中心化收敛 | `InitialAnalyticWitnessPublished`、`GridWitnessReduction`、`CenteredPointwise` |
-| 合成完整主定理及识别弱混合极限 | `CenteredPointwiseReduction`、`MainTheorem`、`WeakMixingIdentification` |
+| 对有界函数证明点态收敛并识别弱混合极限 | `CenteredPointwiseReduction`、`MainTheorem`、`WeakMixingIdentification` |
 
 模块位于 [`formalization/LinearPointwiseFull/`](formalization/LinearPointwiseFull/)。
 

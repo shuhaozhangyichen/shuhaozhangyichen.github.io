@@ -1,130 +1,75 @@
-# Linear pointwise averages: Lean certificate
+# Formal verification in Lean 4
 
-**Status: complete relative to the explicitly registered published inputs.**
-Both exact target declarations have passed Lean's kernel and the full
-transitive axiom audit. The acceptance command `python3 tools/verify_full.py`
-returned exit code **0**, with status `complete_relative_to_published_inputs`.
+**[Pointwise convergence of linear multiple ergodic averages for one transformation](https://shuhaozhangyichen.github.io/papers/linear-pointwise-averages.pdf)**
 
-This project accompanies the manuscript by **Zhuowen Guo, Zongrui Hu, Renhui Wan, Rongzhong Xiao, and Shuhao Zhang**. The declared scope of
-the certificate is the two mathematical statements below. Results registered
-in `EXTERNAL_INPUTS.json` remain explicit mathematical axioms; their proofs
-have not been formalized in this project. The new proof leading to the two
-targets is checked from these inputs and Lean's standard logical foundation.
+Zhuowen Guo, Zongrui Hu, Renhui Wan, Rongzhong Xiao and Shuhao Zhang
 
-## Exact statements proved
+[中文说明](README.zh-CN.md) · [Proofs](LinearPointwiseFull/MainTheorem.lean#L26-L34) · [Axiom lists](checks/full_certificate.log) · [Verification report](checks/verification_status.json) · [Source files](LinearPointwiseFull/)
 
-The proof entry point is [`MainTheorem.lean`](LinearPointwiseFull/MainTheorem.lean).
-The original definitions in [`MainStatement.lean`](LinearPointwiseFull/MainStatement.lean)
-retain their locked SHA-256 fingerprint.
+**Lean 4.35.0 checked two conclusions of Theorem 1.1 for invertible transformations and essentially bounded functions.** The convergence proof uses 12 published statements as explicit axioms. Identifying the weak-mixing limit uses the same 12 plus Bergelson’s $L^2$ theorem. The [registry](EXTERNAL_INPUTS.json) gives their precise hypotheses and sources.
 
-| Declaration | Exact conclusion |
-|---|---|
-| `LinearPointwiseFull.mainTheorem` | `FullPointwiseStatement X`, for every measurable space `X` |
-| `LinearPointwiseFull.weakMixingLimit` | `WeakMixingLimitStatement X`, for every measurable space `X` |
+| Result in the paper | Statement in Lean | Proof in Lean |
+|---|---|---|
+| Theorem 1.1, almost-everywhere convergence | [`FullPointwiseStatement`](LinearPointwiseFull/MainStatement.lean#L75-L79) | [`mainTheorem`](LinearPointwiseFull/MainTheorem.lean#L26-L29) |
+| Formula (1.2), weak-mixing limit | [`WeakMixingLimitStatement`](LinearPointwiseFull/MainStatement.lean#L88-L95) | [`weakMixingLimit`](LinearPointwiseFull/MainTheorem.lean#L33-L34) |
 
-For any probability measure, invertible bimeasurable measure-preserving `T`,
-finite integer tuple `a`, and complex essentially bounded inputs, the actual
-averages
+The paper also treats general $L^{p_i}$ inputs with $\sum_i 1/p_i\le 1$ and noninvertible transformations with nonnegative powers. These extensions lie outside the two Lean statements.
 
-\[
-\frac1N\sum_{n=1}^{N}\prod_{j=1}^{d}f_j(T^{a_jn}x)
-\]
+## Exact hypotheses and conclusions
 
-converge almost everywhere along all positive integers. The theorem includes
-the empty tuple, repeated slopes, zero slopes and negative slopes. The null
-set may depend on the fixed slopes and input functions. No standard Borel,
-ergodicity or mixing assumption is added to this statement.
+Let $(X,\mathcal B,\mu)$ be a probability space and $T$ an invertible measure-preserving transformation with measurable inverse. Fix integers $a_1,\ldots,a_d$ and complex functions $f_j\in L^\infty(\mu)$. The [average in Lean](LinearPointwiseFull/MainStatement.lean#L57-L61) is
 
-Under weak mixing, defined by ergodicity of the Cartesian square, and distinct
-nonzero slopes, the pointwise limit is
+$$
+A_N(x)=\frac{1}{N}\sum_{n=1}^{N}\prod_{j=1}^{d} f_j(T^{a_j n}x).
+$$
 
-\[
-\prod_{j=1}^{d}\int f_j\,d\mu.
-\]
+**Convergence.** For $\mu$-almost every $x$, the sequence $A_N(x)$ converges as $N$ runs through all positive integers. The integers $a_j$ may be negative, zero or repeated. The formal statement also allows the empty product. Neither ergodicity nor a standard Borel hypothesis is required. The exceptional set may depend on the functions and powers.
 
-The two proofs have no additional copy-law, Bessel, witness-existence,
-conditional-independence or centered-convergence assumptions.
+**Weak mixing.** If $T\times T$ is ergodic for $\mu\otimes\mu$ and the $a_j$ are pairwise distinct and nonzero, then
 
-## Verification evidence
+$$
+\lim_{N\to\infty} A_N(x)=\prod_{j=1}^{d}\int_X f_j\,d\mu
+\qquad\text{for }\mu\text{-almost every }x.
+$$
 
-The current checked source contains **228 modules**, plus the aggregate
-entry point, and **1992 named public declarations**. The unified audit
-contains **1993 checks**, including the imported two-commuting theorem.
+The additional axiom is [Bergelson's weak-mixing theorem](LinearPointwiseFull/ExternalPublished.lean#L134). From $L^2$ convergence, the [Lean proof](LinearPointwiseFull/WeakMixingIdentification.lean#L24-L55) extracts a subsequence converging almost everywhere to the product of integrals. The full sequence already converges by `mainTheorem`, so the two limits agree.
 
-- [`checks/verification_status.json`](checks/verification_status.json): full
-  target acceptance, source hashes, compiler/dependency pins and exact axioms.
-- [`checks/full_certificate.log`](checks/full_certificate.log): successful
-  exact-target checks and the transitive axioms of both final theorems.
-- [`checks/auxiliary_status.json`](checks/auxiliary_status.json): whole-source
-  build, public-declaration coverage and all 1993 axiom reports.
-- [`checks/VerifiedModules.lean`](checks/VerifiedModules.lean): explicit audit
-  commands, including all previously checked declarations.
+## Relation to Theorem 1.2
 
-The source scan found no `sorry`, `admit`, `sorryAx`, `native_decide` or
-unregistered axiom. No unexpected axiom occurs in the audited declarations.
-The main theorem uses **12** registered published inputs; weak-mixing limit
-identification additionally uses Bergelson's published L2 limit theorem,
-giving **13**. The remaining logical axioms are exactly `propext`,
-`Classical.choice` and `Quot.sound`.
+The pointwise reduction to a distal factor enters the proof of convergence. For an ergodic standard system, consider a [distal factor](LinearPointwiseFull/DistalModel.lean#L119-L134) $\mathcal D$ over which the extension is relatively weakly mixing. For distinct nonzero powers and measurable real functions $|r_j|\le 1$, the [centered theorem](LinearPointwiseFull/CenteredPointwise.lean#L23-L39) gives
 
-Checked at **2026-12-12T04:10:35.084097+00:00**. The authoritative completion result is the full
-verification status above; older scoped checkpoints record their own earlier
-stage of the development.
+$$
+\mathbb E(r_j\mid\mathcal D)=0\ \text{for some }j
+\quad\Longrightarrow\quad
+A_N(r_1,\ldots,r_d)\longrightarrow 0\quad\mu\text{-a.e.}
+$$
 
-## Proved proof chain
+[Multilinearity](LinearPointwiseFull/CenteredPointwiseReduction.lean#L76-L100) gives (1.3) for these functions. The [proof of convergence](LinearPointwiseFull/CenteredPointwiseReduction.lean#L131-L144) uses this special case. The full statement of Theorem 1.2 is outside the two final checks.
 
-| Part | Main modules |
-|---|---|
-| Arbitrary-space, complex-input and ergodic reductions | `OrbitFactor`, `BoundedRepresentatives`, `AverageAlgebra`, `RealReduction`, `ErgodicReduction` |
-| Actual conditional square, spectral decomposition and Bessel approximation | `ActualFilledSquare`, `JoiningComponentMixture`, `RelativeJoiningSpectral`, `ConditionalSquareLemma`, `ComplementaryBesselFromSquare` |
-| Repeated-observation rank estimates and measurable low-rank approximation | `RepeatedObservationRank`, `ConditionalGramSchmidt`, `ConditionalClipping`, `PolynomialRank`, `LowRankProjection` |
-| Actual selected laws, full-parameter conditional laws and complete output copy law | `SelectedLaw`, `SelectedFullParameterLaws`, `SelectedCopyBessel`, `SelectedCopyTheorem` |
-| Admissible extension and global extremal contradiction | `AnalyticWitnessExtension`, `AnalyticWitnessDistal`, `AnalyticWitnessLaws`, `AnalyticWitnessElimination` |
-| Actual nonconvergence witness and centered pointwise conclusion | `InitialAnalyticWitnessPublished`, `GridWitnessReduction`, `CenteredPointwise` |
-| Exact final statements | `CenteredPointwiseReduction`, `MainTheorem`, `WeakMixingIdentification` |
+Sections 4–7 of the paper use finite maxima and residue classes. The Lean argument uses [finite-rank projections](LinearPointwiseFull/LowRankProjection.lean) and a [suspension flow](LinearPointwiseFull/InitialSuspension.lean). The [proof guide](../MANUSCRIPT_MAPPING.md) identifies the corresponding modules.
 
-The extension uses the actual conditional distributions, finite pair-density
-bounds and distal parameter law. Its two selected limits use a composition of
-subsequences of one original length selector. The witness contradiction
-constructs a new witness of unchanged support and one more output; it does
-not assume the existence of this upgrade.
+## How to read the verification records
 
-## Published inputs and reproducibility
+1. [`MainStatement.lean`](LinearPointwiseFull/MainStatement.lean) fixes the propositions. Its comments describe the goals when they were defined. [`MainTheorem.lean`](LinearPointwiseFull/MainTheorem.lean#L26-L34) supplies the proofs.
+2. [`FullCertificate.lean`](checks/FullCertificate.lean#L11-L20) checks both proofs against those exact propositions and runs `#print axioms`. The [output](checks/full_certificate.log) lists every axiom used transitively. Besides the registered mathematical statements, the lists contain `propext`, `Classical.choice` and `Quot.sound`.
+3. The [full report](checks/verification_status.json) dated 12 December 2026 records `complete_relative_to_published_inputs`. This means Lean checked the deductions from the [declared mathematical axioms](LinearPointwiseFull/ExternalPublished.lean). Their proofs and the correspondence of each declaration with its cited source require separate verification. The [dependency table](audit/dependency_audit_20261212.md) shows which axioms each proof uses. See also the source notes on [distal extensions and joinings](checks/DISTAL_DISJOINTNESS_SOURCE_REVIEW.md) and [nonergodic distal systems](checks/DISTAL_CLOSURE_SOURCE_REVIEW.md).
 
-[`EXTERNAL_INPUTS.json`](EXTERNAL_INPUTS.json) records all 13 exact signatures,
-declaration fingerprints, published sources, theorem locations and
-specializations. [`audit/dependency_audit_20261212.md`](audit/dependency_audit_20261212.md)
-lists their actual use in the two final statements. The source reviews for
-the nonergodic distal joining inputs are in
-[`DISTAL_CLOSURE_SOURCE_REVIEW.md`](checks/DISTAL_CLOSURE_SOURCE_REVIEW.md) and
-[`DISTAL_DISJOINTNESS_SOURCE_REVIEW.md`](checks/DISTAL_DISJOINTNESS_SOURCE_REVIEW.md).
+The [auxiliary report](checks/auxiliary_status.json) covers 228 modules, 1,992 named public declarations and 1,993 axiom checks. Its `main_theorem_claimed: false` field describes the scope of that preliminary check. The two final results are recorded separately in the full report. The source check found no `sorry`, `admit`, `sorryAx`, `native_decide` or unregistered axiom.
 
-Use Lean **4.35.0** and retain `lake-manifest.json`. The immutable dependency
-revisions are mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` and
-lean-twocommuting `2c01a4079a79bf59dd7c32906d2544c63aef011e`.
+The pointwise theorem for two commuting transformations by Floris van Doorn, Polona Durcik, Joris Roos, Lenka Slavíková and Christoph Thiele is imported with its [Lean proof](https://github.com/roos-j/lean-twocommuting/blob/2c01a4079a79bf59dd7c32906d2544c63aef011e/TwoCommuting/Theorems.lean). Its [axiom list](checks/twocommuting_axioms.log) contains only the three logical axioms above.
+
+## Reproduce the checks
+
+Use the [pinned environment](ENVIRONMENT.md) and keep `lake-manifest.json` unchanged. From the repository root, run
 
 ```sh
+cd projects/linear-pointwise-averages/formalization
 lake exe cache get
 python3 tools/sync_auxiliary.py --check
 python3 tools/verify_auxiliary.py
 python3 tools/verify_full.py
 ```
 
-`verify_full.py` checks the original exact target types and rejects proof
-escapes, changed statements, unregistered inputs and unexpected transitive
-axioms. Its `--foundational` mode intentionally rejects the registered
-external mathematical axioms; this is a relative certificate, not a claim
-that those external proofs have been reconstructed in Lean. Each external
-input can be replaced later by a theorem of the identical type.
-
-## Attribution
-
-The imported two-commuting pointwise theorem is the proved work of Floris
-van Doorn, Polona Durcik, Joris Roos, Lenka Slavikova, and Christoph Thiele.
-See the [pinned upstream source](https://github.com/roos-j/lean-twocommuting/blob/2c01a4079a79bf59dd7c32906d2544c63aef011e/TwoCommuting/Theorems.lean).
-Its source retains its own license and attribution. It is replayed as a
-proved dependency rather than declared as an external axiom.
+The final command should exit with code `0` and report `complete_relative_to_published_inputs`. The optional `--foundational` mode rejects all external mathematical axioms, including the 13 registered here. [GitHub Actions](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/actions/workflows/linear-pointwise-formalization.yml) shows the check results for each tested commit.
 
 The Lean 4 formalization was developed with AI assistance.
-The scope of machine verification is determined by the exact statements,
-proof terms and disclosed axiom dependencies above.

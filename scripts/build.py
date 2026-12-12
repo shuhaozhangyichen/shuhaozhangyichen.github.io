@@ -155,8 +155,13 @@ def document(page, lang, body):
 '''
 
 
-def paper_links(paper):
-    return ''.join(extlink(link['href'], escape(link['label']), f' aria-label="{escape(link["aria_label"], quote=True)}"') for link in paper['links'])
+def paper_links(paper, lang):
+    links = []
+    for item in paper['links']:
+        link = item.get(lang, item)
+        aria = escape(link['aria_label'], quote=True)
+        links.append(extlink(link['href'], escape(link['label']), f' aria-label="{aria}"'))
+    return ''.join(links)
 
 
 def paper_formalization_note(paper, lang):
@@ -169,7 +174,7 @@ def paper_row(paper, index, lang):
   <span class="paper-number" aria-hidden="true">{index}.</span>
   <div class="paper-body"><h3 class="paper-title">{extlink(paper['title_url'], paper['title_html'])}</h3>
   <p class="authors">{paper['authors_html']}</p><p class="publication">{paper['publication_html'][lang]}</p>{paper_formalization_note(paper, lang)}</div>
-  <div class="paper-links">{paper_links(paper)}</div>
+  <div class="paper-links">{paper_links(paper, lang)}</div>
 </li>'''
 
 
@@ -186,7 +191,7 @@ def home(lang):
         name = '张书豪 <span class="name-secondary" lang="en">Shuhao Zhang</span>'
     recent = []
     for paper in [p for p in VISIBLE_PAPERS if p['status'] == 'preprint'][:2]:
-        recent.append(f'''<li><h3 class="paper-title">{extlink(paper['title_url'], paper['title_html'])}</h3><p class="authors">{paper['authors_html']}</p>{paper_formalization_note(paper, lang)}<div class="paper-links">{paper_links(paper)}</div></li>''')
+        recent.append(f'''<li><h3 class="paper-title">{extlink(paper['title_url'], paper['title_html'])}</h3><p class="authors">{paper['authors_html']}</p>{paper_formalization_note(paper, lang)}<div class="paper-links">{paper_links(paper, lang)}</div></li>''')
     return f'''<div class="home-content" id="home">
 <h1 class="home-heading">{name}</h1>
 <p class="contact-line"><a href="mailto:{DATA['email']}">{DATA['email']}</a> · {'中国科学技术大学数学科学学院' if lang == 'zh' else 'School of Mathematical Sciences, USTC'}</p>
