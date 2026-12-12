@@ -1,31 +1,31 @@
-# 形式化工作检查点：2026-12-12
+# 完整形式化检查点
 
-作者：Zhuowen Guo, Zongrui Hu, Renhui Wan, Rongzhong Xiao, and Shuhao Zhang（郭卓文、胡宗锐、万仁辉、肖荣忠、张书豪，姓氏字母顺序）。
+**已完成：完整主定理及弱混合极限公式通过 Lean 4.35.0 内核检查和传递公理审计。**
+本结论明确相对于 `EXTERNAL_INPUTS.json` 中登记的已发表外部输入。
 
-**状态：进行中。完整主定理与弱混合极限公式尚未形式化完成。工作代码可上传仓库；完整验收通过前，不发布“已完成形式化验证”的版本或声明。**
+作者：Zhuowen Guo, Zongrui Hu, Renhui Wan, Rongzhong Xiao, and Shuhao Zhang。
 
-## 本次实际检查
+最终验收状态：`complete_relative_to_published_inputs`；退出码：`0`。
+统一验收启动时间（UTC）：`2026-12-12T04:10:35.084097+00:00`。
 
-统一构建覆盖 73 个 Lean 源文件；875 个声明的公理依赖检查通过，未发现未登记公理。实际报告为 `checks/auxiliary_status.json`，状态 `verified_auxiliary_only`。该报告记录源码 SHA-256、Lean 版本、依赖固定版本和命令退出码。数量表示本次检查范围，不表示论文完成比例。
+精确定理为 `LinearPointwiseFull.mainTheorem` 和
+`LinearPointwiseFull.weakMixingLimit`，证明文件为
+[`MainTheorem.lean`](LinearPointwiseFull/MainTheorem.lean)。
+`MainStatement.lean` 的原始锁定哈希未变。
 
-`MainStatement.lean` 的原目标及锁定指纹保持不变。它仍覆盖任意概率空间、可逆双可测保测变换、任意有限整数斜率与本质有界复输入、沿全部整数长度的几乎处处收敛。`mainTheorem` 和 `weakMixingLimit` 仍需实际证明；最终验收由 `tools/verify_full.py` 控制。
+| 项目 | 结果 |
+|---|---|
+| 完整目标证书 | 两个原始目标均通过 |
+| 工程模块 | 228 个，另有总入口；全部构建通过 |
+| 公开具名声明 | 1992 个，审计覆盖完整 |
+| 传递公理检查 | 1993 项，未经登记公理 0 项 |
+| 主定理外部输入 | 12 项已发表结果的明确登记 |
+| 弱混合公式外部输入 | 13 项，包括 Bergelson $L^2$ 极限定理 |
+| 禁用证明逃逸 | `sorry` / `admit` / `sorryAx` / `native_decide` 均未出现 |
 
-## 已完成的新增证明
+没有剩余的主定理证明缺口。尚可继续的独立工作是将登记的经典外部公理逐项替换为
+相同类型的 Lean 定理；这不属于当前授权验收口径下的缺口。
 
-重复观测的 rank-test 归纳已闭合：任意有限不同非零带符号斜率、至少一个条件中心化输入、真实核观测与次幂条件秩。最终声明不含归纳假设。差分平方使用同一个条件样本；时空换元、边界误差、秩乘积、中心化展开和相关量的积分收敛均有实际证明。
-
-可测 Gram–Schmidt 的函数代表已与逐纤维真实 L² 向量识别；能量积分受秩控制。共同可测截断、多项式测试的一致界、L¹ 误差 ≤3δ、共同 mask 下的多项式 span 秩界均已证明。它们接到完整低秩投影结论的组合仍在进行。
-
-选长测度已经实际构造；同一子列对所有有界可测槽乘积测试收敛，边缘正确，并具有实流不变性。一槽、两槽实时间平均与两槽条件期望公式已从上游已证明的双交换定理导出。实际有限选长测度及其极限的行列平方恒等式已证明。
-
-循环谱模型上的奇异/绝对连续分解、Radon–Nikodym 截断、普通 Bessel 逼近和正交性保持已证明。在明确的遍历分量、真实边缘与协变假设下，条件谱传递已经闭合；从原始相对弱混合系统到这些分量及其拼接仍须完成。
-
-## 外部输入
-
-当前登记六条已发表结果：HA2000（Host–Assani 单函数奇异谱 joining）；J1912（Jackson 逼近）；V1963（Varadarajan 遍历分解）；B1987（Bergelson 弱混合 L² 极限）；P2017-CYCLIC 与 P2017-BESSEL（Philipp 的经典循环谱表示与普通 Bessel 判别）。精确声明、出处、专门化范围和指纹见 `EXTERNAL_INPUTS.json`。这些结果的证明尚未被本工程内部验证。
-
-本文新增的 square、rank、copy、选长与实际 witness upgrade 不允许作为外部公理。所有公理声明集中在 `ExternalPublished.lean`。最终相对证书与从基础开始的证书明确区分。
-
-## 尚未完成
-
-仍需完成结构输入的精确接口、完整条件平方与分量拼接、低秩投影主结论的组合、输出条件乘积命题、实际选长事件密度、完整 admissible 扩张与分析见证升级，以及两个原始主目标的最后组合。当前完整验收必须保持 blocked，不能以辅助模块构建成功代替主定理完成。
+详见 [完整验收报告](checks/verification_status.json)、
+[最终证书输出](checks/full_certificate.log)、[中文说明](README.zh-CN.md)
+及 [外部输入登记](EXTERNAL_INPUTS.json)。

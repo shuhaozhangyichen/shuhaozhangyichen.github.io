@@ -13,6 +13,7 @@ from verify_full import (
     TARGET_SHA256, EXTERNAL_SOURCE, lean_code_only, external_declarations,
     run_step, axiom_report,
 )
+from sync_auxiliary import coverage, InventoryError
 
 
 def main() -> int:
@@ -27,6 +28,16 @@ def main() -> int:
         "steps": [],
     }
     approved = set()
+    coverage_report = None
+    try:
+        coverage_report = coverage()
+        report["source_coverage"] = coverage_report
+        if coverage_report["missing_imports"] or coverage_report["missing_public_declarations"]:
+            report["reasons"].append(
+                "Owned public source coverage is stale; run python3 tools/sync_auxiliary.py --write."
+            )
+    except (OSError, InventoryError) as error:
+        report["reasons"].append(f"Public-declaration inventory error: {error}")
     try:
         registry = json.loads((ROOT / "EXTERNAL_INPUTS.json").read_text())
         declared = external_declarations((ROOT / EXTERNAL_SOURCE).read_text())
@@ -72,6 +83,8 @@ def main() -> int:
         escapes = sorted(set(re.findall(r"\b(?:sorry|admit|sorryAx|native_decide)\b", code)))
         if re.search(r"\baxiom\b", code) and rel != EXTERNAL_SOURCE:
             escapes.append("unregistered axiom")
+        if rel == EXTERNAL_SOURCE and len(re.findall(r"\baxiom\b", code)) != len(external_declarations(source)):
+            escapes.append("unrecognized external axiom declaration")
         if escapes:
             report["reasons"].append(f"Proof escape in {rel}: {', '.join(escapes)}")
 
@@ -100,7 +113,10 @@ def main() -> int:
                 r"(?m)^#print axioms\s+([^\s]+)",
                 (CHECKS / "VerifiedModules.lean").read_text(),
             ))
-            missing = (REQUIRED_CHECKED_INPUTS | explicit) - set(axioms["theorems"])
+            expected = REQUIRED_CHECKED_INPUTS | explicit
+            if coverage_report is not None:
+                expected.update(coverage_report["expected_audits"])
+            missing = expected - set(axioms["theorems"])
             if audit["exit_code"] or axioms["unexpected_axioms"] or missing:
                 report["reasons"].append("The auxiliary axiom audit is incomplete or failed.")
                 report["missing_audits"] = sorted(missing)

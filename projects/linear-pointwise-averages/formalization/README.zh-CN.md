@@ -1,35 +1,96 @@
-# 形式化工作检查点：2026-12-12
+# 点态遍历论文的 Lean 形式化证书
 
-作者：Zhuowen Guo, Zongrui Hu, Renhui Wan, Rongzhong Xiao, and Shuhao Zhang（郭卓文、胡宗锐、万仁辉、肖荣忠、张书豪，姓氏字母顺序）。
+**状态：完整主定理和弱混合极限公式，已在明确登记的已发表外部输入下完成形式化验证。**
+最终命令 `python3 tools/verify_full.py` 的退出码为 **0**，状态为
+`complete_relative_to_published_inputs`。
 
-**状态：进行中。完整主定理与弱混合极限公式尚未形式化完成。工作代码可上传仓库；完整验收通过前，不发布“已完成形式化验证”的版本或声明。**
+论文作者：Zhuowen Guo, Zongrui Hu, Renhui Wan, Rongzhong Xiao, and Shuhao Zhang。
 
-## 本次实际检查
+## 已证明的精确目标
 
-统一构建覆盖 73 个 Lean 源文件；875 个声明的公理依赖检查通过，未发现未登记公理。实际报告为 `checks/auxiliary_status.json`，状态 `verified_auxiliary_only`。该报告记录源码 SHA-256、Lean 版本、依赖固定版本和命令退出码。数量表示本次检查范围，不表示论文完成比例。
+证明入口是 [`MainTheorem.lean`](LinearPointwiseFull/MainTheorem.lean)。
+原始 [`MainStatement.lean`](LinearPointwiseFull/MainStatement.lean) 的锁定内容未改动。
 
-`MainStatement.lean` 的原目标及锁定指纹保持不变。它仍覆盖任意概率空间、可逆双可测保测变换、任意有限整数斜率与本质有界复输入、沿全部整数长度的几乎处处收敛。`mainTheorem` 和 `weakMixingLimit` 仍需实际证明；最终验收由 `tools/verify_full.py` 控制。
+| 定理 | 验收类型 |
+|---|---|
+| `LinearPointwiseFull.mainTheorem` | 任意可测空间 `X` 上的 `FullPointwiseStatement X` |
+| `LinearPointwiseFull.weakMixingLimit` | 任意可测空间 `X` 上的 `WeakMixingLimitStatement X` |
 
-## 已完成的新增证明
+对于任意概率空间、同一可逆双可测保测变换 $T$、任意有限整数斜率组
+$a_1,\ldots,a_d$ 及复值 $L^\infty$ 输入，平均
 
-重复观测的 rank-test 归纳已闭合：任意有限不同非零带符号斜率、至少一个条件中心化输入、真实核观测与次幂条件秩。最终声明不含归纳假设。差分平方使用同一个条件样本；时空换元、边界误差、秩乘积、中心化展开和相关量的积分收敛均有实际证明。
+\[
+\frac1N\sum_{n=1}^N\prod_{j=1}^d f_j(T^{a_jn}x)
+\]
 
-可测 Gram–Schmidt 的函数代表已与逐纤维真实 L² 向量识别；能量积分受秩控制。共同可测截断、多项式测试的一致界、L¹ 误差 ≤3δ、共同 mask 下的多项式 span 秩界均已证明。它们接到完整低秩投影结论的组合仍在进行。
+沿全部正整数 $N$ 几乎处处收敛。包括空输入组、重复斜率、零斜率及负斜率；
+原概率空间不需要标准性、遍历性或混合性。零测集可依赖所固定的函数和斜率。
+当 $T$ 弱混合且斜率互异、非零时，极限为 $\prod_j\int f_j\,d\mu$。
+弱混合使用笛卡尔平方遍历的原始定义。
 
-选长测度已经实际构造；同一子列对所有有界可测槽乘积测试收敛，边缘正确，并具有实流不变性。一槽、两槽实时间平均与两槽条件期望公式已从上游已证明的双交换定理导出。实际有限选长测度及其极限的行列平方恒等式已证明。
+两个最终定理没有附加“复制律成立”“存在升级证人”“条件独立性成立”或
+“中心化平均已经收敛”等未完成证明的前提。
 
-循环谱模型上的奇异/绝对连续分解、Radon–Nikodym 截断、普通 Bessel 逼近和正交性保持已证明。在明确的遍历分量、真实边缘与协变假设下，条件谱传递已经闭合；从原始相对弱混合系统到这些分量及其拼接仍须完成。
+## 验收记录
 
-## 外部输入
+本次统一检查包含 **228 个工程模块**（另有总入口）、
+**1992 个公开具名声明**以及 **1993 项公理依赖检查**。
+全部工程模块构建通过，公开声明审计覆盖无缺项，未发现未经登记的公理。
+源码禁用项扫描没有 `sorry`、`admit`、`sorryAx` 或 `native_decide`。
 
-当前登记六条已发表结果：HA2000（Host–Assani 单函数奇异谱 joining）；J1912（Jackson 逼近）；V1963（Varadarajan 遍历分解）；B1987（Bergelson 弱混合 L² 极限）；P2017-CYCLIC 与 P2017-BESSEL（Philipp 的经典循环谱表示与普通 Bessel 判别）。精确声明、出处、专门化范围和指纹见 `EXTERNAL_INPUTS.json`。这些结果的证明尚未被本工程内部验证。
+- [完整验收报告](checks/verification_status.json)：精确目标、全部源码哈希、工具链及依赖版本。
+- [最终目标证书输出](checks/full_certificate.log)：两个定理实际使用的传递公理。
+- [全工程审计报告](checks/auxiliary_status.json)：构建、覆盖检查及全部 1993 项依赖结果。
+- [审计命令清单](checks/VerifiedModules.lean)：保留原有检查并补齐全部新公开声明。
 
-本文新增的 square、rank、copy、选长与实际 witness upgrade 不允许作为外部公理。所有公理声明集中在 `ExternalPublished.lean`。最终相对证书与从基础开始的证书明确区分。
+统一验收启动时间（UTC）：`2026-12-12T04:10:35.084097+00:00`。当前完成状态以完整验收报告为准；
+较早的局部检查点保留其对应阶段的信息。
 
-## 尚未完成
+## 公理边界
 
-仍需完成结构输入的精确接口、完整条件平方与分量拼接、低秩投影主结论的组合、输出条件乘积命题、实际选长事件密度、完整 admissible 扩张与分析见证升级，以及两个原始主目标的最后组合。当前完整验收必须保持 blocked，不能以辅助模块构建成功代替主定理完成。
+主定理依赖 **12 项**已明确登记的经典输入；弱混合极限识别另用 Bergelson 的
+$L^2$ 极限定理，合计 **13 项**。完整登记见
+[`EXTERNAL_INPUTS.json`](EXTERNAL_INPUTS.json)，实际依赖列表见
+[依赖审查](audit/dependency_audit_20261212.md)。
 
-## 重现
+这些已经发表的外部结果仍是显式数学公理，其证明本身尚未在本工程重建。
+通往两个目标的新增论证已经以 Lean 证明接通。其余逻辑公理仅为
+`propext`、`Classical.choice`、`Quot.sound`。
 
-使用固定的 Lean 4.35.0 和 `lake-manifest.json`。运行 `python3 tools/verify_auxiliary.py` 检查当前模块；运行 `python3 tools/verify_full.py` 检查两个完整目标。完整目标缺失时后者退出 2，属于预期阻塞结果。英文 README 列出详细模块与外部输入范围。
+外部输入包括经典谱与 Bessel 结果、Jackson 逼近、遍历分解、Furstenberg–Zimmer
+结构定理、distal 系统点态定理、相对弱混合的 $L^2$ 定理及 distal joining 的
+经典因子结论。每项的精确前提、原文位置、特化方式和声明指纹均有记录。
+两项最新来源审查见 [distal 闭包](checks/DISTAL_CLOSURE_SOURCE_REVIEW.md) 与
+[distal joining](checks/DISTAL_DISJOINTNESS_SOURCE_REVIEW.md)。
+
+## 本轮闭合的主链
+
+实际条件平方与谱分解给出条件 Bessel 逼近；秩估计与可测低秩逼近接入实际选择测度，
+得到完整输出复制律。单坐标、同槽与异槽的条件分布被提升到完整参数数组，
+从而给实际新系统填满全部原系统律。新参数的 distality、两次选择同一原始长度
+子列的组合以及保持支撑、增加一个输出的证人构造都有证明。
+
+极端证人的全输出端点和单初始项端点被消去，其余情形与输出数极大性矛盾。
+真实非收敛事件又会产生同一类 dyadic-grid 证人，因此中心化平均必须几乎处处趋零。
+最后通过条件均值分解、distal 点态收敛及已验证的标准空间、遍历、实复输入归约，
+得到完整主定理，并用 $L^2$ 极限唯一性识别弱混合极限。
+
+## 复现
+
+使用 Lean **4.35.0**，保留 `lake-manifest.json` 固定版本：
+
+```sh
+lake exe cache get
+python3 tools/sync_auxiliary.py --check
+python3 tools/verify_auxiliary.py
+python3 tools/verify_full.py
+```
+
+`--foundational` 模式会额外拒绝全部登记的外部数学公理；本次完成的是用户授权的
+相对形式化证书。后续可逐项用同类型的 Lean 定理替换这些外部公理。
+
+已导入的双交换点态定理保留 Floris van Doorn、Polona Durcik、Joris Roos、
+Lenka Slavikova、Christoph Thiele 的来源与归属，并以其固定版本的已有 Lean
+证明参与核查。
+
+形式化工作使用了 AI 辅助。

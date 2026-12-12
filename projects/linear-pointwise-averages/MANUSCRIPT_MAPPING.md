@@ -1,17 +1,29 @@
-# Lean 辅助模块
+# 文稿与 Lean 证明的对应
 
-对应文稿为 `papers/linear-pointwise-averages.tex`（仓库根目录相对路径）。本次仅把六个已有模块及其 81 个已有公理检查端口接入统一入口；不新增数学公理，不改变主定理类型。以下对应关系说明已实现的局部步骤，不表示正文各引理已全部形式化。
+[论文](../../papers/linear-pointwise-averages.pdf)的定理 1.1 在 $T$ 可逆、$f_i\in L^\infty(\mu)$ 时的点态收敛结论及弱混合极限公式 (1.2) 是本工程的两个验证目标。正文第 7 节还证明了 $\sum_i1/p_i\le1$ 时的推广，以及各指数非负时不可逆变换的情形。这两项推广未纳入 Lean 的验证目标。
 
-| 模块 | 证明环节 | 当前范围 |
-| --- | --- | --- |
-| `ErgodicReduction` | 预备部分中标准系统、遍历系统及有界实函数的归约 | 从遍历标准系统上互异非零斜率的实函数收敛命题推出总目标；该核心收敛命题仍作为假设。 |
-| `ConditionalBessel` | 条件 Bessel 定义、有限对偶估计、条件中心化及闭包 | 已有有限序列估计、条件期望为零与闭包性质。 |
-| `ConditionalBesselTransfer` | Markov 核积分与变系数 Bessel 估计 | 已有序列层面的传递；本次集成不包含动力系统上的完整结论。 |
-| `RealSpectralFamily` | 有限 Gram 矩阵、谱截断与余项控制 | 采用阈值谱投影，证明正交投影、秩界及余项 Gram 界。 |
-| `ConditionalSpectralFamily` | 同一处条件测度上的可测投影代表元 | 把实际条件积分 Gram 矩阵与纤维上的实 Hilbert 空间向量及可测代表元对应起来。 |
-| `ProductGram` | 乘积测度上的 Gram 迹恒等式与带权估计 | 证明有限平均的平方积分恒等式及加权 Cauchy–Schwarz 推论；不包含所需 joining 的构造。 |
+## 完整证明入口
 
-## 阈值谱投影
+[`MainTheorem.lean`](formalization/LinearPointwiseFull/MainTheorem.lean) 给出 `LinearPointwiseFull.mainTheorem` 与 `LinearPointwiseFull.weakMixingLimit`。二者分别具有原始锁定目标 `FullPointwiseStatement X` 与 `WeakMixingLimitStatement X` 的类型。完整目标与实际传递公理见[验收报告](formalization/checks/verification_status.json)及[证书输出](formalization/checks/full_certificate.log)。
+
+| 证明环节 | 主要模块 |
+|---|---|
+| 任意可测空间、有界代表元、实复输入及遍历归约 | `OrbitFactor`、`BoundedRepresentatives`、`AverageAlgebra`、`RealReduction`、`ErgodicReduction` |
+| 实际条件平方、谱分解与条件 Bessel 逼近 | `ActualFilledSquare`、`JoiningComponentMixture`、`RelativeJoiningSpectral`、`ConditionalSquareLemma`、`ComplementaryBesselFromSquare` |
+| 重复观察的秩估计、可测正交化与低秩逼近 | `RepeatedObservationRank`、`ConditionalGramSchmidt`、`ConditionalClipping`、`PolynomialRank`、`LowRankProjection` |
+| 可测谱投影及纤维代表元 | `RealSpectralFamily`、`ConditionalSpectralFamily` |
+| 实际选择测度、完整参数条件律及输出乘积律 | `SelectedLaw`、`SelectedFullParameterLaws`、`SelectedCopyBessel`、`SelectedCopyTheorem` |
+| 可容许扩张与极端见证矛盾 | `AnalyticWitnessExtension`、`AnalyticWitnessDistal`、`AnalyticWitnessLaws`、`AnalyticWitnessElimination` |
+| 从实际非收敛事件构造见证并推出中心化收敛 | `InitialAnalyticWitnessPublished`、`GridWitnessReduction`、`CenteredPointwise` |
+| 合成完整主定理及识别弱混合极限 | `CenteredPointwiseReduction`、`MainTheorem`、`WeakMixingIdentification` |
+
+模块位于 [`formalization/LinearPointwiseFull/`](formalization/LinearPointwiseFull/)。
+
+## 正文的离散证明与 Lean 的证明
+
+正文第 4 节的命题 4.1 估计有限族加权平均的最大值。第 6 节取 $r_N=\lceil(1+\log N)^2\rceil$，由此证明命题 6.1 的相对独立性。第 7 节按剩余类分解平均。Lean 在相应论证中使用有限秩投影和悬挂流。上表按证明环节列出模块，两个最终声明的类型由 `MainStatement.lean` 给出。
+
+### Lean 中的阈值谱投影
 
 `RealSpectralFamily` 使用阈值谱投影。对 $m,r>0$，设
 
@@ -35,8 +47,10 @@ $$
 =(I-P)\Gamma(I-P)\le\frac mr I.
 $$
 
-投影的可测性由 `measurable_spectralProjection_of_entries` 给出。`ConditionalSpectralFamily.conditionalSpectralRepresentative_ae_fibre` 与 `conditionalSpectralRepresentative_toLp` 将有限和代表元识别为实际纤维 $L^2(\mu_z)$ 中的谱投影向量。
+投影的可测性由 `measurable_spectralProjection_of_entries` 给出。`ConditionalSpectralFamily.conditionalSpectralRepresentative_ae_fibre` 与 `conditionalSpectralRepresentative_toLp` 将有限和代表元识别为实际纤维 $L^2(\mu_z)$ 中的谱投影向量。`LowRankProjection` 使用上述秩界与余项估计。
 
-## 验证状态
+## 验证范围
 
-本次已静态核对新增声明名称、项目内导入依赖和原检查清单的保留；尚未在本机重新运行 Lean，合并后的编译与公理输出须由固定版本的 GitHub Actions 核验。`mainTheorem` 与 `weakMixingLimit` 仍未声明或证明；`checks/FullCertificate.lean`、`tools/verify_full.py`、主目标源文件及已发表输入登记均不在本次修改范围内，完整证书检查必须继续失败。新增的 `ConditionalBesselDynamics` 及其检查由独立补丁交付，应另行合并，未纳入此六模块补丁。
+当前检查覆盖 228 个模块及一个总入口，共 229 个 Lean 源文件、1992 个公开具名声明与 1993 项公理依赖检查。主定理使用 12 项登记的已发表输入，弱混合极限公式使用 13 项。新增论证有 Lean 证明，外部经典结果的证明本身尚未在本工程重建。登记见 [`EXTERNAL_INPUTS.json`](formalization/EXTERNAL_INPUTS.json)。
+
+复现命令与逐次 GitHub Actions 结果入口见[形式化状态](FORMALIZATION_STATUS.md)。

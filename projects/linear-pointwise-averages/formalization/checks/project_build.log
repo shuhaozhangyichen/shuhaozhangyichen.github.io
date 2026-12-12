@@ -1,4 +1,29 @@
-⚠ [9056/9131] Replayed LinearPointwiseFull.SharedObservation
+⚠ [3088/3123] Replayed LinearPointwiseFull.SelectedMeasures
+warning: LinearPointwiseFull/SelectedMeasures.lean:48:29: Variable name `hsample` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsample
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3089/3123] Replayed LinearPointwiseFull.SelectedLength
+warning: LinearPointwiseFull/SelectedLength.lean:35:31: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LinearPointwiseFull/SelectedLength.lean:26:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedMeasures.lintegral_lengthWeight`:
+  [MeasurableSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9058/9159] Replayed LinearPointwiseFull.ConditionalCorrelation
+warning: LinearPointwiseFull/ConditionalCorrelation.lean:106:55: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9061/9159] Replayed LinearPointwiseFull.SharedObservation
 warning: LinearPointwiseFull/SharedObservation.lean:35:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SharedObservation.measurable_sampleProduct`:
   [Fintype L]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -30,7 +55,249 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hj
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [9057/9131] Replayed LinearPointwiseFull.CenteredKernelInputs
+⚠ [9063/9159] Replayed LinearPointwiseFull.RelativeMixingPowers
+warning: LinearPointwiseFull/RelativeMixingPowers.lean:89:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.RelativeMixingPowers.integral_sq_doubleCorrelation_eq_lag`:
+  [StandardBorelSpace P]
+  [Nonempty P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace P] [Nonempty P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9064/9159] Replayed LinearPointwiseFull.TensorDensity
+warning: LinearPointwiseFull/TensorDensity.lean:34:52: `MeasureTheory.VectorMeasure.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  V̵e̵c̵t̵o̵r̵M̵e̵a̵s̵u̵r̵e̵.̵zero_apply
+warning: LinearPointwiseFull/TensorDensity.lean:37:46: `MeasureTheory.VectorMeasure.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  V̵e̵c̵t̵o̵r̵M̵e̵a̵s̵u̵r̵e̵.̵zero_apply
+⚠ [9065/9159] Replayed LinearPointwiseFull.DistalJoiningSemantics
+warning: LinearPointwiseFull/DistalJoiningSemantics.lean:62:5: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LinearPointwiseFull/DistalJoiningSemantics.lean:63:29: Variable name `hπ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hπ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LinearPointwiseFull/DistalJoiningSemantics.lean:63:49: Variable name `hψ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hψ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9067/9159] Replayed LinearPointwiseFull.RelativeInvariantDescent
+warning: LinearPointwiseFull/RelativeInvariantDescent.lean:189:45: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hx, hy, RCLike.inner_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9068/9159] Replayed LinearPointwiseFull.DistalJoiningMeasure
+warning: LinearPointwiseFull/DistalJoiningMeasure.lean:86:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9072/9159] Replayed LinearPointwiseFull.RelativeSquareMarginals
+warning: LinearPointwiseFull/RelativeSquareMarginals.lean:198:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.RelativeSquareMarginals.square_disintegrate`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/RelativeSquareMarginals.lean:303:27: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [independentFourKernel, Kernel.prod_apply, Measure.prod_prod, measure_univ, one_mul, mul_comm,
+    mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LinearPointwiseFull/RelativeSquareMarginals.lean:303:38: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [independentFourKernel, Kernel.prod_apply, Measure.prod_prod, measure_univ, one_mul, mul_assoc,
+    mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9088/9159] Replayed LinearPointwiseFull.ConditionalComponents
+warning: LinearPointwiseFull/ConditionalComponents.lean:27:37: This simp argument is unused:
+  indicator_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LinearPointwiseFull/ConditionalComponents.lean:106:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/ConditionalComponents.lean:174:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalComponents.measurePreserving_scaled_restrict_base`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9090/9159] Replayed LinearPointwiseFull.ConditionalComponentCentering
+warning: LinearPointwiseFull/ConditionalComponentCentering.lean:51:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9092/9159] Replayed LinearPointwiseFull.SelectedTensor
+warning: LinearPointwiseFull/SelectedTensor.lean:27:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedTensor.slotProduct_mulAt`:
+  [MeasurableSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedTensor.lean:33:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedTensor.measurable_mulAt`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedTensor.lean:43:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedTensor.norm_mulAt_le_one`:
+  [Fintype ι]
+  [MeasurableSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [MeasurableSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedTensor.lean:52:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedTensor.norm_slotProduct_le_one`:
+  [DecidableEq ι]
+  [MeasurableSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [MeasurableSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedTensor.lean:88:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedTensor.measurable_orbitSample`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedTensor.lean:96:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedTensor.measurable_factorWeight`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9094/9159] Replayed LinearPointwiseFull.ConditionalProductCharacterization
+warning: LinearPointwiseFull/ConditionalProductCharacterization.lean:86:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ℹ [9096/9159] Replayed LinearPointwiseFull.ExtremalClosure
+info: LinearPointwiseFull/ExtremalClosure.lean:114:0: 'LinearPointwise.existsLeastIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LinearPointwiseFull/ExtremalClosure.lean:115:0: 'LinearPointwise.existsGreatestBoundedIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LinearPointwiseFull/ExtremalClosure.lean:116:0: 'LinearPointwise.existsExtremalWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LinearPointwiseFull/ExtremalClosure.lean:117:0: 'LinearPointwise.noWitnessOfExtremalUpgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9098/9287] Replayed LinearPointwiseFull.CopyConditionalExpectation
+warning: LinearPointwiseFull/CopyConditionalExpectation.lean:48:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyReplacement.kernelAverage_map_conditionalLaw`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace Y] [Nonempty Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CopyConditionalExpectation.lean:57:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyReplacement.map_conditionalLaw_marginal`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace Y] [Nonempty Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9099/9287] Replayed LinearPointwiseFull.CopyJointData
+warning: LinearPointwiseFull/CopyJointData.lean:54:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyReplacement.measurable_dropCoordinate`:
+  [StandardBorelSpace P]
+  [Nonempty P]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace P] [Nonempty P] [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CopyJointData.lean:92:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyReplacement.parameter_label_law`:
+  [StandardBorelSpace P]
+  [Nonempty P]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace P] [Nonempty P] [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CopyJointData.lean:108:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyReplacement.measurable_complementaryInput`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace P]
+  [Nonempty P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace P] [Nonempty P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CopyJointData.lean:114:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyReplacement.norm_complementaryInput_le_one`:
+  [MeasurableSpace X]
+  [MeasurableSpace P]
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace P]
+  [Nonempty P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace
+  X] [MeasurableSpace P] [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace P] [Nonempty P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CopyJointData.lean:123:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyReplacement.complementaryInput_factorAverage`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CopyJointData.lean:124:17: Variable name `hΦ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hΦ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9100/9287] Replayed LinearPointwiseFull.CenteredKernelInputs
 warning: LinearPointwiseFull/CenteredKernelInputs.lean:90:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CenteredKernelInputs.kernelAverage_centered_decomposition`:
   [StandardBorelSpace P]
   [Nonempty P]
@@ -56,7 +323,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [Fintype J] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-ℹ [9066/9131] Replayed LinearPointwiseFull.RealSpectralFamily
+ℹ [9101/9287] Replayed LinearPointwiseFull.RealSpectralFamily
 info: LinearPointwiseFull/RealSpectralFamily.lean:585:0: 'LinearPointwiseFull.RealSpectralFamily.measurable_spectralProjection_of_entries' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -72,7 +339,7 @@ info: LinearPointwiseFull/RealSpectralFamily.lean:588:0: 'LinearPointwiseFull.Re
 info: LinearPointwiseFull/RealSpectralFamily.lean:589:0: 'LinearPointwiseFull.RealSpectralFamily.measurable_spectralRepresentative' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [9067/9131] Replayed LinearPointwiseFull.ConditionalSpectralFamily
+ℹ [9102/9287] Replayed LinearPointwiseFull.ConditionalSpectralFamily
 info: LinearPointwiseFull/ConditionalSpectralFamily.lean:198:0: 'LinearPointwiseFull.ConditionalSpectralFamily.kernelGram_eq_gram' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -91,59 +358,7 @@ info: LinearPointwiseFull/ConditionalSpectralFamily.lean:202:0: 'LinearPointwise
 info: LinearPointwiseFull/ConditionalSpectralFamily.lean:203:0: 'LinearPointwiseFull.ConditionalSpectralFamily.conditionalSpectralRepresentative_toLp_norm_le_one' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [9069/9131] Replayed LinearPointwiseFull.ConditionalGramSchmidt
-warning: LinearPointwiseFull/ConditionalGramSchmidt.lean:177:2: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: LinearPointwiseFull/ConditionalGramSchmidt.lean:244:25: Variable name `i` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _i
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LinearPointwiseFull/ConditionalGramSchmidt.lean:268:10: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
-
-Hint: Replace the deprecated name:
-  integral_finset_̵s̵S̲um
-ℹ [9070/9131] Replayed LinearPointwiseFull.QuantitativeClipping
-info: LinearPointwiseFull/QuantitativeClipping.lean:310:0: 'LinearPointwiseFull.QuantitativeClipping.abs_sub_clip_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: LinearPointwiseFull/QuantitativeClipping.lean:311:0: 'LinearPointwiseFull.QuantitativeClipping.approximationDegree_sqrt_bound' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-info: LinearPointwiseFull/QuantitativeClipping.lean:312:0: 'LinearPointwiseFull.QuantitativeClipping.tendsto_log_monomial_count_div_log' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-info: LinearPointwiseFull/QuantitativeClipping.lean:313:0: 'LinearPointwiseFull.QuantitativeClipping.eventually_monomial_count_le_rpow' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-info: LinearPointwiseFull/QuantitativeClipping.lean:314:0: 'LinearPointwiseFull.QuantitativeClipping.exists_subpolynomial_clipping_family' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- LinearPointwiseFull.Published.jackson_lipschitz_polynomial]
-⚠ [9071/9131] Replayed LinearPointwiseFull.ConditionalClipping
-warning: LinearPointwiseFull/ConditionalClipping.lean:39:31: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
-
-Hint: Replace the deprecated name:
-  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
-warning: LinearPointwiseFull/ConditionalClipping.lean:50:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalClipping.abs_le_of_mem_goodSet`:
-  [MeasurableSpace X]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [MeasurableSpace X] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9073/9131] Replayed LinearPointwiseFull.ConditionalCorrelation
-warning: LinearPointwiseFull/ConditionalCorrelation.lean:106:55: Variable name `p` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _p
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [9074/9131] Replayed LinearPointwiseFull.ConditionalRankTest
+⚠ [9103/9287] Replayed LinearPointwiseFull.ConditionalRankTest
 warning: LinearPointwiseFull/ConditionalRankTest.lean:166:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalRankTest.norm_boundedTestLp_le_one`:
   [StandardBorelSpace X]
   [Nonempty X]
@@ -158,7 +373,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [StandardBorelSpace X] [Nonempty X] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9075/9131] Replayed LinearPointwiseFull.ConditionalRankAlgebra
+⚠ [9105/9287] Replayed LinearPointwiseFull.ConditionalRankAlgebra
 warning: LinearPointwiseFull/ConditionalRankAlgebra.lean:38:2: Try this: 
   letI̵
 
@@ -193,7 +408,7 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _u
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [9076/9131] Replayed LinearPointwiseFull.ConditionalRankStability
+⚠ [9106/9287] Replayed LinearPointwiseFull.ConditionalRankStability
 warning: LinearPointwiseFull/ConditionalRankStability.lean:26:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalRankStability.finrank_span_reindex_le`:
   [Fintype I]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -241,7 +456,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9087/9131] Replayed LinearPointwiseFull.RankDifferencing
+⚠ [9107/9287] Replayed LinearPointwiseFull.RankDifferencing
 warning: LinearPointwiseFull/RankDifferencing.lean:91:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.RankDifferencing.norm_observedTerm_le_one`:
   [StandardBorelSpace X]
   [Nonempty X]
@@ -285,7 +500,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [∀ (j : J), StandardBorelSpace (Y j)] [∀ (j : J), Nonempty (Y j)] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9088/9131] Replayed LinearPointwiseFull.DifferencedRank
+⚠ [9108/9287] Replayed LinearPointwiseFull.DifferencedRank
 warning: LinearPointwiseFull/DifferencedRank.lean:32:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.DifferencedRank.conditionalTestRank_product_le`:
   [StandardBorelSpace Z]
   [Nonempty Z]
@@ -293,55 +508,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-ℹ [9095/9131] Replayed LinearPointwiseFull.ExtremalClosure
-info: LinearPointwiseFull/ExtremalClosure.lean:114:0: 'LinearPointwise.existsLeastIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: LinearPointwiseFull/ExtremalClosure.lean:115:0: 'LinearPointwise.existsGreatestBoundedIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: LinearPointwiseFull/ExtremalClosure.lean:116:0: 'LinearPointwise.existsExtremalWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: LinearPointwiseFull/ExtremalClosure.lean:117:0: 'LinearPointwise.noWitnessOfExtremalUpgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9097/9131] Replayed LinearPointwiseFull.SelectedMeasures
-warning: LinearPointwiseFull/SelectedMeasures.lean:48:29: Variable name `hsample` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hsample
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [9098/9131] Replayed LinearPointwiseFull.SelectedLength
-warning: LinearPointwiseFull/SelectedLength.lean:35:31: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: LinearPointwiseFull/SelectedLength.lean:26:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedMeasures.lintegral_lengthWeight`:
-  [MeasurableSpace Y]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [MeasurableSpace Y] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-ℹ [9102/9131] Replayed LinearPointwiseFull.GramEstimate
-info: LinearPointwiseFull/GramEstimate.lean:119:0: 'LinearPointwiseFull.GramEstimate.trace_mul_re_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: LinearPointwiseFull/GramEstimate.lean:120:0: 'LinearPointwiseFull.GramEstimate.trace_mul_re_le_of_posSemidef_sub' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-info: LinearPointwiseFull/GramEstimate.lean:121:0: 'LinearPointwiseFull.GramEstimate.finite_gram_residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9103/9131] Replayed LinearPointwiseFull.MeasurableSpectralProjection
-info: LinearPointwiseFull/MeasurableSpectralProjection.lean:310:0: 'LinearPointwiseFull.MeasurableSpectralProjection.measurable_spectralProjection_of_entries' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-info: LinearPointwiseFull/MeasurableSpectralProjection.lean:311:0: 'LinearPointwiseFull.MeasurableSpectralProjection.spectralProjection_idempotent' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-info: LinearPointwiseFull/MeasurableSpectralProjection.lean:312:0: 'LinearPointwiseFull.MeasurableSpectralProjection.spectralResidual_bound_posSemidef' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-info: LinearPointwiseFull/MeasurableSpectralProjection.lean:313:0: 'LinearPointwiseFull.MeasurableSpectralProjection.rank_spectralProjection_le_trace_div' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-info: LinearPointwiseFull/MeasurableSpectralProjection.lean:314:0: 'LinearPointwiseFull.MeasurableSpectralProjection.exists_measurable_spectral_truncation' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-info: LinearPointwiseFull/MeasurableSpectralProjection.lean:315:0: 'LinearPointwiseFull.MeasurableSpectralProjection.finite_gram_spectral_residual_bound' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-⚠ [9104/9131] Replayed LinearPointwiseFull.ObservationSystem
+⚠ [9109/9287] Replayed LinearPointwiseFull.ObservationSystem
 warning: LinearPointwiseFull/ObservationSystem.lean:34:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.RepeatedObservation.memLp_boundedKernelAverage`:
   [StandardBorelSpace X]
   [Nonempty X]
@@ -361,7 +528,7 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hgb
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [9106/9131] Replayed LinearPointwiseFull.ObservationAverages
+⚠ [9111/9287] Replayed LinearPointwiseFull.ObservationAverages
 warning: LinearPointwiseFull/ObservationAverages.lean:39:9: Variable name `j` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
@@ -398,7 +565,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [Fintype J] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9108/9131] Replayed LinearPointwiseFull.ObservationInductionStep
+⚠ [9114/9287] Replayed LinearPointwiseFull.ObservationInductionStep
 warning: LinearPointwiseFull/ObservationInductionStep.lean:61:14: `tendsto_finset_sum` has been deprecated: Use `tendsto_finsetSum` instead
 
 Hint: Replace the deprecated name:
@@ -411,85 +578,7 @@ warning: LinearPointwiseFull/ObservationInductionStep.lean:119:6: `tendsto_finse
 
 Hint: Replace the deprecated name:
   tendsto_finset_̵s̵S̲um
-⚠ [9109/9131] Replayed LinearPointwiseFull.PolynomialRank
-warning: LinearPointwiseFull/PolynomialRank.lean:44:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.PolynomialRank.wordProduct_cons`:
-  [Module ℝ A]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Module ℝ A] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: LinearPointwiseFull/PolynomialRank.lean:121:11: Variable name `u` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _u
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LinearPointwiseFull/PolynomialRank.lean:121:13: Variable name `v` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _v
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [9112/9131] Replayed LinearPointwiseFull.SelectedTensor
-warning: LinearPointwiseFull/SelectedTensor.lean:27:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedTensor.slotProduct_mulAt`:
-  [MeasurableSpace Y]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [MeasurableSpace Y] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: LinearPointwiseFull/SelectedTensor.lean:33:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedTensor.measurable_mulAt`:
-  [Fintype ι]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype ι] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: LinearPointwiseFull/SelectedTensor.lean:43:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedTensor.norm_mulAt_le_one`:
-  [Fintype ι]
-  [MeasurableSpace Y]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype ι] [MeasurableSpace Y] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: LinearPointwiseFull/SelectedTensor.lean:52:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedTensor.norm_slotProduct_le_one`:
-  [DecidableEq ι]
-  [MeasurableSpace Y]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [DecidableEq ι] [MeasurableSpace Y] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: LinearPointwiseFull/SelectedTensor.lean:88:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedTensor.measurable_orbitSample`:
-  [Fintype ι]
-  [DecidableEq ι]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype ι] [DecidableEq ι] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: LinearPointwiseFull/SelectedTensor.lean:96:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedTensor.measurable_factorWeight`:
-  [Fintype ι]
-  [DecidableEq ι]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype ι] [DecidableEq ι] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-ℹ [9113/9131] Replayed LinearPointwiseFull.SpectralFamily
-info: LinearPointwiseFull/SpectralFamily.lean:256:0: 'LinearPointwiseFull.SpectralFamily.gram_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: LinearPointwiseFull/SpectralFamily.lean:257:0: 'LinearPointwiseFull.SpectralFamily.norm_transform_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: LinearPointwiseFull/SpectralFamily.lean:258:0: 'LinearPointwiseFull.SpectralFamily.finrank_span_transform_le_rank' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-info: LinearPointwiseFull/SpectralFamily.lean:259:0: 'LinearPointwiseFull.SpectralFamily.finrank_span_spectralPart_le' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-info: LinearPointwiseFull/SpectralFamily.lean:260:0: 'LinearPointwiseFull.SpectralFamily.spectral_family_residual_trace_bound' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-info: LinearPointwiseFull/SpectralFamily.lean:261:0: 'LinearPointwiseFull.SpectralFamily.measurable_spectralRepresentative' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-info: LinearPointwiseFull/SpectralFamily.lean:262:0: 'LinearPointwiseFull.SpectralFamily.spectralPart_eq_starProjection' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-⚠ [9115/9131] Replayed LinearPointwiseFull.RepeatedObservationRank
+⚠ [9115/9287] Replayed LinearPointwiseFull.RepeatedObservationRank
 warning: LinearPointwiseFull/RepeatedObservationRank.lean:49:6: Try this: 
   letI̵
 
@@ -514,4 +603,2580 @@ The difference between `let` and `letI` is that `letI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-Build completed successfully (9131 jobs).
+⚠ [9116/9287] Replayed LinearPointwiseFull.BoundedRankNormalization
+warning: LinearPointwiseFull/BoundedRankNormalization.lean:33:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.RepeatedObservation.finrank_scaled_toLp_le`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace X] [Nonempty X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9117/9287] Replayed LinearPointwiseFull.SuccessiveReplacement
+warning: LinearPointwiseFull/SuccessiveReplacement.lean:44:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyReplacement.fullTest_split`:
+  [StandardBorelSpace P]
+  [Nonempty P]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace P] [Nonempty P] [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SuccessiveReplacement.lean:58:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyReplacement.complementaryInput_replaceAt`:
+  [StandardBorelSpace P]
+  [Nonempty P]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace P] [Nonempty P] [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SuccessiveReplacement.lean:219:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyReplacement.normalize_initial_family`:
+  [StandardBorelSpace P]
+  [Nonempty P]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace P] [Nonempty P] [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SuccessiveReplacement.lean:220:17: Variable name `hΦ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hΦ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9118/9287] Replayed LinearPointwiseFull.CopyObservationSystem
+warning: LinearPointwiseFull/CopyObservationSystem.lean:64:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyReplacement.reducedAction_apply`:
+  [Fintype ι]
+  [DecidableEq ι]
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace P]
+  [Nonempty P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  ι] [DecidableEq ι] [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace P] [Nonempty P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CopyObservationSystem.lean:72:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyReplacement.reducedAction_factor_semiconj`:
+  [Fintype ι]
+  [DecidableEq ι]
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace P]
+  [Nonempty P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  ι] [DecidableEq ι] [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace P] [Nonempty P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CopyObservationSystem.lean:73:64: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LinearPointwiseFull/CopyObservationSystem.lean:75:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyReplacement.dropCoordinate_semiconj_ae`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CopyObservationSystem.lean:99:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyReplacement.parameterAction_preserving`:
+  [StandardBorelSpace P]
+  [Nonempty P]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace P] [Nonempty P] [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9124/9287] Replayed LinearPointwiseFull.PolynomialRank
+warning: LinearPointwiseFull/PolynomialRank.lean:44:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.PolynomialRank.wordProduct_cons`:
+  [Module ℝ A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Module ℝ A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/PolynomialRank.lean:121:11: Variable name `u` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _u
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LinearPointwiseFull/PolynomialRank.lean:121:13: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9125/9287] Replayed LinearPointwiseFull.ConditionalGramSchmidt
+warning: LinearPointwiseFull/ConditionalGramSchmidt.lean:177:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/ConditionalGramSchmidt.lean:244:25: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LinearPointwiseFull/ConditionalGramSchmidt.lean:268:10: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integral_finset_̵s̵S̲um
+ℹ [9126/9287] Replayed LinearPointwiseFull.QuantitativeClipping
+info: LinearPointwiseFull/QuantitativeClipping.lean:310:0: 'LinearPointwiseFull.QuantitativeClipping.abs_sub_clip_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LinearPointwiseFull/QuantitativeClipping.lean:311:0: 'LinearPointwiseFull.QuantitativeClipping.approximationDegree_sqrt_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/QuantitativeClipping.lean:312:0: 'LinearPointwiseFull.QuantitativeClipping.tendsto_log_monomial_count_div_log' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/QuantitativeClipping.lean:313:0: 'LinearPointwiseFull.QuantitativeClipping.eventually_monomial_count_le_rpow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/QuantitativeClipping.lean:314:0: 'LinearPointwiseFull.QuantitativeClipping.exists_subpolynomial_clipping_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearPointwiseFull.Published.jackson_lipschitz_polynomial]
+⚠ [9127/9287] Replayed LinearPointwiseFull.ConditionalClipping
+warning: LinearPointwiseFull/ConditionalClipping.lean:39:31: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: LinearPointwiseFull/ConditionalClipping.lean:50:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalClipping.abs_le_of_mem_goodSet`:
+  [MeasurableSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9128/9287] Replayed LinearPointwiseFull.FiniteTestExtension
+warning: LinearPointwiseFull/FiniteTestExtension.lean:39:13: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LinearPointwiseFull/FiniteTestExtension.lean:33:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.RepeatedObservation.finiteExtend_on`:
+  [MeasurableSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/FiniteTestExtension.lean:50:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.RepeatedObservation.norm_finiteExtend_le`:
+  [MeasurableSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/FiniteTestExtension.lean:75:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/FiniteTestExtension.lean:81:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [9129/9287] Replayed LinearPointwiseFull.ConditionalClippingFamily
+warning: LinearPointwiseFull/ConditionalClippingFamily.lean:36:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.LowRankProjection.integrable_of_fibre_norm_bound`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ConditionalClippingFamily.lean:72:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.LowRankProjection.finrank_polynomialTest_le`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace X] [Nonempty X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9130/9287] Replayed LinearPointwiseFull.LowRankProjection
+warning: LinearPointwiseFull/LowRankProjection.lean:69:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.LowRankProjection.BoundedApproximation.pairingAverage_error_le`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/LowRankProjection.lean:71:35: Variable name `hv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LinearPointwiseFull/LowRankProjection.lean:176:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.LowRankProjection.measurable_spectralFamily`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/LowRankProjection.lean:301:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.LowRankProjection.meanL1_sq_le_meanSquare`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace X] [Nonempty X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/LowRankProjection.lean:367:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.LowRankProjection.conditionalMeanL1_nonneg`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/LowRankProjection.lean:371:37: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LinearPointwiseFull/LowRankProjection.lean:371:65: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LinearPointwiseFull/LowRankProjection.lean:374:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.LowRankProjection.measurable_conditionalMeanL1`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/LowRankProjection.lean:387:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.LowRankProjection.integral_conditionalMeanL1_eq_meanL1`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9131/9287] Replayed LinearPointwiseFull.FiniteProjectionEnvelope
+warning: LinearPointwiseFull/FiniteProjectionEnvelope.lean:31:25: Variable name `ω` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ω
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9134/9287] Replayed LinearPointwiseFull.ConditionalEventIntegration
+warning: LinearPointwiseFull/ConditionalEventIntegration.lean:22:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalEventIntegration.measurable_eventIntegral`:
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Y] [Nonempty Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ConditionalEventIntegration.lean:46:65: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: LinearPointwiseFull/ConditionalEventIntegration.lean:35:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalEventIntegration.abs_eventIntegral_le_one`:
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Y] [Nonempty Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9137/9287] Replayed LinearPointwiseFull.SelectedResidualBounds
+warning: LinearPointwiseFull/SelectedResidualBounds.lean:16:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedResidualBounds.summable_grid_residual`:
+  [Fintype ι]
+  [MeasurableSpace Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [MeasurableSpace Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9138/9287] Replayed LinearPointwiseFull.ConditionalKernelTower
+warning: LinearPointwiseFull/ConditionalKernelTower.lean:39:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalKernelTower.kernel_comp_conditionalLaw_reconstruct`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9140/9287] Replayed LinearPointwiseFull.DistalClassicalInterfaces
+warning: LinearPointwiseFull/DistalClassicalInterfaces.lean:38:5: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LinearPointwiseFull/DistalClassicalInterfaces.lean:39:29: Variable name `hπ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hπ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9141/9287] Replayed LinearPointwiseFull.RelativeJoiningFullConditioning
+warning: LinearPointwiseFull/RelativeJoiningFullConditioning.lean:64:42: Variable name `hπ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hπ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9150/9287] Replayed LinearPointwiseFull.ContinuousPhaseTests
+warning: LinearPointwiseFull/ContinuousPhaseTests.lean:32:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ContinuousPhaseTests.phaseTensor_mul`:
+  [DecidableEq J]
+  [CompactSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] [CompactSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ContinuousPhaseTests.lean:65:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ContinuousPhaseTests.tensorSpan_one`:
+  [DecidableEq J]
+  [CompactSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] [CompactSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ContinuousPhaseTests.lean:101:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ContinuousPhaseTests.measurable_weightedPhaseTest`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ContinuousPhaseTests.lean:107:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ContinuousPhaseTests.norm_weightedPhaseTest_le`:
+  [MeasurableSpace K]
+  [BorelSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace K] [BorelSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ContinuousPhaseTests.lean:137:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ContinuousPhaseTests.tendsto_weighted_phaseTensor`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ContinuousPhaseTests.lean:171:12: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [weightedPhaseTest]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [9152/9287] Replayed LinearPointwiseFull.CenteredPointwiseReduction
+warning: LinearPointwiseFull/CenteredPointwiseReduction.lean:148:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CenteredPointwiseReduction.realMultipleAverage_const_mul`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace X] [Nonempty X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CenteredPointwiseReduction.lean:194:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/CenteredPointwiseReduction.lean:214:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/CenteredPointwiseReduction.lean:215:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ℹ [9155/9287] Replayed LinearPointwiseFull.GramEstimate
+info: LinearPointwiseFull/GramEstimate.lean:119:0: 'LinearPointwiseFull.GramEstimate.trace_mul_re_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LinearPointwiseFull/GramEstimate.lean:120:0: 'LinearPointwiseFull.GramEstimate.trace_mul_re_le_of_posSemidef_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/GramEstimate.lean:121:0: 'LinearPointwiseFull.GramEstimate.finite_gram_residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9157/9287] Replayed LinearPointwiseFull.MeasurableSpectralProjection
+info: LinearPointwiseFull/MeasurableSpectralProjection.lean:310:0: 'LinearPointwiseFull.MeasurableSpectralProjection.measurable_spectralProjection_of_entries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/MeasurableSpectralProjection.lean:311:0: 'LinearPointwiseFull.MeasurableSpectralProjection.spectralProjection_idempotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/MeasurableSpectralProjection.lean:312:0: 'LinearPointwiseFull.MeasurableSpectralProjection.spectralResidual_bound_posSemidef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/MeasurableSpectralProjection.lean:313:0: 'LinearPointwiseFull.MeasurableSpectralProjection.rank_spectralProjection_le_trace_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/MeasurableSpectralProjection.lean:314:0: 'LinearPointwiseFull.MeasurableSpectralProjection.exists_measurable_spectral_truncation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/MeasurableSpectralProjection.lean:315:0: 'LinearPointwiseFull.MeasurableSpectralProjection.finite_gram_spectral_residual_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [9158/9287] Replayed LinearPointwiseFull.SpectralFamily
+info: LinearPointwiseFull/SpectralFamily.lean:256:0: 'LinearPointwiseFull.SpectralFamily.gram_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LinearPointwiseFull/SpectralFamily.lean:257:0: 'LinearPointwiseFull.SpectralFamily.norm_transform_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LinearPointwiseFull/SpectralFamily.lean:258:0: 'LinearPointwiseFull.SpectralFamily.finrank_span_transform_le_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/SpectralFamily.lean:259:0: 'LinearPointwiseFull.SpectralFamily.finrank_span_spectralPart_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/SpectralFamily.lean:260:0: 'LinearPointwiseFull.SpectralFamily.spectral_family_residual_trace_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/SpectralFamily.lean:261:0: 'LinearPointwiseFull.SpectralFamily.measurable_spectralRepresentative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/SpectralFamily.lean:262:0: 'LinearPointwiseFull.SpectralFamily.spectralPart_eq_starProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [9175/9287] Replayed LinearPointwiseFull.RectangleDomination
+warning: LinearPointwiseFull/RectangleDomination.lean:95:29: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+
+Hint: Replace the deprecated name:
+  Set.mem_s̲diff
+⚠ [9176/9287] Replayed LinearPointwiseFull.PairDomination
+warning: LinearPointwiseFull/PairDomination.lean:152:23: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LinearPointwiseFull/PairDomination.lean:152:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [9177/9287] Replayed LinearPointwiseFull.AEPairDomination
+warning: LinearPointwiseFull/AEPairDomination.lean:58:23: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LinearPointwiseFull/AEPairDomination.lean:58:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [9182/9287] Replayed LinearPointwiseFull.RelativeWeakMixingDescent
+warning: LinearPointwiseFull/RelativeWeakMixingDescent.lean:63:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeWeakMixingDescent.lean:91:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.RelativeWeakMixingDescent.factorAverage_unit_interval`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/RelativeWeakMixingDescent.lean:93:17: Variable name `humeas` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _humeas
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LinearPointwiseFull/RelativeWeakMixingDescent.lean:101:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.RelativeWeakMixingDescent.conditional_center_condExp_zero`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/RelativeWeakMixingDescent.lean:140:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeWeakMixingDescent.lean:208:4: Unused tactic linter: `change v xy = _` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9183/9287] Replayed LinearPointwiseFull.RelativeMixingBridge
+warning: LinearPointwiseFull/RelativeMixingBridge.lean:18:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.RelativeMixingBridge.factorAverage_zero_of_condExp_zero`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9185/9287] Replayed LinearPointwiseFull.AbsoluteDistalDisjointness
+warning: LinearPointwiseFull/AbsoluteDistalDisjointness.lean:37:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9186/9287] Replayed LinearPointwiseFull.FiniteInvariantPartition
+warning: LinearPointwiseFull/FiniteInvariantPartition.lean:93:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: LinearPointwiseFull/FiniteInvariantPartition.lean:156:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: LinearPointwiseFull/FiniteInvariantPartition.lean:170:12: `Set.preimage_diff` has been deprecated: Use `Set.preimage_sdiff` instead
+
+Hint: Replace the deprecated name:
+  preimage_s̲diff
+⚠ [9188/9287] Replayed LinearPointwiseFull.JoiningComponents
+warning: LinearPointwiseFull/JoiningComponents.lean:36:18: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LinearPointwiseFull/JoiningComponents.lean:36:31: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LinearPointwiseFull/JoiningComponents.lean:81:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.JoiningComponents.component_first_complementary`:
+  [IsProbabilityMeasure τ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure τ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/JoiningComponents.lean:93:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/JoiningComponents.lean:94:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/JoiningComponents.lean:107:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/JoiningComponents.lean:124:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: LinearPointwiseFull/JoiningComponents.lean:116:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.JoiningComponents.component_second_complementary`:
+  [IsProbabilityMeasure τ]
+  hEn
+  hFn
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure τ] hEn hFn in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/JoiningComponents.lean:124:15: This simp argument is unused:
+  mem_setOf_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_preimage, mem_prod, hxyw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LinearPointwiseFull/JoiningComponents.lean:149:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/JoiningComponents.lean:151:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/JoiningComponents.lean:153:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/JoiningComponents.lean:155:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/JoiningComponents.lean:138:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.JoiningComponents.component_original_pair`:
+  [IsProbabilityMeasure τ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure τ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/JoiningComponents.lean:176:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/JoiningComponents.lean:172:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.JoiningComponents.same_base_of_original_pair_base_product`:
+  [IsProbabilityMeasure τ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure τ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/JoiningComponents.lean:215:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.JoiningComponents.component_measurePreserving`:
+  [IsProbabilityMeasure τ]
+  [IsProbabilityMeasure μ]
+  [IsProbabilityMeasure η]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure τ] [IsProbabilityMeasure μ] [IsProbabilityMeasure η] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/JoiningComponents.lean:264:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/JoiningComponents.lean:265:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/JoiningComponents.lean:266:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9189/9287] Replayed LinearPointwiseFull.GeneratingIndicatorDensity
+warning: LinearPointwiseFull/GeneratingIndicatorDensity.lean:25:52: `MeasureTheory.VectorMeasure.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  V̵e̵c̵t̵o̵r̵M̵e̵a̵s̵u̵r̵e̵.̵zero_apply
+warning: LinearPointwiseFull/GeneratingIndicatorDensity.lean:31:37: `MeasureTheory.VectorMeasure.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  V̵e̵c̵t̵o̵r̵M̵e̵a̵s̵u̵r̵e̵.̵zero_apply
+⚠ [9190/9287] Replayed LinearPointwiseFull.CoordinateBoxDensity
+warning: LinearPointwiseFull/CoordinateBoxDensity.lean:28:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CoordinateBoxDensity.coordinateBoxes_piSystem`:
+  [Finite ι]
+  mΩ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite ι] mΩ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CoordinateBoxDensity.lean:31:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CoordinateBoxDensity.coordinateBoxes_univ`:
+  [Finite ι]
+  mΩ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite ι] mΩ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9191/9287] Replayed LinearPointwiseFull.FiniteProductInvariantDescent
+warning: LinearPointwiseFull/FiniteProductInvariantDescent.lean:42:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LinearPointwiseFull/FiniteProductInvariantDescent.lean:47:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LinearPointwiseFull/FiniteProductInvariantDescent.lean:93:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [9192/9287] Replayed LinearPointwiseFull.RelativeSquareWeakMixing
+warning: LinearPointwiseFull/RelativeSquareWeakMixing.lean:137:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeSquareWeakMixing.lean:138:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9193/9287] Replayed LinearPointwiseFull.RelativeMixingComponentConsequences
+warning: LinearPointwiseFull/RelativeMixingComponentConsequences.lean:21:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.RelativeMixingComponentConsequences.power_factor_semiconj`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9194/9287] Replayed LinearPointwiseFull.RelativeMixingFiniteComponents
+warning: LinearPointwiseFull/RelativeMixingFiniteComponents.lean:95:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeMixingFiniteComponents.lean:102:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeMixingFiniteComponents.lean:79:27: Variable name `hg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LinearPointwiseFull/RelativeMixingFiniteComponents.lean:130:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeMixingFiniteComponents.lean:138:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeMixingFiniteComponents.lean:120:7: Variable name `hEinv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hEinv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9195/9287] Replayed LinearPointwiseFull.RelativeJoiningSpectralComponents
+warning: LinearPointwiseFull/RelativeJoiningSpectralComponents.lean:32:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.RelativeJoiningSpectralComponents.square_base_marginal`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/RelativeJoiningSpectralComponents.lean:82:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeJoiningSpectralComponents.lean:90:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeJoiningSpectralComponents.lean:91:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeJoiningSpectralComponents.lean:92:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeJoiningSpectralComponents.lean:108:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeJoiningSpectralComponents.lean:109:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeJoiningSpectralComponents.lean:112:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeJoiningSpectralComponents.lean:114:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9196/9287] Replayed LinearPointwiseFull.JoiningComponentMixture
+warning: LinearPointwiseFull/JoiningComponentMixture.lean:65:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/JoiningComponentMixture.lean:67:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/JoiningComponentMixture.lean:83:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/JoiningComponentMixture.lean:84:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/JoiningComponentMixture.lean:108:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/JoiningComponentMixture.lean:122:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.JoiningComponentMixture.complementary_base_marginal`:
+  [IsProbabilityMeasure τ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure τ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/JoiningComponentMixture.lean:134:1: automatically included section variable(s) unused in theorem `LinearPointwiseFull.JoiningComponentMixture.component_univ_eq_firstComponent`:
+  [IsProbabilityMeasure τ]
+  [IsProbabilityMeasure μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure τ] [IsProbabilityMeasure μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9197/9287] Replayed LinearPointwiseFull.RelativeJoiningSpectral
+warning: LinearPointwiseFull/RelativeJoiningSpectral.lean:62:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeJoiningSpectral.lean:90:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeJoiningSpectral.lean:91:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeJoiningSpectral.lean:107:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeJoiningSpectral.lean:114:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeJoiningSpectral.lean:125:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9198/9287] Replayed LinearPointwiseFull.ActualFilledSquare
+warning: LinearPointwiseFull/ActualFilledSquare.lean:110:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ActualFilledSquare.reference_mixed_marginal`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ActualFilledSquare.lean:133:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ActualFilledSquare.reference_pairBase_marginal`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ActualFilledSquare.lean:133:37: Variable name `hπ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hπ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LinearPointwiseFull/ActualFilledSquare.lean:232:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/ActualFilledSquare.lean:234:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/ActualFilledSquare.lean:236:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/ActualFilledSquare.lean:229:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ActualFilledSquare.filledSquare_probability`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace C]
+  [Nonempty C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] [StandardBorelSpace C] [Nonempty C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ActualFilledSquare.lean:255:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/ActualFilledSquare.lean:292:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ActualFilledSquare.filledSquare_eq_add`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace C]
+  [Nonempty C]
+  [IsProbabilityMeasure ρ]
+  [IsMarkovKernel K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace
+  Z] [Nonempty Z] [StandardBorelSpace C] [Nonempty C] [IsProbabilityMeasure ρ] [IsMarkovKernel K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ActualFilledSquare.lean:301:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ActualFilledSquare.square_absolutelyContinuous_filledSquare`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace C]
+  [Nonempty C]
+  [IsProbabilityMeasure ρ]
+  [IsMarkovKernel K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace
+  Z] [Nonempty Z] [StandardBorelSpace C] [Nonempty C] [IsProbabilityMeasure ρ] [IsMarkovKernel K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ActualFilledSquare.lean:310:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ActualFilledSquare.filledSquare_measurePreserving`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace C]
+  [Nonempty C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] [StandardBorelSpace C] [Nonempty C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9199/9287] Replayed LinearPointwiseFull.AdmissibleGeometry
+warning: LinearPointwiseFull/AdmissibleGeometry.lean:152:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.AdmissibleGeometry.Geometry.spatial_preserving`:
+  [IsProbabilityMeasure μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/AdmissibleGeometry.lean:177:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.AdmissibleGeometry.Geometry.integerSpeed_ne_zero`:
+  [IsProbabilityMeasure μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/AdmissibleGeometry.lean:184:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.AdmissibleGeometry.Geometry.initial_integerSpeed`:
+  [IsProbabilityMeasure μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/AdmissibleGeometry.lean:189:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.AdmissibleGeometry.Geometry.speed_timeStep_real`:
+  [IsProbabilityMeasure μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9202/9287] Replayed LinearPointwiseFull.SelectedExtensionSquare
+warning: LinearPointwiseFull/SelectedExtensionSquare.lean:32:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedExtensionSquare.measurable_timeSlots`:
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedExtensionSquare.lean:36:8: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedExtensionSquare.orbitSample_timeSlots`:
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedExtensionSquare.lean:39:8: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedExtensionSquare.factorWeight_lengthWeight`:
+  [MeasurableSpace Y]
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace Y] [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedExtensionSquare.lean:42:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedExtensionSquare.lengthWeight_le_one`:
+  [MeasurableSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9203/9287] Replayed LinearPointwiseFull.SelectedWitnessTests
+warning: LinearPointwiseFull/SelectedWitnessTests.lean:57:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedWitnessTests.prod_upgradedTest`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedWitnessTests.lean:82:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedWitnessTests.measurable_qSlots`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedWitnessTests.lean:93:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedWitnessTests.measurable_upgradedParameter`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedWitnessTests.lean:100:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedWitnessTests.measurable_upgradedTest`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedWitnessTests.lean:113:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedWitnessTests.norm_qSlots_le_one`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedWitnessTests.lean:122:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedWitnessTests.norm_upgradedParameter_le_one`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedWitnessTests.lean:134:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedWitnessTests.norm_upgradedTest_le_one`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedWitnessTests.lean:144:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedWitnessTests.output_count_update`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedWitnessTests.lean:155:16: This simp argument is unused:
+  Function.update_of_ne hj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9204/9287] Replayed LinearPointwiseFull.SelectedWitnessCoordinates
+warning: LinearPointwiseFull/SelectedWitnessCoordinates.lean:65:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedWitnessCoordinates.addedSlotTest_outputCoordinates`:
+  [Fintype J]
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedWitnessCoordinates.lean:93:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedWitnessCoordinates.upgraded_nonanchor_uses_retained`:
+  [Fintype J]
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedWitnessCoordinates.lean:103:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedWitnessCoordinates.norm_chosenTest_le_one`:
+  [Fintype J]
+  [DecidableEq J]
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq J] [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedWitnessCoordinates.lean:112:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedWitnessCoordinates.norm_addedSlotTest_le_one`:
+  [Fintype J]
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedWitnessCoordinates.lean:137:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedWitnessCoordinates.measurable_chosenTest`:
+  [Fintype J]
+  [DecidableEq J]
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq J] [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedWitnessCoordinates.lean:150:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedWitnessCoordinates.measurable_addedSlotTest`:
+  [Fintype J]
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedWitnessCoordinates.lean:183:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedWitnessCoordinates.outputCoordinates_eq_geometry`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9205/9287] Replayed LinearPointwiseFull.ExtremalCenteredProducts
+warning: LinearPointwiseFull/ExtremalCenteredProducts.lean:46:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ExtremalCenteredProducts.not_hasCenteredCorrelation_of_extremal`:
+  [Fintype J]
+  [DecidableEq J]
+  [IsProbabilityMeasure μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq J] [IsProbabilityMeasure μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ExtremalCenteredProducts.lean:75:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ExtremalCenteredProducts.integral_subproduct_eq_zero`:
+  [IsProbabilityMeasure ρ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure ρ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9206/9287] Replayed LinearPointwiseFull.CanonicalSpatialCentering
+warning: LinearPointwiseFull/CanonicalSpatialCentering.lean:104:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CanonicalSpatialCentering.measurable_singleParameterMean`:
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+  [StandardBorelSpace B]
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Y] [Nonempty Y] [StandardBorelSpace B] [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CanonicalSpatialCentering.lean:109:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CanonicalSpatialCentering.measurable_tensorParameterMean`:
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+  [StandardBorelSpace B]
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Y] [Nonempty Y] [StandardBorelSpace B] [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CanonicalSpatialCentering.lean:124:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CanonicalSpatialCentering.norm_singleParameterMean_le_one`:
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+  [StandardBorelSpace B]
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Y] [Nonempty Y] [StandardBorelSpace B] [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CanonicalSpatialCentering.lean:127:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CanonicalSpatialCentering.norm_tensorParameterMean_le_one`:
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+  [StandardBorelSpace B]
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Y] [Nonempty Y] [StandardBorelSpace B] [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CanonicalSpatialCentering.lean:154:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CanonicalSpatialCentering.singleMean_pullback`:
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+  [StandardBorelSpace B]
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Y] [Nonempty Y] [StandardBorelSpace B] [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CanonicalSpatialCentering.lean:160:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CanonicalSpatialCentering.tensorMean_pullback`:
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+  [StandardBorelSpace B]
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Y] [Nonempty Y] [StandardBorelSpace B] [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CanonicalSpatialCentering.lean:171:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CanonicalSpatialCentering.initial_raw_mean`:
+  [StandardBorelSpace B]
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace B] [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CanonicalSpatialCentering.lean:179:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CanonicalSpatialCentering.output_raw_mean`:
+  [StandardBorelSpace B]
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace B] [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9207/9287] Replayed LinearPointwiseFull.ConditionalCenteredExpansion
+warning: LinearPointwiseFull/ConditionalCenteredExpansion.lean:26:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalCenteredExpansion.integral_prod_eq_of_centered_subproducts`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9208/9287] Replayed LinearPointwiseFull.ExtremalBlockMoments
+warning: LinearPointwiseFull/ExtremalBlockMoments.lean:45:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ExtremalBlockMoments.rawChoice_decomposition`:
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ExtremalBlockMoments.lean:64:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ExtremalBlockMoments.centerChoice_centered`:
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9209/9287] Replayed LinearPointwiseFull.WitnessOutputReindex
+warning: LinearPointwiseFull/WitnessOutputReindex.lean:38:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.WitnessOutputReindex.witnessToBlock_bijective`:
+  [Fintype J]
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/WitnessOutputReindex.lean:97:8: automatically included section variable(s) unused in theorem `LinearPointwiseFull.WitnessOutputReindex.extendWitnessTest_selection`:
+  [Fintype J]
+  [DecidableEq J]
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq J] [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9211/9287] Replayed LinearPointwiseFull.SelectedWitnessCentering
+warning: LinearPointwiseFull/SelectedWitnessCentering.lean:59:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedWitnessCentering.proper_subproduct_centered_of_minimal`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace B]
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace B] [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedWitnessCentering.lean:135:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedWitnessCentering.parameter_eval_preserving`:
+  [Fintype J]
+  [DecidableEq J]
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+  [StandardBorelSpace B]
+  [Nonempty B]
+  [IsProbabilityMeasure μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  J] [DecidableEq
+  J] [StandardBorelSpace
+  X] [Nonempty
+  X] [StandardBorelSpace Y] [Nonempty Y] [StandardBorelSpace B] [Nonempty B] [IsProbabilityMeasure μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9215/9287] Replayed LinearPointwiseFull.AnalyticWitness
+warning: LinearPointwiseFull/AnalyticWitness.lean:79:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.AnalyticWitness.exists_selectedData`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/AnalyticWitness.lean:114:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.AnalyticWitness.Witness.outputs_le_support`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/AnalyticWitness.lean:125:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.AnalyticWitness.Witness.support_pos`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/AnalyticWitness.lean:147:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.AnalyticWitness.local_minimal`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/AnalyticWitness.lean:157:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.AnalyticWitness.local_maximal`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9216/9287] Replayed LinearPointwiseFull.OriginalSystemConsequences
+warning: LinearPointwiseFull/OriginalSystemConsequences.lean:83:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.OriginalSystemConsequences.initial_invariant_eq_zero`:
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Y] [Nonempty Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9217/9287] Replayed LinearPointwiseFull.SelectedExtensionDensity
+warning: LinearPointwiseFull/SelectedExtensionDensity.lean:37:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedExtensionDensity.retained_pair_map`:
+  [Fintype J]
+  [IsProbabilityMeasure ρ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [IsProbabilityMeasure ρ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9219/9287] Replayed LinearPointwiseFull.ConditionalProductSquare
+warning: LinearPointwiseFull/ConditionalProductSquare.lean:54:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalProductSquare.measurable_squareCoordinate`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ConditionalProductSquare.lean:60:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalProductSquare.measurable_squareParameter`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ConditionalProductSquare.lean:63:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalProductSquare.squareCoordinates_generate`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ConditionalProductSquare.lean:82:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/ConditionalProductSquare.lean:93:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalProductSquare.square_conditional_product`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ConditionalProductSquare.lean:117:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalProductSquare.square_coordinate_same_base`:
+  [MeasurableSpace Z]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace Z] [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9220/9287] Replayed LinearPointwiseFull.WeightedProductMixing
+warning: LinearPointwiseFull/WeightedProductMixing.lean:221:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [9221/9287] Replayed LinearPointwiseFull.RelativeMixingFromDescent
+warning: LinearPointwiseFull/RelativeMixingFromDescent.lean:84:8: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [hx, Pi.mul_apply, hz, Pi.zero_apply, zero_mul]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: LinearPointwiseFull/RelativeMixingFromDescent.lean:165:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/RelativeMixingFromDescent.lean:157:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.RelativeMixingFromDescent.relativeJoining_tensor_selfCorrelation_eq`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/RelativeMixingFromDescent.lean:158:58: Variable name `hπ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hπ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LinearPointwiseFull/RelativeMixingFromDescent.lean:205:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9223/9287] Replayed LinearPointwiseFull.ConditionalProductMixing
+warning: LinearPointwiseFull/ConditionalProductMixing.lean:54:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9225/9287] Replayed LinearPointwiseFull.PhaseOffsets
+warning: LinearPointwiseFull/PhaseOffsets.lean:35:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.PhaseOffsets.measurable_offset`:
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9226/9287] Replayed LinearPointwiseFull.OutputEventEstimate
+warning: LinearPointwiseFull/OutputEventEstimate.lean:22:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.OutputEventEstimate.measurable_splitCoordinate`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/OutputEventEstimate.lean:31:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/OutputEventEstimate.lean:74:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.OutputEventEstimate.measurable_otherOutputs`:
+  [DecidableEq ι]
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq
+  ι] [StandardBorelSpace
+  X] [Nonempty X] [StandardBorelSpace Z] [Nonempty Z] [StandardBorelSpace Y] [Nonempty Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/OutputEventEstimate.lean:103:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/OutputEventEstimate.lean:104:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9228/9287] Replayed LinearPointwiseFull.FlowProductFactorization
+warning: LinearPointwiseFull/FlowProductFactorization.lean:57:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.FlowProductFactorization.jointly_measurable_flowProduct`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/FlowProductFactorization.lean:74:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.FlowProductFactorization.norm_flowProduct_le_one`:
+  [DecidableEq ι]
+  [IsProbabilityMeasure μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [IsProbabilityMeasure μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/FlowProductFactorization.lean:89:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.FlowProductFactorization.measurable_remainingProduct`:
+  [DecidableEq ι]
+  [IsProbabilityMeasure μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [IsProbabilityMeasure μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/FlowProductFactorization.lean:98:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.FlowProductFactorization.norm_remainingProduct_le_one`:
+  [DecidableEq ι]
+  [IsProbabilityMeasure μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [IsProbabilityMeasure μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/FlowProductFactorization.lean:113:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.FlowProductFactorization.flowProduct_eq_spatial_remaining_ae`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/FlowProductFactorization.lean:162:2: Unused tactic linter: `change _ * _ * _ = _ * (_ * _)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LinearPointwiseFull/FlowProductFactorization.lean:229:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.FlowProductFactorization.patternChoice_eq_ae`:
+  [DecidableEq ι]
+  [IsProbabilityMeasure μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [IsProbabilityMeasure μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9229/9287] Replayed LinearPointwiseFull.OriginalOutputSampling
+warning: LinearPointwiseFull/OriginalOutputSampling.lean:33:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.OriginalOutputSampling.initial_base_density`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9231/9287] Replayed LinearPointwiseFull.SelectedIntegralConvergence
+warning: LinearPointwiseFull/SelectedIntegralConvergence.lean:56:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [E', ← Set.preimage_iUnion, hcover l, Set.preimage_univ]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [9233/9287] Replayed LinearPointwiseFull.SelectedFlowBlocks
+warning: LinearPointwiseFull/SelectedFlowBlocks.lean:28:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedFlowBlocks.jointly_measurable_lengthBlockProduct`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedFlowBlocks.lean:41:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedFlowBlocks.norm_lengthBlockProduct_le_one`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedFlowBlocks.lean:91:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9234/9287] Replayed LinearPointwiseFull.SelectedBlockIntegration
+warning: LinearPointwiseFull/SelectedBlockIntegration.lean:25:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedBlockIntegration.norm_phaseIntegral_le_one`:
+  [MeasurableSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9237/9287] Replayed LinearPointwiseFull.SelectedCopyData
+warning: LinearPointwiseFull/SelectedCopyData.lean:41:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedCopyData.coordinate_measurable`:
+  [Fintype I]
+  [Fintype A]
+  [DecidableEq A]
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+  [StandardBorelSpace B]
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  I] [Fintype
+  A] [DecidableEq
+  A] [StandardBorelSpace
+  X] [Nonempty
+  X] [StandardBorelSpace
+  Z] [Nonempty Z] [StandardBorelSpace Y] [Nonempty Y] [StandardBorelSpace B] [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedCopyData.lean:45:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedCopyData.label_measurable`:
+  [Fintype I]
+  [Fintype A]
+  [DecidableEq A]
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+  [StandardBorelSpace B]
+  [Nonempty B]
+  [IsProbabilityMeasure μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  I] [Fintype
+  A] [DecidableEq
+  A] [StandardBorelSpace
+  X] [Nonempty
+  X] [StandardBorelSpace
+  Z] [Nonempty
+  Z] [StandardBorelSpace Y] [Nonempty Y] [StandardBorelSpace B] [Nonempty B] [IsProbabilityMeasure μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedCopyData.lean:49:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedCopyData.coordinate_preserving`:
+  [Fintype I]
+  [Fintype A]
+  [DecidableEq A]
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+  [StandardBorelSpace B]
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  I] [Fintype
+  A] [DecidableEq
+  A] [StandardBorelSpace
+  X] [Nonempty
+  X] [StandardBorelSpace
+  Z] [Nonempty Z] [StandardBorelSpace Y] [Nonempty Y] [StandardBorelSpace B] [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedCopyData.lean:55:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedCopyData.coordinate_factor_ae`:
+  [Fintype I]
+  [Fintype A]
+  [DecidableEq A]
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+  [StandardBorelSpace B]
+  [Nonempty B]
+  [IsProbabilityMeasure μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  I] [Fintype
+  A] [DecidableEq
+  A] [StandardBorelSpace
+  X] [Nonempty
+  X] [StandardBorelSpace
+  Z] [Nonempty
+  Z] [StandardBorelSpace Y] [Nonempty Y] [StandardBorelSpace B] [Nonempty B] [IsProbabilityMeasure μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedCopyData.lean:91:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedCopyData.timeStepAction_preserving`:
+  [Fintype I]
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+  [StandardBorelSpace B]
+  [Nonempty B]
+  [IsProbabilityMeasure μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  I] [StandardBorelSpace
+  X] [Nonempty
+  X] [StandardBorelSpace
+  Z] [Nonempty
+  Z] [StandardBorelSpace Y] [Nonempty Y] [StandardBorelSpace B] [Nonempty B] [IsProbabilityMeasure μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedCopyData.lean:96:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedCopyData.parameter_timeStep_ae`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+  [StandardBorelSpace B]
+  [Nonempty B]
+  [IsProbabilityMeasure μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace
+  X] [Nonempty
+  X] [StandardBorelSpace
+  Z] [Nonempty
+  Z] [StandardBorelSpace Y] [Nonempty Y] [StandardBorelSpace B] [Nonempty B] [IsProbabilityMeasure μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedCopyData.lean:104:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedCopyData.coordinate_timeStep_ae`:
+  [Fintype I]
+  [Fintype A]
+  [DecidableEq A]
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+  [StandardBorelSpace B]
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  I] [Fintype
+  A] [DecidableEq
+  A] [StandardBorelSpace
+  X] [Nonempty
+  X] [StandardBorelSpace
+  Z] [Nonempty Z] [StandardBorelSpace Y] [Nonempty Y] [StandardBorelSpace B] [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedCopyData.lean:146:23: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9240/9287] Replayed LinearPointwiseFull.SelectedCopyLaw
+warning: LinearPointwiseFull/SelectedCopyLaw.lean:71:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/SelectedCopyLaw.lean:46:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedCopyLaw.outputCopyLaw_of_small_and_step`:
+  [DecidableEq ι]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace B]
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [StandardBorelSpace Z] [Nonempty Z] [StandardBorelSpace B] [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9241/9287] Replayed LinearPointwiseFull.SelectedCopyDensity
+warning: LinearPointwiseFull/SelectedCopyDensity.lean:71:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedCopyDensity.selected_pair_bound_of_grid`:
+  [Fintype A]
+  [DecidableEq A]
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+  [StandardBorelSpace B]
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  A] [DecidableEq
+  A] [StandardBorelSpace
+  X] [Nonempty
+  X] [StandardBorelSpace
+  Z] [Nonempty Z] [StandardBorelSpace Y] [Nonempty Y] [StandardBorelSpace B] [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9242/9287] Replayed LinearPointwiseFull.SquareOrthogonalClosure
+warning: LinearPointwiseFull/SquareOrthogonalClosure.lean:36:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/SquareOrthogonalClosure.lean:222:13: Variable name `hD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LinearPointwiseFull/SquareOrthogonalClosure.lean:268:17: Variable name `hℓ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hℓ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LinearPointwiseFull/SquareOrthogonalClosure.lean:371:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/SquareOrthogonalClosure.lean:342:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SquareOrthogonalClosure.factorAverage_sub_condExp_mem_of_orthogonal_pair_tests`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace X] [Nonempty X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9244/9287] Replayed LinearPointwiseFull.ConditionalSquareAnnihilation
+warning: LinearPointwiseFull/ConditionalSquareAnnihilation.lean:59:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/ConditionalSquareAnnihilation.lean:61:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/ConditionalSquareAnnihilation.lean:62:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9245/9287] Replayed LinearPointwiseFull.ConditionalSquareLemma
+warning: LinearPointwiseFull/ConditionalSquareLemma.lean:34:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalSquareLemma.pairKernel_markov`:
+  [StandardBorelSpace C]
+  [Nonempty C]
+  [StandardBorelSpace X]
+  [Nonempty X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace C] [Nonempty C] [StandardBorelSpace X] [Nonempty X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ConditionalSquareLemma.lean:39:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalSquareLemma.pairKernel_comp`:
+  [StandardBorelSpace C]
+  [Nonempty C]
+  [StandardBorelSpace X]
+  [Nonempty X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace C] [Nonempty C] [StandardBorelSpace X] [Nonempty X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ConditionalSquareLemma.lean:47:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalSquareLemma.parameter_label_law`:
+  [StandardBorelSpace Ω]
+  [Nonempty Ω]
+  [StandardBorelSpace C]
+  [Nonempty C]
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace
+  Ω] [Nonempty
+  Ω] [StandardBorelSpace
+  C] [Nonempty C] [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ConditionalSquareLemma.lean:64:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalSquareLemma.factorAverage_eq_zero_of_condExpL2_eq_zero`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ConditionalSquareLemma.lean:79:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalSquareLemma.condExpL2_eq_zero_of_factorAverage_eq_zero`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ConditionalSquareLemma.lean:144:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/ConditionalSquareLemma.lean:145:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9246/9287] Replayed LinearPointwiseFull.ConditionalProductConditioning
+warning: LinearPointwiseFull/ConditionalProductConditioning.lean:28:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalProductConditioning.condDistrib_refine_of_conditional_product`:
+  [StandardBorelSpace P]
+  [Nonempty P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace P] [Nonempty P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ConditionalProductConditioning.lean:102:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ConditionalProductConditioning.pi_map_reindex`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace X] [Nonempty X] [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9247/9287] Replayed LinearPointwiseFull.CopyPairConditioning
+warning: LinearPointwiseFull/CopyPairConditioning.lean:29:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyPairConditioning.coordinate_reindexed_product`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace P]
+  [Nonempty P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] [StandardBorelSpace P] [Nonempty P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CopyPairConditioning.lean:82:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyPairConditioning.measurable_conditioning`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace P]
+  [Nonempty P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] [StandardBorelSpace P] [Nonempty P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CopyPairConditioning.lean:106:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyPairConditioning.measurable_pairCoordinate`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace P]
+  [Nonempty P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] [StandardBorelSpace P] [Nonempty P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CopyPairConditioning.lean:130:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyPairConditioning.measurable_pairBase`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace P]
+  [Nonempty P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] [StandardBorelSpace P] [Nonempty P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CopyPairConditioning.lean:147:2: Unused tactic linter: `change (pairKernel ν μ π d i j c).map Prod.fst = _` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LinearPointwiseFull/CopyPairConditioning.lean:162:2: Unused tactic linter: `change (pairKernel ν μ π d i j c).map Prod.snd = _` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9248/9287] Replayed LinearPointwiseFull.CopyPairBase
+warning: LinearPointwiseFull/CopyPairBase.lean:80:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyPairBase.pairCoordinate_conditional_product`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace P]
+  [Nonempty P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] [StandardBorelSpace P] [Nonempty P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9249/9287] Replayed LinearPointwiseFull.CopyPairDynamics
+warning: LinearPointwiseFull/CopyPairDynamics.lean:30:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyPairDynamics.conditioningAction_apply`:
+  [Fintype A]
+  [DecidableEq A]
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace P]
+  [Nonempty P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  A] [DecidableEq A] [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace P] [Nonempty P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CopyPairDynamics.lean:42:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyPairDynamics.conditioning_semiconj_ae`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CopyPairDynamics.lean:65:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyPairDynamics.pairCoordinate_semiconj_ae`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace P]
+  [Nonempty P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] [StandardBorelSpace P] [Nonempty P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CopyPairDynamics.lean:106:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyPairDynamics.parameterLabel_equivariant`:
+  [Nonempty Z]
+  [StandardBorelSpace P]
+  [Nonempty P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty Z] [StandardBorelSpace P] [Nonempty P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9250/9287] Replayed LinearPointwiseFull.CopyPairInput
+warning: LinearPointwiseFull/CopyPairInput.lean:37:36: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LinearPointwiseFull/CopyPairInput.lean:39:36: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LinearPointwiseFull/CopyPairInput.lean:31:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyPairInput.measurable_assembleComplement`:
+  [Fintype A]
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace P]
+  [Nonempty P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace P] [Nonempty P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/CopyPairInput.lean:45:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.CopyPairInput.assembleComplement_factor`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace P]
+  [Nonempty P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] [StandardBorelSpace P] [Nonempty P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9252/9287] Replayed LinearPointwiseFull.SelectedCopyBessel
+warning: LinearPointwiseFull/SelectedCopyBessel.lean:35:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedCopyBessel.selected_complementaryBessel_of_grid`:
+  [DecidableEq ι]
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9253/9287] Replayed LinearPointwiseFull.SelectedAllOutputs
+warning: LinearPointwiseFull/SelectedAllOutputs.lean:33:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedAllOutputs.pi_map_curry`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [DecidableEq ι]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace X] [Nonempty X] [DecidableEq ι] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedAllOutputs.lean:41:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedAllOutputs.conditionalLaw_outputGroups_of_copyLaw`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace B]
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] [StandardBorelSpace B] [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9254/9287] Replayed LinearPointwiseFull.AnalyticWitnessContradiction
+warning: LinearPointwiseFull/AnalyticWitnessContradiction.lean:32:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.AnalyticWitnessContradiction.not_hasCenteredCorrelation_single_initial`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9255/9287] Replayed LinearPointwiseFull.SuspensionFlow
+warning: LinearPointwiseFull/SuspensionFlow.lean:170:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [9258/9287] Replayed LinearPointwiseFull.InitialParameterDistal
+warning: LinearPointwiseFull/InitialParameterDistal.lean:35:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.InitialParameterDistal.parameter_distal_of_product`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/InitialParameterDistal.lean:72:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9259/9287] Replayed LinearPointwiseFull.AnalyticWitnessDistal
+warning: LinearPointwiseFull/AnalyticWitnessDistal.lean:64:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/AnalyticWitnessDistal.lean:66:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/AnalyticWitnessDistal.lean:93:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.AnalyticWitnessDistal.extensionGeometry_parameter_distal`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9260/9287] Replayed LinearPointwiseFull.ParameterProductFactor
+warning: LinearPointwiseFull/ParameterProductFactor.lean:31:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ParameterProductFactor.measurable_factorMap`:
+  [Fintype J]
+  [StandardBorelSpace Ω]
+  [Nonempty Ω]
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace C]
+  [Nonempty C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  J] [StandardBorelSpace
+  Ω] [Nonempty Ω] [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace C] [Nonempty C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ParameterProductFactor.lean:39:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ParameterProductFactor.factorAction_fst`:
+  [Fintype J]
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace C]
+  [Nonempty C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace C] [Nonempty C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ParameterProductFactor.lean:42:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ParameterProductFactor.factorAction_coordinate`:
+  [Fintype J]
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace C]
+  [Nonempty C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace C] [Nonempty C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ParameterProductFactor.lean:69:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ParameterProductFactor.factor_conditional_product`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ParameterProductFactor.lean:96:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.ParameterProductFactor.factor_coordinate_base`:
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/ParameterProductFactor.lean:127:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9261/9287] Replayed LinearPointwiseFull.FullParameterConditionalLift
+warning: LinearPointwiseFull/FullParameterConditionalLift.lean:51:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/FullParameterConditionalLift.lean:53:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/FullParameterConditionalLift.lean:57:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9262/9287] Replayed LinearPointwiseFull.SelectedParameterLift
+warning: LinearPointwiseFull/SelectedParameterLift.lean:49:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedParameterLift.parameterArray_eval_preserving`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+  [StandardBorelSpace B]
+  [Nonempty B]
+  [Fintype I]
+  [IsProbabilityMeasure μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace
+  X] [Nonempty
+  X] [StandardBorelSpace
+  Z] [Nonempty
+  Z] [StandardBorelSpace
+  Y] [Nonempty Y] [StandardBorelSpace B] [Nonempty B] [Fintype I] [IsProbabilityMeasure μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedParameterLift.lean:72:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/SelectedParameterLift.lean:74:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/SelectedParameterLift.lean:95:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedParameterLift.spatialCoordinate_measurable`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+  [StandardBorelSpace B]
+  [Nonempty B]
+  [Fintype I]
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace
+  X] [Nonempty
+  X] [StandardBorelSpace
+  Z] [Nonempty
+  Z] [StandardBorelSpace Y] [Nonempty Y] [StandardBorelSpace B] [Nonempty B] [Fintype I] [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedParameterLift.lean:99:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedParameterLift.spatialLabel_preserving`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedParameterLift.lean:107:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedParameterLift.spatialCoordinate_factor`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+  [StandardBorelSpace B]
+  [Nonempty B]
+  [Fintype I]
+  [Fintype A]
+  [IsProbabilityMeasure μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace
+  X] [Nonempty
+  X] [StandardBorelSpace
+  Z] [Nonempty
+  Z] [StandardBorelSpace
+  Y] [Nonempty Y] [StandardBorelSpace B] [Nonempty B] [Fintype I] [Fintype A] [IsProbabilityMeasure μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedParameterLift.lean:117:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedParameterLift.spatialCoordinate_timeStep`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace Y]
+  [Nonempty Y]
+  [StandardBorelSpace B]
+  [Nonempty B]
+  [Fintype I]
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace
+  X] [Nonempty
+  X] [StandardBorelSpace
+  Z] [Nonempty
+  Z] [StandardBorelSpace Y] [Nonempty Y] [StandardBorelSpace B] [Nonempty B] [Fintype I] [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9263/9287] Replayed LinearPointwiseFull.SelectedSmallMarginals
+warning: LinearPointwiseFull/SelectedSmallMarginals.lean:38:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedSmallMarginals.measurable_productMean`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace B]
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] [StandardBorelSpace B] [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedSmallMarginals.lean:45:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedSmallMarginals.norm_productMean_le_one`:
+  [MeasurableSpace B]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace B]
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace B] [StandardBorelSpace Z] [Nonempty Z] [StandardBorelSpace B] [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedSmallMarginals.lean:52:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedSmallMarginals.condExp_weightedTensor_eq_productMean`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+  [StandardBorelSpace B]
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] [StandardBorelSpace B] [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedSmallMarginals.lean:56:5: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9264/9287] Replayed LinearPointwiseFull.SmallMarginalLaw
+warning: LinearPointwiseFull/SmallMarginalLaw.lean:41:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SmallMarginalLaw.norm_pairTest_le_one`:
+  [MeasurableSpace X]
+  [MeasurableSpace B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace X] [MeasurableSpace B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SmallMarginalLaw.lean:60:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SmallMarginalLaw.pairTest_indicators`:
+  [MeasurableSpace X]
+  [MeasurableSpace B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace X] [MeasurableSpace B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SmallMarginalLaw.lean:142:8: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SmallMarginalLaw.pairOutputKernel_apply`:
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SmallMarginalLaw.lean:206:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/SmallMarginalLaw.lean:208:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9266/9287] Replayed LinearPointwiseFull.SelectedOriginalCoordinateLaws
+warning: LinearPointwiseFull/SelectedOriginalCoordinateLaws.lean:30:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedOriginalCoordinateLaws.conditionalLaw_map_comp_of_measurePreserving`:
+  [StandardBorelSpace B]
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace B] [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedOriginalCoordinateLaws.lean:60:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedOriginalCoordinateLaws.original_single_coordinate_law`:
+  [StandardBorelSpace B]
+  [Nonempty B]
+  [StandardBorelSpace Z]
+  [Nonempty Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace B] [Nonempty B] [StandardBorelSpace Z] [Nonempty Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9268/9287] Replayed LinearPointwiseFull.SelectedSmallCopyReduction
+warning: LinearPointwiseFull/SelectedSmallCopyReduction.lean:32:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedSmallCopyReduction.outputCopyLaw_reindex`:
+  [DecidableEq ι]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedSmallCopyReduction.lean:49:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.SelectedSmallCopyReduction.completeSlotIndex_injective`:
+  [Fintype ι]
+  [DecidableEq ι]
+  [Fintype I]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] [Fintype I] [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/SelectedSmallCopyReduction.lean:91:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/SelectedSmallCopyReduction.lean:95:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/SelectedSmallCopyReduction.lean:127:46: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LinearPointwiseFull/SelectedSmallCopyReduction.lean:130:46: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [9271/9287] Replayed LinearPointwiseFull.AnalyticWitnessLaws
+warning: LinearPointwiseFull/AnalyticWitnessLaws.lean:33:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.AnalyticWitnessLaws.single_initial_law`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/AnalyticWitnessLaws.lean:57:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.AnalyticWitnessLaws.extension_initial_output_law`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9272/9287] Replayed LinearPointwiseFull.AnalyticWitnessElimination
+warning: LinearPointwiseFull/AnalyticWitnessElimination.lean:51:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [9274/9287] Replayed LinearPointwiseFull.RelativeCenteredL2
+warning: LinearPointwiseFull/RelativeCenteredL2.lean:42:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9280/9287] Replayed LinearPointwiseFull.InitialAnalyticWitness
+warning: LinearPointwiseFull/InitialAnalyticWitness.lean:59:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.InitialAnalyticWitness.selectedInitialMeasure_probability`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace X] [Nonempty X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/InitialAnalyticWitness.lean:71:0: automatically included section variable(s) unused in theorem `LinearPointwiseFull.InitialAnalyticWitness.integral_selectedInitialMeasure`:
+  [StandardBorelSpace X]
+  [Nonempty X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace X] [Nonempty X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LinearPointwiseFull/InitialAnalyticWitness.lean:143:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/InitialAnalyticWitness.lean:145:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LinearPointwiseFull/InitialAnalyticWitness.lean:147:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Build completed successfully (9287 jobs).
