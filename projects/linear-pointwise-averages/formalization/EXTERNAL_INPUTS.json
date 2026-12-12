@@ -121,6 +121,160 @@
       "specialization": "For an actual probability-preserving invertible transformation and actual complex L2 function, domination of its Fourier-correlation spectral measure by C times normalized Haar measure, C>0, gives the bilateral integer orbit finite-synthesis Bessel bound with the same C. It has no conditional/fibrewise hypothesis or conclusion.",
       "planned_use": "Obtain the ordinary Bessel bound only after an actual spectral restriction has been constructed and its domination proved.",
       "declaration_sha256": "9a9d8b350b0db69eb54bc534c50afae7b43fc46f2493f649ad0f9c3195f52248"
+    },
+    {
+      "id": "FZ2023",
+      "lean_name": "LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor",
+      "citation": "Asgar Jamneshan, An uncountable Furstenberg–Zimmer structure theory, Ergodic Theory Dynam. Systems 43 (2023), 2404–2436. DOI:10.1017/etds.2022.43. With Corrigendum, Ergodic Theory Dynam. Systems 46(1) (2026), 211–217, DOI:10.1017/etds.2025.10214 (online 2025-09-09).",
+      "theorem_location": "Original Theorem 1.1, p.2405; corrected Theorem 2.5(ii) prime in the corrigendum; original Remark 5.6, p.2430; Definition 6.1 and Remark 6.3, pp.2430–2431.",
+      "urls": [
+        "https://doi.org/10.1017/etds.2022.43",
+        "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/1141F58ED704C5F30DB76741CD3E0362/S0143385722000438a.pdf/div-class-title-an-uncountable-furstenberg-zimmer-structure-theory-div.pdf",
+        "https://doi.org/10.1017/etds.2025.10214"
+      ],
+      "specialization": "Ergodic standard Borel probability-preserving integer action. A standard Borel distal factor, described by an actual countable tower of invariant algebraic finitely generated conditional modules, using their L2 closures only for approximation, with relatively weak mixing extension. Relative weak mixing is expressed by the usual positive Cesaro conditional self-correlation energy for real unit-bounded centered functions. Standard Borel realization and strict equivariance after a common invariant conull restriction plus a null fixed point are included in this classical specialization. The factor is not given any selected-law or pointwise conclusions.",
+      "planned_use": "The classical distal factor used by the manuscript. Nonzero powers, product mixing, conditional squares, low-rank projection estimates, selected-law independence, and witness upgrade are separate proof obligations.",
+      "source_file": "LinearPointwiseFull/ExternalPublished.lean",
+      "publication_status": "published",
+      "source_audit_status": "checked",
+      "formal_proof_status": "explicit_external_axiom",
+      "authorized_on": "2026-12-12",
+      "replaceable_by_theorem_of_identical_type": true,
+      "declaration_sha256": "fe2fb695d7fdeaf9b95c42f00e0774f22b3987833451f3c77dd6a52b38c0b1ed",
+      "corrigendum_audit": "The algebraic finite L-infinity module itself is required invariant; it is not asserted L2-closed. This uses corrected Theorem 2.5(ii) prime, not the superseded closedness assertion of original Theorem 4.1(ii) prime. The invariant-closure-only definition was strengthened before this checkpoint."
+    },
+    {
+      "id": "DS2018",
+      "lean_name": "LinearPointwiseFull.Published.donoso_sun_distal_pointwise",
+      "citation": "Sebastián Donoso and Wenbo Sun, Pointwise convergence of some multiple ergodic averages, Advances in Mathematics 330 (2018), 946–996. DOI:10.1016/j.aim.2018.03.022.",
+      "theorem_location": "Theorem 1.3; countable isometric tower in Definition 6.9 (author version pp.3 and 42); equivalence with compact modules by Jamneshan (2023), Theorem 5.3. The Theorem 5.3 proof adjustment in the 2026 Jamneshan corrigendum is included.",
+      "urls": [
+        "https://doi.org/10.1016/j.aim.2018.03.022",
+        "https://arxiv.org/pdf/1609.02529",
+        "https://doi.org/10.1017/etds.2022.43",
+        "https://doi.org/10.1017/etds.2025.10214"
+      ],
+      "specialization": "Pointwise convergence only on an ergodic standard Borel distal system, for a positive finite number of distinct nonzero integer powers and complex essentially bounded inputs. Add the original T and the constant input one if needed to make the generated commuting action ergodic. The countable compact-module tower is equivalent to the source isometric tower in this ergodic setting. Shifting from n=0,...,N-1 to n=1,...,N changes the average by an endpoint term tending to zero. This does not assert convergence on arbitrary systems.",
+      "planned_use": "Convergence of the fully distal conditional-mean term only; all terms containing a centered input require the manuscript-specific proof.",
+      "source_file": "LinearPointwiseFull/ExternalPublished.lean",
+      "publication_status": "published",
+      "source_audit_status": "checked",
+      "formal_proof_status": "explicit_external_axiom",
+      "authorized_on": "2026-12-12",
+      "replaceable_by_theorem_of_identical_type": true,
+      "declaration_sha256": "9f15ef1227b59816ffb3e1b07382c1de6d27a1b7569bf62e5b007ddbfc164e72"
+    },
+    {
+      "id": "K2018",
+      "lean_name": "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2",
+      "citation": "Yuri Kifer, Ergodic theorems for nonconventional arrays and an extension of the Szemeredi theorem, Discrete and Continuous Dynamical Systems 38(6) (2018), 2687–2716. DOI:10.3934/dcds.2018113.",
+      "theorem_location": "Proposition 3.1, equation (3.3), author arXiv:1702.05628v6, printed pp.10–11; signed-slope hypotheses from Theorem 2.2. Relative weak mixing is defined immediately before Proposition 3.1 by ergodicity of the relative square.",
+      "urls": [
+        "https://doi.org/10.3934/dcds.2018113",
+        "https://arxiv.org/pdf/1702.05628"
+      ],
+      "specialization": "Set every q_j=0. Finite positive number of injective, nonzero integer slopes (signed permitted), real measurable everywhere unit-bounded inputs, one input with zero conditional expectation on the actual factor. True measurable factor and strict semiconjugacy. The hypothesis is ergodicity of T×T on the actual relative conditional joining, matching the source definition. The standard Borel ergodic factor can be represented by the source skew-product model. The average is from 1 to N. Only extended L2-seminorm convergence to zero is asserted; no selected-length or almost-everywhere conclusion is assumed.",
+      "planned_use": "RelativeCenteredL2: prove deterministic off-event integral decay for the initial nonconvergence witness, after actual relative-square ergodicity has been derived in Lean from the original ergodic system and relative correlation decay.",
+      "source_file": "LinearPointwiseFull/ExternalPublished.lean",
+      "declaration_sha256": "f3f69eff6af763d97604e1be56976c91882746d2e00d80630c7e450663739437",
+      "publication_status": "published",
+      "source_audit_status": "checked",
+      "formal_proof_status": "explicit_external_axiom",
+      "authorized_on": "2026-12-12",
+      "replaceable_by_theorem_of_identical_type": true
+    },
+    {
+      "citation": "Adam Kanigowski, Joanna Kułaga-Przymus, Mariusz Lemańczyk, Thierry de la Rue, On arithmetic functions orthogonal to deterministic sequences, Advances in Mathematics 428 (2023), 109138. DOI:10.1016/j.aim.2023.109138.",
+      "theorem_location": "Section 2.1, examples of characteristic classes, DIST item. Checked author version arXiv:2105.11737v3, printed pp.16–17; general standard Borel system definition in Section 1, p.2. The author publication list and publisher metadata identify the published 2023 article. These page numbers refer to the author manuscript, not the final journal pagination.",
+      "urls": [
+        "https://doi.org/10.1016/j.aim.2023.109138",
+        "https://www.sciencedirect.com/science/article/pii/S0001870823002815",
+        "https://arxiv.org/pdf/2105.11737v3",
+        "https://delarue.perso.math.cnrs.fr/publications.html",
+        "https://doi.org/10.1017/etds.2025.10214"
+      ],
+      "source_file": "LinearPointwiseFull/ExternalPublished.lean",
+      "publication_status": "published",
+      "source_audit_status": "checked",
+      "formal_proof_status": "explicit_external_axiom",
+      "authorized_on": "2026-12-11",
+      "replaceable_by_theorem_of_identical_type": true,
+      "source_audit_note": "The source explicitly treats arbitrary standard Borel probability automorphisms, not only ergodic systems, and states closure of DIST under countable joinings. The tower of relative discrete spectrum agrees with the algebraic finite L-infinity module characterization in Jamneshan corrigendum (2026), Theorem 2.5(ii) prime. Individual algebraic modules are not assumed L2-closed. Publisher full text was unavailable; the author-linked public manuscript was read directly. No nonergodic relative-disjointness or distal-over-factor statement is inferred from this source.",
+      "id": "KKLR2023-FINITE",
+      "lean_name": "LinearPointwiseFull.Published.kklr_distal_finite_joining",
+      "specialization": "Finite-joining specialization of the explicit countable-joining closure. A finite family of possibly different standard Borel spaces, actual probability marginals and distal measure-preserving automorphisms. Every actual invariant joining with those marginals is distal. Neither marginal systems nor joining must be ergodic. The empty product is the trivial identity system.",
+      "planned_use": "Distality of the actual finite parameter joining in selected extensions, after its probability, coordinate marginals and invariance are proved.",
+      "declaration_sha256": "6a313fa79a614e608331645bf21d35f1e8847187a7a28348d0271c53bfa0ddf6"
+    },
+    {
+      "citation": "Adam Kanigowski, Joanna Kułaga-Przymus, Mariusz Lemańczyk, Thierry de la Rue, On arithmetic functions orthogonal to deterministic sequences, Advances in Mathematics 428 (2023), 109138. DOI:10.1016/j.aim.2023.109138.",
+      "theorem_location": "Section 2.1, examples of characteristic classes, DIST item. Checked author version arXiv:2105.11737v3, printed pp.16–17; general standard Borel system definition in Section 1, p.2. The author publication list and publisher metadata identify the published 2023 article. These page numbers refer to the author manuscript, not the final journal pagination.",
+      "urls": [
+        "https://doi.org/10.1016/j.aim.2023.109138",
+        "https://www.sciencedirect.com/science/article/pii/S0001870823002815",
+        "https://arxiv.org/pdf/2105.11737v3",
+        "https://delarue.perso.math.cnrs.fr/publications.html",
+        "https://doi.org/10.1017/etds.2025.10214"
+      ],
+      "source_file": "LinearPointwiseFull/ExternalPublished.lean",
+      "publication_status": "published",
+      "source_audit_status": "checked",
+      "formal_proof_status": "explicit_external_axiom",
+      "authorized_on": "2026-12-11",
+      "replaceable_by_theorem_of_identical_type": true,
+      "source_audit_note": "The source explicitly treats arbitrary standard Borel probability automorphisms, not only ergodic systems, and states closure of DIST under countable joinings. The tower of relative discrete spectrum agrees with the algebraic finite L-infinity module characterization in Jamneshan corrigendum (2026), Theorem 2.5(ii) prime. Individual algebraic modules are not assumed L2-closed. Publisher full text was unavailable; the author-linked public manuscript was read directly. No nonergodic relative-disjointness or distal-over-factor statement is inferred from this source.",
+      "id": "KKLR2023-BINARY",
+      "lean_name": "LinearPointwiseFull.Published.kklr_distal_binary_joining",
+      "specialization": "Binary product-space specialization of the same explicit countable-joining closure. Two arbitrary distal standard Borel probability systems and any actual invariant probability on their literal product with the prescribed marginals. No ergodicity hypothesis. This is the same classical result as KKLR2023-FINITE, separately typed for literal products; it asserts no additional independence.",
+      "planned_use": "Initial phase × distal-factor system and other actual binary parameter joinings. Identity-factor distality is separately proved in Lean.",
+      "declaration_sha256": "8e482cd9164c57f03ef5282180fe8580dcebd083f14c96d044dddefeb37d698d"
+    },
+    {
+      "source_file": "LinearPointwiseFull/ExternalPublished.lean",
+      "publication_status": "published",
+      "source_audit_status": "checked",
+      "formal_proof_status": "explicit_external_axiom",
+      "authorized_on": "2026-12-11",
+      "replaceable_by_theorem_of_identical_type": true,
+      "id": "F2004-MINIMAL",
+      "lean_name": "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
+      "citation": "Nikos Frantzikinakis, The structure of strongly stationary systems, Journal d’Analyse Mathématique 93 (2004), 359–388. DOI:10.1007/BF02789313.",
+      "theorem_location": "Section 2.2, the smallest-factor assertion immediately after Theorem 2.1. Checked author manuscript arXiv:math/0403453v1, printed pp.3–4; the source defines arbitrary Lebesgue systems in Section 2.1 and relative weak mixing as relative ergodicity of the actual relative square on p.4. Publisher metadata verifies the final journal publication, December 2004. These manuscript page numbers are not asserted to be final journal page numbers.",
+      "urls": [
+        "https://doi.org/10.1007/BF02789313",
+        "https://link.springer.com/article/10.1007/BF02789313",
+        "https://arxiv.org/pdf/math/0403453",
+        "https://users.math.uoc.gr/~frantzikinakis/papers/sst_paper.pdf",
+        "https://users.math.uoc.gr/~frantzikinakis/publications.html",
+        "https://doi.org/10.1017/etds.2025.10214"
+      ],
+      "specialization": "All real L2 vectors measurable on any actual distal factor are measurable on every actual factor over which the source system is relatively weakly mixing. Both factor maps have their true marginal laws and a.e. time-equivariance. No ergodicity assumption on the source, factors, or relative square. The mixing hypothesis is explicitly the invariant-function descent property of the constructed relative joining, matching the source relative-ergodicity definition. The concrete distal tower is the corrected algebraic finite-module model. This input does not assert any joining independence.",
+      "planned_use": "After the positive Cesaro conditional correlation predicate is proved to imply invariant descent on the actual relative square, descend the distal factor supporting a joining observation to the given base. The conditional-expectation/measure equality composition is proved separately.",
+      "source_audit_note": "The parent and subagent independently read the author manuscript pp.3–4. The sentence immediately following Theorem 2.1 expressly states smallest-factor minimality, not just existence of a distal factor. Relative square ergodicity means relative ergodicity over the base, not absolute ergodicity. No unpublished manuscript-specific assertion is used.",
+      "declaration_sha256": "ca03938b33903b17deab3ca7e9b776cb5f6269a4413253edddb62e5e8f68fb34"
+    },
+    {
+      "source_file": "LinearPointwiseFull/ExternalPublished.lean",
+      "publication_status": "published",
+      "source_audit_status": "checked",
+      "formal_proof_status": "explicit_external_axiom",
+      "authorized_on": "2026-12-11",
+      "replaceable_by_theorem_of_identical_type": true,
+      "id": "KKLR2023-OBSERVATIONS",
+      "lean_name": "LinearPointwiseFull.Published.kklr_distal_joining_observations",
+      "citation": "Adam Kanigowski, Joanna Kułaga-Przymus, Mariusz Lemańczyk, Thierry de la Rue, On arithmetic functions orthogonal to deterministic sequences, Advances in Mathematics 428 (2023), 109138. DOI:10.1016/j.aim.2023.109138.",
+      "theorem_location": "Section 2.1, Proposition 2.1 (largest characteristic-class factor), Proposition 2.2 and equation (19) (joining orthogonality), followed by the DIST example. Checked author manuscript arXiv:2105.11737v3, printed pp.16–17. Numbering differs in the final published article; these locations identify the checked author version exactly.",
+      "urls": [
+        "https://doi.org/10.1016/j.aim.2023.109138",
+        "https://www.sciencedirect.com/science/article/pii/S0001870823002815",
+        "https://arxiv.org/pdf/2105.11737v3",
+        "https://delarue.perso.math.cnrs.fr/publications.html",
+        "https://doi.org/10.1017/etds.2025.10214"
+      ],
+      "specialization": "For an actual invariant joining of an arbitrary standard Borel probability system with an absolutely distal system, its conditional-expectation Markov operator maps real measurable unit-bounded observables on the distal side into the L2 space of some actual distal factor of the first system. The source supplies its largest DIST factor; this signature forgets maximality. Conditional expectations are represented by the actual Mathlib conditional law over the first coordinate. No common base, relative weak mixing hypothesis, selected law, or conditional product is part of the input.",
+      "planned_use": "Supply distal factor measurability of actual joining observations. Combine with F2004-MINIMAL and separately proved actual relative-square descent and measure uniqueness to derive absolute-distal relative independence.",
+      "source_audit_note": "The source expressly allows nonergodic systems; Proposition 2.2 characterizes relative independence over the largest class factor by orthogonality of every L2 vector centered on that factor. The observation-measurability form is the equivalent adjoint-Markov-operator formulation of that statement, restricted to real bounded inputs. The actual standard Borel factor realization is included. Concrete distality uses the corrected finite-module criterion, never a claim that algebraic modules are L2-closed.",
+      "declaration_sha256": "39cb205cdde6ebc74d29d98ce7e06de1141d9886cc607aea4afa7bd1668a2ec4"
     }
   ]
 }

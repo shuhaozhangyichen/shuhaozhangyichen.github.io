@@ -1,4 +1,31 @@
-checks/FullCertificate.lean:13:2: error(lean.unknownIdentifier): Unknown identifier `LinearPointwiseFull.mainTheorem`
-checks/FullCertificate.lean:17:2: error(lean.unknownIdentifier): Unknown identifier `LinearPointwiseFull.weakMixingLimit`
-checks/FullCertificate.lean:19:14: error(lean.unknownIdentifier): Unknown constant `LinearPointwiseFull.mainTheorem`
-checks/FullCertificate.lean:20:14: error(lean.unknownIdentifier): Unknown constant `LinearPointwiseFull.weakMixingLimit`
+'LinearPointwiseFull.mainTheorem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearPointwiseFull.Published.donoso_sun_distal_pointwise,
+ LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base,
+ LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor,
+ LinearPointwiseFull.Published.host_assani_singular_joining,
+ LinearPointwiseFull.Published.jackson_lipschitz_polynomial,
+ LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2,
+ LinearPointwiseFull.Published.kklr_distal_binary_joining,
+ LinearPointwiseFull.Published.kklr_distal_finite_joining,
+ LinearPointwiseFull.Published.kklr_distal_joining_observations,
+ LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination,
+ LinearPointwiseFull.Published.philipp_cyclic_koopman_representation,
+ LinearPointwiseFull.Published.varadarajan_ergodic_decomposition]
+'LinearPointwiseFull.weakMixingLimit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearPointwiseFull.Published.bergelson_weak_mixing_linear_L2,
+ LinearPointwiseFull.Published.donoso_sun_distal_pointwise,
+ LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base,
+ LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor,
+ LinearPointwiseFull.Published.host_assani_singular_joining,
+ LinearPointwiseFull.Published.jackson_lipschitz_polynomial,
+ LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2,
+ LinearPointwiseFull.Published.kklr_distal_binary_joining,
+ LinearPointwiseFull.Published.kklr_distal_finite_joining,
+ LinearPointwiseFull.Published.kklr_distal_joining_observations,
+ LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination,
+ LinearPointwiseFull.Published.philipp_cyclic_koopman_representation,
+ LinearPointwiseFull.Published.varadarajan_ergodic_decomposition]

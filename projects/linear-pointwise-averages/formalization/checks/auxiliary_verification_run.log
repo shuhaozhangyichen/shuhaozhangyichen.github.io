@@ -1,0 +1,9 @@
+Running auxiliary_lean_version
+Running auxiliary_project_build
+Running auxiliary_axioms
+{
+  "status": "verified_auxiliary_only",
+  "scope": "auxiliary modules only",
+  "main_theorem_claimed": false,
+  "reasons": []
+}
