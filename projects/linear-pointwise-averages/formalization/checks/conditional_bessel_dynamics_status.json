@@ -1,0 +1,9 @@
+{
+  "status": "kernel_validation_pending",
+  "source_file": "LinearPointwiseFull/ConditionalBesselDynamics.lean",
+  "source_sha256": "f83b24721da30ffcfe1ce42c36ab0d9d5913bad4aeb054cde0957f80719040a0",
+  "compiled_in_current_environment": false,
+  "scope": "Dynamical conditional Bessel wrapper under explicit reconstruction and covariance hypotheses",
+  "main_theorem_formalized": false,
+  "weak_mixing_limit_formalized": false
+}

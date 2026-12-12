@@ -1,0 +1,181 @@
+@LinearPointwiseFull.ConditionalJoinings.conditionalLaw_unique : ∀ {X : Type u_1} {Z : Type u_2}
+  [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Z] [inst_2 : StandardBorelSpace X] [inst_3 : Nonempty X]
+  (μ : MeasureTheory.Measure X) [inst_4 : MeasureTheory.IsFiniteMeasure μ] (p : X → Z),
+  Measurable p →
+    ∀ (κ : ProbabilityTheory.Kernel Z X) [ProbabilityTheory.IsFiniteKernel κ],
+      MeasureTheory.Measure.map (fun x => (p x, x)) μ = (MeasureTheory.Measure.map p μ).compProd κ →
+        ⇑(LinearPointwiseFull.ConditionalJoinings.conditionalLaw μ p) =ᵐ[MeasureTheory.Measure.map p μ] ⇑κ
+@LinearPointwiseFull.ConditionalJoinings.relativeJoining_conditionalLaw : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3}
+  [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Y] [inst_2 : MeasurableSpace Z] [inst_3 : StandardBorelSpace X]
+  [inst_4 : Nonempty X] [inst_5 : StandardBorelSpace Y] [inst_6 : Nonempty Y] (μ : MeasureTheory.Measure X)
+  (ν : MeasureTheory.Measure Y) [inst_7 : MeasureTheory.IsFiniteMeasure μ] [inst_8 : MeasureTheory.IsFiniteMeasure ν]
+  (p : X → Z) (q : Y → Z) [StandardBorelSpace Z] [Nonempty Z],
+  Measurable p →
+    Measurable q →
+      MeasureTheory.Measure.map p μ = MeasureTheory.Measure.map q ν →
+        ⇑(LinearPointwiseFull.ConditionalJoinings.conditionalLaw
+              (LinearPointwiseFull.ConditionalJoinings.relativeJoining μ ν p q) fun xy =>
+              p xy.1) =ᵐ[MeasureTheory.Measure.map p μ]
+          ⇑(LinearPointwiseFull.ConditionalJoinings.relativeKernel μ ν p q)
+@LinearPointwiseFull.ConditionalJoinings.relativeJoining_condExp_mul_of_bound : ∀ {X : Type u_1} {Y : Type u_2}
+  {Z : Type u_3} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Y] [inst_2 : MeasurableSpace Z]
+  [inst_3 : StandardBorelSpace X] [inst_4 : Nonempty X] [inst_5 : StandardBorelSpace Y] [inst_6 : Nonempty Y]
+  (μ : MeasureTheory.Measure X) (ν : MeasureTheory.Measure Y) [inst_7 : MeasureTheory.IsFiniteMeasure μ]
+  [inst_8 : MeasureTheory.IsFiniteMeasure ν] (p : X → Z) (q : Y → Z) [StandardBorelSpace Z] [Nonempty Z],
+  Measurable p →
+    Measurable q →
+      MeasureTheory.Measure.map p μ = MeasureTheory.Measure.map q ν →
+        ∀ {𝕜 : Type u_4} [inst_11 : RCLike 𝕜] {f : X → 𝕜} {g : Y → 𝕜},
+          MeasureTheory.StronglyMeasurable f →
+            MeasureTheory.StronglyMeasurable g →
+              ∀ {C D : ℝ},
+                0 ≤ C →
+                  (∀ (x : X), ‖f x‖ ≤ C) →
+                    (∀ (y : Y), ‖g y‖ ≤ D) →
+                      (LinearPointwiseFull.ConditionalJoinings.relativeJoining μ ν p q)[fun xy => f xy.1 * g xy.2 |
+                          MeasurableSpace.comap (fun xy => p xy.1)
+                            inferInstance] =ᵐ[LinearPointwiseFull.ConditionalJoinings.relativeJoining μ ν p q]
+                        fun xy =>
+                        (∫ (x : X), f x ∂(LinearPointwiseFull.ConditionalJoinings.conditionalLaw μ p) (p xy.1)) *
+                          ∫ (y : Y), g y ∂(LinearPointwiseFull.ConditionalJoinings.conditionalLaw ν q) (p xy.1)
+@LinearPointwiseFull.ConditionalJoinings.conditionalLaw_equivariant : ∀ {X : Type u_1} {Z : Type u_2}
+  [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Z] [inst_2 : StandardBorelSpace X] [inst_3 : Nonempty X]
+  (μ : MeasureTheory.Measure X) [inst_4 : MeasureTheory.IsFiniteMeasure μ] (p : X → Z),
+  Measurable p →
+    ∀ (T : X ≃ᵐ X) (R : Z ≃ᵐ Z),
+      MeasureTheory.MeasurePreserving (⇑T) μ μ →
+        (∀ᵐ (x : X) ∂μ, p (T x) = R (p x)) →
+          ∀ᵐ (z : Z) ∂MeasureTheory.Measure.map p μ,
+            (LinearPointwiseFull.ConditionalJoinings.conditionalLaw μ p) (R z) =
+              MeasureTheory.Measure.map (⇑T) ((LinearPointwiseFull.ConditionalJoinings.conditionalLaw μ p) z)
+@LinearPointwiseFull.ConditionalJoinings.conditionalLaw_equivariant_family : ∀ {X : Type u_1} {Z : Type u_2}
+  [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Z] [inst_2 : StandardBorelSpace X] [inst_3 : Nonempty X]
+  {ι : Type u_3} [Countable ι] (μ : MeasureTheory.Measure X) [inst_5 : MeasureTheory.IsFiniteMeasure μ] (p : X → Z),
+  Measurable p →
+    ∀ (T : ι → X ≃ᵐ X) (R : ι → Z ≃ᵐ Z),
+      (∀ (i : ι), MeasureTheory.MeasurePreserving (⇑(T i)) μ μ) →
+        (∀ (i : ι), ∀ᵐ (x : X) ∂μ, p ((T i) x) = (R i) (p x)) →
+          ∀ᵐ (z : Z) ∂MeasureTheory.Measure.map p μ,
+            ∀ (i : ι),
+              (LinearPointwiseFull.ConditionalJoinings.conditionalLaw μ p) ((R i) z) =
+                MeasureTheory.Measure.map (⇑(T i)) ((LinearPointwiseFull.ConditionalJoinings.conditionalLaw μ p) z)
+@LinearPointwiseFull.ConditionalJoinings.relativeJoining_measurePreserving : ∀ {X : Type u_1} {Y : Type u_2}
+  {Z : Type u_3} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Y] [inst_2 : MeasurableSpace Z]
+  [inst_3 : StandardBorelSpace X] [inst_4 : Nonempty X] [inst_5 : StandardBorelSpace Y] [inst_6 : Nonempty Y]
+  (μ : MeasureTheory.Measure X) (ν : MeasureTheory.Measure Y) [inst_7 : MeasureTheory.IsFiniteMeasure μ]
+  [inst_8 : MeasureTheory.IsFiniteMeasure ν] (p : X → Z) (q : Y → Z),
+  Measurable p →
+    Measurable q →
+      MeasureTheory.Measure.map p μ = MeasureTheory.Measure.map q ν →
+        ∀ (T : X ≃ᵐ X) (U : Y ≃ᵐ Y) (R : Z ≃ᵐ Z),
+          MeasureTheory.MeasurePreserving (⇑T) μ μ →
+            MeasureTheory.MeasurePreserving (⇑U) ν ν →
+              (∀ᵐ (x : X) ∂μ, p (T x) = R (p x)) →
+                (∀ᵐ (y : Y) ∂ν, q (U y) = R (q y)) →
+                  MeasureTheory.MeasurePreserving (Prod.map ⇑T ⇑U)
+                    (LinearPointwiseFull.ConditionalJoinings.relativeJoining μ ν p q)
+                    (LinearPointwiseFull.ConditionalJoinings.relativeJoining μ ν p q)
+'LinearPointwiseFull.ConditionalJoinings.conditionalLaw_reconstruct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.conditionalLaw_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.conditionalLaw_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.measurable_conditionalLaw_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.stronglyMeasurable_conditionalLaw_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.conditionalLaw_condExp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.conditionalLaw_map_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.conditionalLaw_ae_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeKernel_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeKernel_apply_rectangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoining_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoining_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoiningWithBase_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoiningWithBase_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoining_isProbabilityMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoiningWithBase_isProbabilityMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoining_rectangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoiningWithBase_rectangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.measurable_relativeKernel_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeKernel_integral_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoiningWithBase_integral_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoining_integral_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoiningWithBase_condDistrib' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoiningWithBase_condExp_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoiningWithBase_ae_fibres' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoining_ae_same_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoining_map_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoining_map_factor_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoining_conditionalLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoining_condExp_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.stronglyMeasurable_conditional_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoining_condExp_mul_of_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.comp_comap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.map_compProd_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.factor_measurePreserving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.conditionalLaw_equivariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.conditionalLaw_equivariant_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalJoinings.relativeJoining_measurePreserving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

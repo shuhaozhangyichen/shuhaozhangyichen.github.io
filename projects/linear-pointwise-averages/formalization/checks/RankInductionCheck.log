@@ -1,0 +1,95 @@
+'LinearPointwiseFull.RankBessel.HilbertBesselBound.sum_sq_starProjection_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalRankTest.one_input_rank_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ConditionalRankAlgebra.finrank_span_product_toLp_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.SharedObservation.shared_sample_quadratic_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.SharedObservation.shared_integral_quadratic_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.SharedObservation.shared_finite_time_average_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.TimeShiftAveraging.norm_average_sub_finite_shifts_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.KernelObservationDynamics.kernel_covariant_of_invariant_compProd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.KernelObservationDynamics.kernel_covariant_integer_of_invariant_joining' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.KernelObservationDynamics.integral_observation_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.RankDifferencing.observedAverage_sq_le_correlationAverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.DifferencedRank.conditionalTestRank_differencedTest_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.CenteredKernelInputs.factorAverage_centeredHalf_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.RepeatedObservation.RankTestFamily.difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.RepeatedObservation.systemAverage_centered_telescope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.RepeatedObservation.norm_systemAverage_meanInputs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.RepeatedObservation.exists_differencing_parameters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.RepeatedObservation.tendsto_zero_of_quadratic_errors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.RepeatedObservation.frozen_observation_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.RepeatedObservation.centeredTesting_of_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.RepeatedObservation.centeredTesting_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.RepeatedObservation.repeated_observation_rank_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LinearPointwiseFull.RepeatedObservation.repeated_observation_rank_test.{uX, uZ, uJ, uY, uP} {X : Type uX} {Z : Type uZ}
+  [MeasurableSpace X] [MeasurableSpace Z] [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace Z] [Nonempty Z]
+  (μ : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ] (π : X → Z) (T : X ≃ᵐ X) (hπ : Measurable π)
+  (S : Z ≃ᵐ Z) (hT : MeasureTheory.MeasurePreserving (⇑T) μ μ) (hfactor : Function.Semiconj π ⇑T ⇑S) {J : Type uJ}
+  [Fintype J] (sys : J → LinearPointwiseFull.RepeatedObservation.ObservationSystem μ π T) (p : J → ℤ)
+  (hinj : Function.Injective fun j => (sys j).slope) (g : (j : J) → (sys j).Y → ℝ) (hg : ∀ (j : J), Measurable (g j))
+  (hgb : ∀ (j : J) (y : (sys j).Y), ‖g j y‖ ≤ 1)
+  (hcenter :
+    ∃ i,
+      LinearPointwiseFull.SelectedExtension.factorAverage (sys i).mass (sys i).factor
+          (g i) =ᵐ[MeasureTheory.Measure.map (sys i).factor (sys i).mass]
+        0)
+  (F : ℕ → ℤ → X → ℝ) (hF : ∀ (m : ℕ) (n : ℤ), Measurable (F m n)) (hFb : ∀ (m : ℕ) (n : ℤ) (x : X), ‖F m n x‖ ≤ 1)
+  (R : ℕ → ℕ)
+  (hRank :
+    ∀ (m : ℕ),
+      ∀ᵐ (z : Z) ∂MeasureTheory.Measure.map π μ,
+        LinearPointwiseFull.ConditionalRankTest.conditionalTestRank μ π
+            (LinearPointwiseFull.ConditionalRankTest.integerInterval m) (F m) ⋯ ⋯ z ≤
+          R m)
+  (hR : LinearPointwiseFull.ConditionalRankTest.LogSubpolynomialRank R) :
+  Filter.Tendsto
+    (fun m =>
+      (∑ n ∈ LinearPointwiseFull.ConditionalRankTest.integerInterval m,
+          ∫ (x : X),
+            F m n x *
+              ∏ j,
+                LinearPointwiseFull.ConditionalBesselTransfer.kernelAverage (sys j).kernel (g j)
+                  (LinearPointwiseFull.integerIterate T ((sys j).slope * n + p j) x) ∂μ) /
+        ↑m)
+    Filter.atTop (nhds 0)

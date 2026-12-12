@@ -1,0 +1,35 @@
+{
+  "lean_version": "4.35.0",
+  "final_rank_test": "LinearPointwiseFull.RepeatedObservation.repeated_observation_rank_test",
+  "compiled": true,
+  "axiom_audit": "checks/RankInductionCheck.log",
+  "audit_exit_code": 0,
+  "audit_declaration_count": 22,
+  "additional_axioms": [],
+  "normalized_input_bound": 1,
+  "lowrank_projection_conclusion_proved": false,
+  "files": {
+    "LinearPointwiseFull/RankBessel.lean": "ce51a928d8da99f81b0b6212e4618c3b29c39fd600ac99b901d04c77137053bb",
+    "LinearPointwiseFull/ConditionalRankTest.lean": "a20b5824a6a62637fc6fe00ef0ebb0107ad6a93054f3409472e218ea96b8004c",
+    "LinearPointwiseFull/ConditionalRankAlgebra.lean": "44861e5393abe2edc8b94f4b447d1fb87ff7d8f35ae89ea526468711538b9e6c",
+    "LinearPointwiseFull/SharedObservation.lean": "155f0b35268262accb08055d30b911b3f0887a5cd08e3d2918daa2fc17fba0c6",
+    "LinearPointwiseFull/TimeShiftAveraging.lean": "936550544a90c3f0b5fc87a94ec108eeb13efff68a037bba52a368be71f1529b",
+    "LinearPointwiseFull/KernelObservationDynamics.lean": "afcd68f9a4a5d73fbdf895eda09c6216c8aae977bc6041cba3833aaa39a891a3",
+    "LinearPointwiseFull/RankDifferencing.lean": "6be1a5ef3a9cf1de543c097eeb1faeab8c053659391e594d5232a4d7fe4330e3",
+    "LinearPointwiseFull/DifferencedRank.lean": "84d70a43076e8e188ed3c695725c090506184288cd36cc658d9024dd2e18f2b9",
+    "LinearPointwiseFull/CenteredKernelInputs.lean": "40595d6094719577bacc01d9c22ae592321999454ba36aba107f816a77fa20d3",
+    "LinearPointwiseFull/ObservationSystem.lean": "42c9b4812ea6c9a53f4d710df6d9e9d49ecb8b809644fcb4f2dfe0e4491a8487",
+    "LinearPointwiseFull/RankTestFamily.lean": "9f03cdc828d1689196beabf329315e9b52a6d35db4981092b0329146c7f495a6",
+    "LinearPointwiseFull/ObservationAverages.lean": "f36559863dba4e0b3f9bd7f86cc0f1c18d6dd17b2c4f8d97f70db26ff6d49dc5",
+    "LinearPointwiseFull/DifferencingSlopes.lean": "b95d6e46e2f6dddbaffcdea21d2f1f4ff92bd9ea0515c7b52d539eb4ccac7773",
+    "LinearPointwiseFull/QuadraticLimit.lean": "c78d7811aebb2eedd8227c9a4d30f40137faf7ec681fbb8d12607163f66a55e0",
+    "LinearPointwiseFull/ObservationInductionStep.lean": "d4bf9d082c75c614eaa043dec8b66d8283e0257a82b12872c5296dbfc13e3523",
+    "LinearPointwiseFull/RepeatedObservationRank.lean": "28bfe708d2ad8738a247da147d9edec993c76dd385cf36af53f2a9158b6ba4c5"
+  },
+  "root_dependency_files": [
+    "ConditionalRankStability.lean",
+    "SelectedExtension.lean",
+    "MixingCorrelationAverage.lean",
+    "ConditionalCorrelation.lean"
+  ]
+}

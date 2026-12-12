@@ -1,0 +1,69 @@
+@LinearPointwiseFull.ConditionalBesselTransfer.kernelAverage_memLp_two : ∀ {A : Type u_1} {B : Type u_2}
+  [inst : MeasurableSpace A] [inst_1 : MeasurableSpace B] (ρ : MeasureTheory.Measure A)
+  [MeasureTheory.IsProbabilityMeasure ρ] (K : ProbabilityTheory.Kernel A B) [ProbabilityTheory.IsMarkovKernel K]
+  {F : B → ℝ},
+  MeasureTheory.StronglyMeasurable F →
+    MeasureTheory.MemLp F 2 (ρ.bind ⇑K) →
+      MeasureTheory.MemLp (LinearPointwiseFull.ConditionalBesselTransfer.kernelAverage K F) 2 ρ ∧
+        ∫ (x : A), LinearPointwiseFull.ConditionalBesselTransfer.kernelAverage K F x ^ 2 ∂ρ ≤
+          ∫ (y : B), F y ^ 2 ∂ρ.bind ⇑K
+@LinearPointwiseFull.ConditionalBesselTransfer.sequenceBesselBound_kernelAverage : ∀ {A : Type u_1} {B : Type u_2}
+  [inst : MeasurableSpace A] [inst_1 : MeasurableSpace B] (ρ : MeasureTheory.Measure A)
+  [MeasureTheory.IsProbabilityMeasure ρ] (K : ProbabilityTheory.Kernel A B) [ProbabilityTheory.IsMarkovKernel K]
+  {F : ℤ → B → ℝ} {C : ℝ},
+  (∀ (n : ℤ), MeasureTheory.StronglyMeasurable (F n)) →
+    LinearPointwiseFull.ConditionalBessel.SequenceBesselBound (ρ.bind ⇑K) F C →
+      LinearPointwiseFull.ConditionalBessel.SequenceBesselBound ρ
+        (fun n => LinearPointwiseFull.ConditionalBesselTransfer.kernelAverage K (F n)) C
+@LinearPointwiseFull.ConditionalBesselTransfer.productSequence_besselBound : ∀ {B : Type u_1} {W : Type u_2}
+  [inst : MeasurableSpace B] [inst_1 : MeasurableSpace W] (σ : MeasureTheory.Measure B) (η : MeasureTheory.Measure W)
+  [MeasureTheory.IsProbabilityMeasure σ] [MeasureTheory.IsProbabilityMeasure η] {f : ℤ → B → ℝ} {V : ℤ → W → ℝ},
+  (∀ (n : ℤ), MeasureTheory.StronglyMeasurable (f n)) →
+    (∀ (n : ℤ), MeasureTheory.StronglyMeasurable (V n)) →
+      ∀ {M C : ℝ},
+        0 ≤ M →
+          0 ≤ C →
+            (∀ (n : ℤ) (y : B), ‖f n y‖ ≤ M) →
+              LinearPointwiseFull.ConditionalBessel.SequenceBesselBound η V C →
+                LinearPointwiseFull.ConditionalBessel.SequenceBesselBound (σ.prod η)
+                  (LinearPointwiseFull.ConditionalBesselTransfer.productSequence f V) (C * M ^ 2)
+@LinearPointwiseFull.ConditionalBesselTransfer.movingCoefficients_besselBound : ∀ {A : Type u_1} {B : Type u_2}
+  {W : Type u_3} [inst : MeasurableSpace A] [inst_1 : MeasurableSpace B] [inst_2 : MeasurableSpace W]
+  (ρ : MeasureTheory.Measure A) (σ : MeasureTheory.Measure B) (η : MeasureTheory.Measure W)
+  [MeasureTheory.IsProbabilityMeasure ρ] [MeasureTheory.IsProbabilityMeasure σ] [MeasureTheory.IsProbabilityMeasure η]
+  (K : ProbabilityTheory.Kernel A (B × W)) [ProbabilityTheory.IsMarkovKernel K],
+  ρ.bind ⇑K = σ.prod η →
+    ∀ {f : ℤ → B → ℝ} {V : ℤ → W → ℝ},
+      (∀ (n : ℤ), MeasureTheory.StronglyMeasurable (f n)) →
+        (∀ (n : ℤ), MeasureTheory.StronglyMeasurable (V n)) →
+          ∀ {M C : ℝ},
+            0 ≤ M →
+              0 ≤ C →
+                (∀ (n : ℤ) (y : B), ‖f n y‖ ≤ M) →
+                  LinearPointwiseFull.ConditionalBessel.SequenceBesselBound η V C →
+                    LinearPointwiseFull.ConditionalBessel.SequenceBesselBound ρ
+                      (fun n =>
+                        LinearPointwiseFull.ConditionalBesselTransfer.kernelAverage K
+                          (LinearPointwiseFull.ConditionalBesselTransfer.productSequence f V n))
+                      (C * M ^ 2)
+'LinearPointwiseFull.ConditionalBesselTransfer.stronglyMeasurable_kernelAverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBesselTransfer.integral_comp_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBesselTransfer.kernelAverage_memLp_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBesselTransfer.sequenceBesselBound_kernelAverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBesselTransfer.productSequence_memLp_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBesselTransfer.productSequence_besselBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ConditionalBesselTransfer.movingCoefficients_besselBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

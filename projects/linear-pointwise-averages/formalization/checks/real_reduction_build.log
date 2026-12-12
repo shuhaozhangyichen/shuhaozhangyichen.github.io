@@ -1,0 +1,4 @@
+$ lake build LinearPointwiseFull.RealReduction
+✔ [2617/2617] Built LinearPointwiseFull.RealReduction (2.7s)
+Build completed successfully (2617 jobs).
+Exit status: 0

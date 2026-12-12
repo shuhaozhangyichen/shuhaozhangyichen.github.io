@@ -1,0 +1,13 @@
+$ lake build TwoCommuting.Theorems
+✔ [9047/9056] Built TwoCommuting.Auto.Sec2ElementaryPreparation (25s)
+✔ [9048/9056] Built TwoCommuting.Auto.Sec3MatrixInequalities (54s)
+✔ [9049/9056] Built TwoCommuting.Auto.Sec4GaussianEnergies (49s)
+✔ [9050/9056] Built TwoCommuting.Auto.Sec5OutputDependentIntervals (38s)
+✔ [9051/9056] Built TwoCommuting.Auto.Sec6EuclideanCounting (29s)
+✔ [9052/9056] Built TwoCommuting.Auto.Sec7FlowTransference (10s)
+✔ [9053/9056] Built TwoCommuting.Auto.Sec8GaussianPrimitives (11s)
+✔ [9054/9056] Built TwoCommuting.Auto.Sec9DiscreteTransformations (9.2s)
+✔ [9055/9056] Built TwoCommuting.Auto.Sec10IntegrableExtension (9.7s)
+✔ [9056/9056] Built TwoCommuting.Theorems (4.6s)
+Build completed successfully (9056 jobs).
+Exit status: 0

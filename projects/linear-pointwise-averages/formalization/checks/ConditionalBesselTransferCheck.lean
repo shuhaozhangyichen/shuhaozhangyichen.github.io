@@ -1,0 +1,17 @@
+import LinearPointwiseFull.ConditionalBesselTransfer
+
+/-! Fresh-import audit of the proved Markov-kernel moving-coefficient step.
+The dynamic conditional-Bessel wrapper and the full square lemma are not claimed. -/
+
+#check @LinearPointwiseFull.ConditionalBesselTransfer.kernelAverage_memLp_two
+#check @LinearPointwiseFull.ConditionalBesselTransfer.sequenceBesselBound_kernelAverage
+#check @LinearPointwiseFull.ConditionalBesselTransfer.productSequence_besselBound
+#check @LinearPointwiseFull.ConditionalBesselTransfer.movingCoefficients_besselBound
+
+#print axioms LinearPointwiseFull.ConditionalBesselTransfer.stronglyMeasurable_kernelAverage
+#print axioms LinearPointwiseFull.ConditionalBesselTransfer.integral_comp_kernel
+#print axioms LinearPointwiseFull.ConditionalBesselTransfer.kernelAverage_memLp_two
+#print axioms LinearPointwiseFull.ConditionalBesselTransfer.sequenceBesselBound_kernelAverage
+#print axioms LinearPointwiseFull.ConditionalBesselTransfer.productSequence_memLp_two
+#print axioms LinearPointwiseFull.ConditionalBesselTransfer.productSequence_besselBound
+#print axioms LinearPointwiseFull.ConditionalBesselTransfer.movingCoefficients_besselBound

@@ -1,0 +1,4 @@
+$ lake build LinearPointwiseFull.AverageAlgebra
+✔ [2613/2613] Built LinearPointwiseFull.AverageAlgebra (2.1s)
+Build completed successfully (2613 jobs).
+Exit status: 0

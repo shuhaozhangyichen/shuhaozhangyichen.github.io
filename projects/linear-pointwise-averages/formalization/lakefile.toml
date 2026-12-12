@@ -1,0 +1,16 @@
+name = "linearPointwiseFull"
+version = "0.1.0"
+defaultTargets = ["LinearPointwiseFull"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "lean-twocommuting"
+git = "https://github.com/roos-j/lean-twocommuting.git"
+rev = "2c01a4079a79bf59dd7c32906d2544c63aef011e"
+
+[[lean_lib]]
+name = "LinearPointwiseFull"

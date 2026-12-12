@@ -1,0 +1,6 @@
+import LinearPointwiseFull.BoundedRepresentatives
+
+#print axioms LinearPointwiseFull.exists_measurable_bounded_representative
+#print axioms LinearPointwiseFull.exists_measurable_bounded_representatives
+#print axioms LinearPointwiseFull.exists_bounded_representatives_convergesAE_iff
+#print axioms LinearPointwiseFull.convergesAE_of_bounded_measurable_inputs

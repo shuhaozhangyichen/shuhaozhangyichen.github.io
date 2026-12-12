@@ -1,6 +1,6 @@
 {
   "base_url": "https://shuhaozhangyichen.github.io",
-  "updated": "2026-11-20",
+  "updated": "2026-12-12",
   "name": {
     "en": "Shuhao Zhang",
     "zh": "张书豪"
@@ -90,6 +90,56 @@
       ]
     },
     {
+      "title_html": "Pointwise convergence of linear multiple ergodic averages for one transformation",
+      "title": "Pointwise convergence of linear multiple ergodic averages for one transformation",
+      "title_url": "/papers/linear-pointwise-averages.html",
+      "authors_html": "Zhuowen Guo, Zongrui Hu, Renhui Wan, Rongzhong Xiao, <strong>Shuhao Zhang</strong>",
+      "publication_html": {
+        "en": "Preprint, 2026",
+        "zh": "预印本，2026"
+      },
+      "status": "preprint",
+      "home_link_label": "PDF",
+      "links": [
+        {
+          "href": "/papers/linear-pointwise-averages.pdf",
+          "label": "PDF",
+          "aria_label": "PDF: linear multiple ergodic averages"
+        },
+        {
+          "href": "https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/tree/main/projects/linear-pointwise-averages",
+          "label": "GitHub",
+          "aria_label": "GitHub manuscript and formalization project"
+        }
+      ],
+      "selected": true
+    },
+    {
+      "title_html": "Difference-Set Recurrence Along Hardy-Field Sequences",
+      "title": "Difference-Set Recurrence Along Hardy-Field Sequences",
+      "title_url": "/papers/difference-set-recurrence-hardy-fields.pdf",
+      "authors_html": "Kangbo Ouyang, Saúl Rodríguez Martín, Leiye Xu, <strong>Shuhao Zhang</strong>",
+      "publication_html": {
+        "en": "Preprint, revised December 2026",
+        "zh": "预印本，2026 年 12 月修订"
+      },
+      "status": "preprint",
+      "links": [
+        {
+          "href": "https://arxiv.org/abs/2605.17529",
+          "label": "arXiv:2605.17529",
+          "aria_label": "arXiv:2605.17529"
+        },
+        {
+          "href": "/papers/difference-set-recurrence-hardy-fields.pdf",
+          "label": "PDF",
+          "aria_label": "Latest PDF: Difference-Set Recurrence Along Hardy-Field Sequences"
+        }
+      ],
+      "home_link_label": "PDF",
+      "selected": true
+    },
+    {
       "title_html": "Uniformly positive entropy and mixing in minimal systems",
       "title": "Uniformly positive entropy and mixing in minimal systems",
       "title_url": "https://arxiv.org/abs/2611.24665",
@@ -110,7 +160,8 @@
           "label": "PDF",
           "aria_label": "PDF: arXiv 2611.24665"
         }
-      ]
+      ],
+      "selected": true
     },
     {
       "title_html": "Pointwise convergence of bilinear ergodic averages for commuting transformations",
@@ -133,7 +184,8 @@
           "label": "PDF",
           "aria_label": "PDF: arXiv 2610.26388"
         }
-      ]
+      ],
+      "selected": false
     },
     {
       "title_html": "Pinching and Tensorial Rigidity for Ergodicity of Frame Flows",
@@ -156,7 +208,8 @@
           "label": "PDF",
           "aria_label": "PDF: arXiv 2608.09600"
         }
-      ]
+      ],
+      "selected": false
     },
     {
       "title_html": "A three-dimensional corner configuration involving the Omega function",
@@ -179,7 +232,8 @@
           "label": "PDF",
           "aria_label": "PDF: arXiv 2608.07278"
         }
-      ]
+      ],
+      "selected": false
     },
     {
       "title_html": "An affirmative answer to Owings's sumset question",
@@ -202,7 +256,8 @@
           "label": "PDF",
           "aria_label": "PDF: arXiv 2607.17333"
         }
-      ]
+      ],
+      "selected": false
     },
     {
       "title_html": "Positive Rokhlin Entropy Implies Infinite <span class=\"math\">L<sup>1</sup></span>-Orbit Multiplicity: A Negative Answer to Thouvenot's Question",
@@ -225,7 +280,8 @@
           "label": "PDF",
           "aria_label": "PDF: arXiv 2607.11549"
         }
-      ]
+      ],
+      "selected": false
     },
     {
       "title_html": "Perturbed Polynomial Powers and Bourgain Entropy Obstructions for Khintchin Averages",
@@ -248,30 +304,8 @@
           "label": "PDF",
           "aria_label": "PDF: arXiv 2606.18041"
         }
-      ]
-    },
-    {
-      "title_html": "Bohr obstructions to recurrence along Hardy-field sequences",
-      "title": "Bohr obstructions to recurrence along Hardy-field sequences",
-      "title_url": "https://arxiv.org/abs/2605.17529",
-      "authors_html": "Kangbo Ouyang, Saúl Rodríguez-Martín, Leiye Xu, <strong>Shuhao Zhang</strong>",
-      "publication_html": {
-        "en": "2026",
-        "zh": "2026"
-      },
-      "status": "preprint",
-      "links": [
-        {
-          "href": "https://arxiv.org/abs/2605.17529",
-          "label": "arXiv:2605.17529",
-          "aria_label": "arXiv:2605.17529"
-        },
-        {
-          "href": "https://arxiv.org/pdf/2605.17529",
-          "label": "PDF",
-          "aria_label": "PDF: arXiv 2605.17529"
-        }
-      ]
+      ],
+      "selected": false
     },
     {
       "title_html": "Independence and mean sensitivity in minimal systems under group actions",
@@ -294,7 +328,8 @@
           "label": "PDF",
           "aria_label": "PDF: arXiv 2501.15622"
         }
-      ]
+      ],
+      "selected": true
     },
     {
       "title_html": "Independence, sequence entropy and mean sensitivity for invariant measures",
@@ -317,7 +352,8 @@
           "label": "PDF",
           "aria_label": "PDF: arXiv 2501.08069"
         }
-      ]
+      ],
+      "selected": true
     }
   ],
   "talks": [
@@ -417,5 +453,6 @@
         "zh": "数学书籍的中文译本、课程讲义与中英术语表。"
       }
     }
-  ]
+  ],
+  "github_profile": "https://github.com/shuhaozhangyichen"
 }

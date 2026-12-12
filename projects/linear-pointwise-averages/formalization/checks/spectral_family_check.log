@@ -1,0 +1,93 @@
+$ /workspace/scratch/e7c59ff94a71/formal-work/lean-4.35.0-linux/bin/lake build LinearPointwiseFull.SpectralFamily
+ℹ [3435/3438] Replayed LinearPointwiseFull.GramEstimate
+info: LinearPointwiseFull/GramEstimate.lean:119:0: 'LinearPointwiseFull.GramEstimate.trace_mul_re_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LinearPointwiseFull/GramEstimate.lean:120:0: 'LinearPointwiseFull.GramEstimate.trace_mul_re_le_of_posSemidef_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/GramEstimate.lean:121:0: 'LinearPointwiseFull.GramEstimate.finite_gram_residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3436/3438] Replayed LinearPointwiseFull.MeasurableSpectralProjection
+info: LinearPointwiseFull/MeasurableSpectralProjection.lean:310:0: 'LinearPointwiseFull.MeasurableSpectralProjection.measurable_spectralProjection_of_entries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/MeasurableSpectralProjection.lean:311:0: 'LinearPointwiseFull.MeasurableSpectralProjection.spectralProjection_idempotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/MeasurableSpectralProjection.lean:312:0: 'LinearPointwiseFull.MeasurableSpectralProjection.spectralResidual_bound_posSemidef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/MeasurableSpectralProjection.lean:313:0: 'LinearPointwiseFull.MeasurableSpectralProjection.rank_spectralProjection_le_trace_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/MeasurableSpectralProjection.lean:314:0: 'LinearPointwiseFull.MeasurableSpectralProjection.exists_measurable_spectral_truncation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/MeasurableSpectralProjection.lean:315:0: 'LinearPointwiseFull.MeasurableSpectralProjection.finite_gram_spectral_residual_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3438/3438] Built LinearPointwiseFull.SpectralFamily (4.4s)
+info: LinearPointwiseFull/SpectralFamily.lean:256:0: 'LinearPointwiseFull.SpectralFamily.gram_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LinearPointwiseFull/SpectralFamily.lean:257:0: 'LinearPointwiseFull.SpectralFamily.norm_transform_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LinearPointwiseFull/SpectralFamily.lean:258:0: 'LinearPointwiseFull.SpectralFamily.finrank_span_transform_le_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/SpectralFamily.lean:259:0: 'LinearPointwiseFull.SpectralFamily.finrank_span_spectralPart_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/SpectralFamily.lean:260:0: 'LinearPointwiseFull.SpectralFamily.spectral_family_residual_trace_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/SpectralFamily.lean:261:0: 'LinearPointwiseFull.SpectralFamily.measurable_spectralRepresentative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LinearPointwiseFull/SpectralFamily.lean:262:0: 'LinearPointwiseFull.SpectralFamily.spectralPart_eq_starProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3438 jobs).
+
+exit_code=0
+
+$ /workspace/scratch/e7c59ff94a71/formal-work/lean-4.35.0-linux/bin/lake env lean checks/spectral_family_check.lean
+LinearPointwiseFull.SpectralFamily.gram_spectralRemainder.{u_1, u_2} {ι : Type u_1} {H : Type u_2} [Fintype ι]
+  [DecidableEq ι] [NormedAddCommGroup H] [InnerProductSpace ℂ H] (c : ℝ) (u : ι → H) :
+  Matrix.gram ℂ (spectralRemainder c u) = spectralResidual c (Matrix.gram ℂ u)
+LinearPointwiseFull.SpectralFamily.inner_spectralPart_original.{u_1, u_2} {ι : Type u_1} {H : Type u_2} [Fintype ι]
+  [DecidableEq ι] [NormedAddCommGroup H] [InnerProductSpace ℂ H] (c : ℝ) (u : ι → H) (j : ι) :
+  inner ℂ (spectralPart c u j) (u j) = ↑‖spectralPart c u j‖ ^ 2
+LinearPointwiseFull.SpectralFamily.norm_spectralPart_le.{u_1, u_2} {ι : Type u_1} {H : Type u_2} [Fintype ι]
+  [DecidableEq ι] [NormedAddCommGroup H] [InnerProductSpace ℂ H] (c : ℝ) (u : ι → H) (j : ι) :
+  ‖spectralPart c u j‖ ≤ ‖u j‖
+LinearPointwiseFull.SpectralFamily.finrank_span_spectralPart_le.{u_2} {H : Type u_2} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {m r : ℕ} (hm : 0 < m) (hr : 0 < r) (u : Fin m → H) (hu : ∀ (i : Fin m), ‖u i‖ ≤ 1) :
+  Module.finrank ℂ ↥(Submodule.span ℂ (Set.range (spectralPart (↑m / ↑r) u))) ≤ r
+LinearPointwiseFull.SpectralFamily.spectralPart_eq_starProjection.{u_1, u_2} {ι : Type u_1} {H : Type u_2} [Fintype ι]
+  [DecidableEq ι] [NormedAddCommGroup H] [InnerProductSpace ℂ H] (c : ℝ) (u : ι → H) (j : ι) :
+  spectralPart c u j = (transformedSpan u (spectralProjection c (Matrix.gram ℂ u))).starProjection (u j)
+LinearPointwiseFull.SpectralFamily.spectral_family_residual_trace_bound.{u_2, u_3} {H : Type u_2} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {H' : Type u_3} [NormedAddCommGroup H'] [InnerProductSpace ℂ H'] {m r : ℕ} (hm : 0 < m)
+  (hr : 0 < r) (u : Fin m → H) (b : Fin m → H') (hb : ∀ (j : Fin m), ‖b j‖ ≤ 1) :
+  (Matrix.gram ℂ (spectralRemainder (↑m / ↑r) u) * Matrix.gram ℂ b).trace.re / ↑m ^ 2 ≤ 1 / ↑r
+LinearPointwiseFull.SpectralFamily.measurable_spectralRepresentative.{u_1, u_3, u_4} {ι : Type u_1} [Fintype ι]
+  [DecidableEq ι] {X : Type u_3} {Z : Type u_4} [MeasurableSpace X] [MeasurableSpace Z] (π : X → Z) (hπ : Measurable π)
+  (u : ι → X → ℂ) (hu : ∀ (i : ι), Measurable (u i)) (Γ : Z → Matrix ι ι ℂ)
+  (hΓ : ∀ (i j : ι), Measurable fun z => Γ z i j) (hHerm : ∀ (z : Z), (Γ z).IsHermitian) (c : ℝ) (j : ι) :
+  Measurable (projectedRepresentative π u (fun z => spectralProjection c (Γ z)) j)
+'LinearPointwiseFull.SpectralFamily.gram_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.SpectralFamily.gram_spectralRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.SpectralFamily.inner_spectralPart_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.SpectralFamily.norm_spectralPart_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.SpectralFamily.finrank_span_spectralPart_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.SpectralFamily.spectralPart_eq_starProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.SpectralFamily.spectral_family_residual_trace_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.SpectralFamily.measurable_spectralRepresentative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+exit_code=0

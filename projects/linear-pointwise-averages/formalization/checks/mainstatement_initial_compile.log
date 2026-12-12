@@ -1,0 +1,6 @@
+$ lake env lean LinearPointwiseFull/MainStatement.lean
+LinearPointwiseFull/MainStatement.lean:1:0: warning: 
+'Mathlib.Data.Complex.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Complex.Basic
+Exit status: 0

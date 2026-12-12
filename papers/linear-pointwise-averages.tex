@@ -1,0 +1,1878 @@
+\documentclass[reqno,11pt]{amsart}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xurl}
+\urlstyle{same}
+\numberwithin{equation}{section}
+\raggedbottom
+\usepackage[bookmarksnumbered,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\II}{\mathcal I}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\law}{\mathcal L}
+\newcommand{\av}{\mathop{\mathbb E}\nolimits}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\title[Linear multiple ergodic averages]{Pointwise convergence of linear multiple ergodic averages for one transformation}
+\author[Z. Guo]{Zhuowen Guo}
+\address[Zhuowen Guo]{School of Mathematical Sciences, University of Science and Technology of China, Hefei, Anhui 230026, P.R. China}
+\email[Zhuowen Guo]{guozw0920@mail.ustc.edu.cn}
+\author[Z. Hu]{Zongrui Hu}
+\address[Zongrui Hu]{School of Mathematical Sciences, University of Science and Technology of China, Hefei, Anhui 230026, P.R. China}
+\email[Zongrui Hu]{zongrui@mail.ustc.edu.cn}
+\author[R. Wan]{Renhui Wan}
+\address[Renhui Wan]{Ministry of Education Key Laboratory of NSLSCS, School of Mathematical Sciences, Nanjing Normal University, Nanjing 210023, P.R. China}
+\email[Renhui Wan]{wrh@njnu.edu.cn}
+\author[R. Xiao]{Rongzhong Xiao}
+\address[Rongzhong Xiao]{School of Mathematical Sciences, University of Science and Technology of China, Hefei, Anhui 230026, P.R. China}
+\email[Rongzhong Xiao]{xiaorz@mail.ustc.edu.cn}
+\author[S. Zhang]{Shuhao Zhang}
+\address[Shuhao Zhang]{School of Mathematical Sciences, University of Science and Technology of China, Hefei, Anhui 230026, P.R. China}
+\email[Shuhao Zhang]{yichen12@mail.ustc.edu.cn}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 37A30; Secondary 37A05, 37A17}
+\keywords{Multiple ergodic averages, pointwise convergence, characteristic factors, joinings,
+relative weak mixing}
+\hypersetup{pdftitle={Pointwise convergence of linear multiple ergodic averages for one transformation},
+ pdfauthor={Zhuowen Guo, Zongrui Hu, Renhui Wan, Rongzhong Xiao, and Shuhao Zhang}}
+\begin{document}
+
+\begin{abstract}
+Let $T$ be an invertible measure-preserving transformation of a probability space.
+We prove that for arbitrary integers $a_1,\ldots,a_d$ the averages
+\[
+ \frac1N\sum_{n=1}^N f_1(T^{a_1n}x)\cdots f_d(T^{a_dn}x)
+\]
+converge almost everywhere whenever $f_i\in L^{p_i}$ and $\sum_i 1/p_i\le1$.
+For distinct nonzero $a_i$ the maximal distal factor of an ergodic system on a standard
+probability space is pointwise characteristic for bounded functions. The proof combines a
+conditional form of Host's joining argument with an estimate for finite families of weighted
+averages on the fibres of this factor.
+\end{abstract}
+\maketitle
+\enlargethispage{4pt}
+
+\section{Introduction}
+
+Let $(X,\B,\mu)$ be a probability space and let $T:X\to X$ be an invertible
+measure-preserving transformation with measurable inverse. For $d\ge1$, integers
+$a_1,\ldots,a_d$ and measurable functions $f_1,\ldots,f_d$ on $X$, write
+\begin{equation}\label{averages}
+ A_N(f_1,\ldots,f_d)(x)=\frac1N\sum_{n=1}^N\prod_{j=1}^d f_j(T^{a_jn}x).
+\end{equation}
+We study the convergence of \eqref{averages} for $\mu$-almost every $x$ as $N$ tends
+to infinity through all positive integers.
+
+For $d=1$ and $a_1=1$, the ergodic theorems of von Neumann~\cite{vonNeumann} and
+Birkhoff~\cite{Birkhoff} give
+\[
+ \frac1N\sum_{n=1}^N f(T^nx)\longrightarrow \E(f\mid\II(T))(x)
+\]
+in $L^2(\mu)$ for $f\in L^2(\mu)$ and almost everywhere for $f\in L^1(\mu)$.
+Here $\II(T)$ denotes the invariant $\sigma$-algebra of $T$.
+
+For $a_j=j$, the averages \eqref{averages} arise in Furstenberg's 1977 ergodic proof~\cite{Fur} of Szemer\'edi's theorem~\cite{Szemeredi}. Indeed, if $E\in\B$ and
+$\mu(E)>0$, Furstenberg's multiple recurrence theorem gives
+\[
+ \liminf_{N\to\infty}\int_E A_N(\one_E,\ldots,\one_E)\dd\mu
+ =\liminf_{N\to\infty}\frac1N\sum_{n=1}^N
+ \mu(E\cap T^{-n}E\cap\cdots\cap T^{-dn}E)>0.
+\]
+Furstenberg and Katznelson~\cite{FurstenbergKatznelson} proved the corresponding
+result with $T,T^2,\ldots,T^d$ replaced by commuting transformations
+$T_1,\ldots,T_d$, obtaining the multidimensional Szemer\'edi theorem.
+
+The question of almost-everywhere convergence of \eqref{averages} for bounded
+functions goes back to Furstenberg's 1981 book~\cite{FurBook}. See also
+\cite[p.~594]{LesigneDistal} and \cite[p.~156]{Ass}.
+
+Bergelson~\cite[Section~5, Question~9]{BergelsonSurvey} subsequently asked about
+norm and almost-everywhere convergence of the more general averages
+\[
+ \frac1N\sum_{n=1}^N\prod_{j=1}^d f_j(T_j^{P_j(n)}x),
+ \qquad T_iT_j=T_jT_i,\quad P_j\in\Z[n].
+\]
+For the polynomial question with $T_1=\cdots=T_d=T$ see also
+Furstenberg~\cite[pp.~287--288]{FurICM}. Here we consider the linear case
+$P_j(n)=a_jn$ for this single transformation.
+
+\subsection{Norm convergence and pointwise convergence}
+For commuting invertible transformations put
+\[
+ B_N(f_1,\ldots,f_d)=\frac1N\sum_{n=0}^{N-1}\prod_{j=1}^d f_j\circ T_j^n.
+\]
+Conze and Lesigne~\cite{ConzeLesigne} proved $L^1$ convergence of $B_N(f,g)$
+for $f,g\in L^2(\mu)$, and hence $L^2$ convergence for bounded $f,g$.
+Bergelson and Leibman~\cite{BergelsonLeibman} proved $L^2$ convergence for
+bounded functions when $T_1,T_2$ generate a nilpotent group, together with
+the corresponding double recurrence theorem.
+
+For powers of one transformation, Conze and Lesigne~\cite{CLthree} and
+Host and Kra~\cite{HKthree} studied the three-term averages.
+For arbitrary $d$, Host and Kra~\cite{HK} and, independently, Ziegler~\cite{Zie} established norm
+convergence using characteristic factors that are inverse limits of nilsystems.
+Suppose $d\ge2$, $T$ is ergodic and the $a_j$ are distinct and nonzero.
+For the Host--Kra factor $\mathcal Z_{d-1}$ of order $d-1$ and bounded inputs,
+\[
+ \E(f_j\mid\mathcal Z_{d-1})=0\ \text{for some }j
+ \quad\Longrightarrow\quad
+ \lim_{N\to\infty}\norm{A_N(f_1,\ldots,f_d)}_2=0.
+\]
+On a nilmanifold, Leibman's equidistribution
+theorem~\cite{LeibmanNil} gives convergence at every point for continuous
+functions along polynomial sequences of translations.
+
+For an arbitrary finite commuting family, Tao~\cite{Tao} proved $L^2$ convergence
+of $B_N$ for bounded functions. Austin~\cite{AustinNorm} and
+Host~\cite{HostSeminorms} gave ergodic-theoretic proofs using pleasant extensions
+and magic extensions, respectively. Walsh~\cite{Walsh} obtained norm convergence
+for polynomial averages associated with nilpotent groups of transformations.
+
+Quantitative bounds for the variation of $B_N$ in $L^2(\mu)$ were obtained by
+Durcik, Kova\v{c}, \v{S}kreb and Thiele~\cite{DKST} for two commuting transformations
+and by Durcik, Slav\'ikov\'a and Thiele~\cite{DST} for three.
+For $d\ge2$ and $r>2^{d-1}$, van Doorn, Durcik, Roos, Slav\'ikov\'a and
+Thiele~\cite[Theorem~1.2]{NormVariationCommuting} proved
+\[
+ \sup_{\substack{J\ge1\\1\le N_0<\cdots<N_J}}
+ \left(\sum_{\ell=0}^{J-1}\norm{B_{N_{\ell+1}}-B_{N_\ell}}_2^r\right)^{1/r}
+ \le C_{d,r}\prod_{j=1}^d\norm{f_j}_{2d}.
+\]
+For $d=2$ the estimate also holds at $r=2$.
+
+The order of the supremum and the norm matters for pointwise convergence.
+For bounded inputs,
+\[
+ \sup_{M,N\ge K}\norm{B_M-B_N}_2
+ \le \left\|\sup_{M,N\ge K}|B_M-B_N|\right\|_2.
+\]
+Norm convergence gives vanishing of the left-hand side as $K\to\infty$.
+By monotonicity and dominated convergence, vanishing of the right-hand side
+is equivalent to almost-everywhere convergence. The lengths $M,N$ at which
+a given oscillation occurs may depend on $x$.
+
+\subsection{Pointwise results and the main theorem}
+Let $a,b$ be distinct nonzero integers. Lesigne~\cite{LesigneDistal} proved a.e.\
+convergence for distal systems if $T^a,T^b$ and $T^{a-b}$ are ergodic.
+For arbitrary invertible systems, Bourgain's double recurrence theorem~\cite{Bou}
+gives almost-everywhere convergence of
+\[
+ \frac1N\sum_{n=1}^N f(T^{an}x)g(T^{bn}x),\qquad
+ f,g\in L^\infty(\mu).
+\]
+For variation and fluctuation estimates see
+Do, Oberlin and Palsson~\cite{DOP}. Zorin-Kranich~\cite[Theorem~1.1]{ZK}
+proved that for almost every $x$ the sequence
+$(f(T^{an}x)g(T^{bn}x))_n$ is a good universal weight for the pointwise ergodic
+theorem.
+
+For a commuting pair $S,Q$, van Doorn, Durcik, Roos, Slav\'ikov\'a and
+Thiele~\cite{Pal} proved in Lean the almost-everywhere convergence of
+\[
+ \frac1N\sum_{n=1}^N F(S^nx)G(Q^nx),\qquad
+ F\in L^p(\mu),\quad G\in L^q(\mu),\quad
+ 1\le p,q\le\infty,\quad \frac1p+\frac1q\le1 .
+\]
+Guo, Xiao and Zhang~\cite{GXZ} subsequently proved the same theorem
+by transfer from finite lattices, using matrix-energy estimates and Gaussian heat flow.
+The matrix-energy argument was adapted from the work on annular variation
+of the triangular Hilbert transform in~\cite{OAIAnnular}.
+
+In his survey, Frantzikinakis~\cite[Problem~11]{Fra} recorded two particular
+cases of the pointwise convergence problem. They concern the averages
+\[
+ \frac1N\sum_{n=1}^N f(T^nx)g(T^{2n}x)h(T^{3n}x),
+ \qquad
+ \frac1N\sum_{n=1}^N f(T^nx)g(T^{n^2}x).
+\]
+The quadratic term in the second average already occurs in Bourgain's
+polynomial ergodic theorem~\cite{BourgainPolynomial}. For $1<p<\infty$ and
+$f\in L^p(\mu)$, his theorem gives pointwise convergence of
+$N^{-1}\sum_{n=1}^N f(T^{P(n)}x)$ for $P\in\Z[n]$.
+Mirek, Stein and Trojan~\cite{MST} obtained $r$-variation estimates, $r>2$,
+for polynomial averages of discrete Radon type. Ionescu, Magyar, Mirek and
+Szarek~\cite{IMMS} treated symmetric polynomial averages for two-step
+nilpotent group actions.
+
+For $f\in L^p(\mu)$, $1<p<\infty$, and $P\in\Z[n_1,\ldots,n_k]$ with $P(0)=0$,
+Bourgain, Mirek, Stein and Wright~\cite{BMSW} proved pointwise convergence of
+\[
+ \frac1{N_1\cdots N_k}\sum_{n_1=1}^{N_1}\cdots\sum_{n_k=1}^{N_k}
+ f\big(T^{P(n_1,\ldots,n_k)}x\big)
+ \qquad\text{as }\min_j N_j\to\infty .
+\]
+Here the side lengths vary independently. For the two functions evaluated
+at $n,n^2$ with a common summation parameter, Furstenberg and
+Weiss~\cite{FW} proved norm convergence.
+Krause, Mirek and Tao~\cite{KMT} proved almost-everywhere convergence for
+the pair $n,P(n)$ with $P\in\Z[n]$ and $\deg P\ge2$.
+Kosz, Mirek, Peluse, Wan and Wright~\cite{KMPWW} established the pointwise
+theorem for commuting invertible $T_j$ and bounded functions whenever
+\[
+  P_1,\ldots,P_d\in\Z[n],\qquad
+  \deg P_1<\deg P_2<\cdots<\deg P_d
+\]
+after reordering. For one transformation and the von Mangoldt weight,
+Krause, Mousavi, Tao and Ter\"av\"ainen~\cite{KMTT} treated $n,P(n)$,
+and Mirek, Wan and Wright~\cite{MWW} treated polynomials of distinct degrees.
+
+For the triple $n,2n,3n$, all three polynomials have degree one. On standard invertible
+systems, OpenAI~\cite[Lemma~2.5]{OAI} established pointwise convergence for
+three distinct positive integer powers, using the estimates of~\cite{OAIThree}.
+Under mixing, \cite[Theorem~1.1]{OAIThree} treats three distinct nonzero
+integers of either sign, and \cite[Theorem~1.1]{OAI} gives, for every $d$,
+\[
+ \frac1N\sum_{n=1}^N\prod_{j=1}^d f_j(T^{jn}x)
+ \longrightarrow\prod_{j=1}^d\int_X f_j\dd\mu
+ \qquad\mu\text{-almost everywhere}.
+\]
+
+Our first theorem gives pointwise convergence for every finite family of
+integer powers of one transformation.
+
+\begin{theorem}\label{main}
+Let $a_1,\ldots,a_d\in\Z$. Suppose that
+\[
+ f_i\in L^{p_i}(\mu),\qquad 1\le p_i\le\infty\quad(1\le i\le d),
+ \qquad \sum_{i=1}^d\frac1{p_i}\le1.
+\]
+Then the averages \eqref{averages} converge for $\mu$-almost every $x$.
+If all $a_i\ge0$, the conclusion holds also for noninvertible $T$.
+
+If $T$ is weakly mixing and $a_1,\ldots,a_d$ are distinct and nonzero, then
+\begin{equation}\label{weaklimit}
+ \lim_{N\to\infty} A_N(f_1,\ldots,f_d)(x)
+   =\prod_{i=1}^d\int_X f_i\dd\mu
+ \qquad\text{for $\mu$-almost every }x.
+\end{equation}
+\end{theorem}
+
+For bounded functions on a weakly mixing system, Bergelson's weakly mixing PET
+theorem~\cite[Theorem~1.2]{PET} gives the limit in \eqref{weaklimit} in $L^2(\mu)$. For convergence alone, repeated powers in
+\eqref{averages} can be combined by multiplying the corresponding functions.
+A function with $a_j=0$ factors out of the average.
+
+\subsection{Pointwise characteristic factors}
+For a factor $\mathcal A$ write $f^{\mathcal A}=\E(f\mid\mathcal A)$.
+A pointwise reduction of \eqref{averages} to $\mathcal A$ means that, for
+all bounded $f_1,\ldots,f_d$,
+\[
+ A_N(f_1,\ldots,f_d)-A_N(f_1^{\mathcal A},\ldots,f_d^{\mathcal A})
+ \longrightarrow0\qquad\mu\text{-almost everywhere}.
+\]
+We recall two approaches to this question, one through entropy and joinings,
+the other through distal extensions.
+
+Let $\Pi$ denote the Pinsker $\sigma$-algebra of $T$. The work of Derrien and
+Lesigne~\cite[Section~4]{DerrienLesigne} on polynomial averages gives, in the
+linear case with distinct nonzero $a_j$,
+\[
+ \E(f_j\mid\Pi)=0\ \text{for some }j
+ \quad\Longrightarrow\quad
+ A_N(f_1,\ldots,f_d)\longrightarrow0\qquad\mu\text{-almost everywhere}.
+\]
+Thus for invertible systems they reduced the convergence problem to systems
+of zero entropy. Their results include pointwise convergence for $K$-systems
+and, in the noninvertible setting, for exact endomorphisms.
+
+For $a_j=j$ the limit in \eqref{weaklimit} was obtained under several
+additional hypotheses on a weakly mixing system. Using Host's theorem on
+joinings~\cite{Host}, Assani~\cite{AssaniWM} proved this formula when the
+restriction of $T$ to its Pinsker factor has singular spectrum.
+Gutman, Huang, Shao and Ye~\cite{GHSY} proved it for weakly mixing systems
+that are pairwise independently determined. This means that for every
+finite self-joining $\lambda$ of order $k$, with $p_{ij}$ the projection onto
+coordinates $i,j$,
+\[
+ (p_{ij})_*\lambda=\mu\otimes\mu\quad(1\le i<j\le k)
+ \quad\Longrightarrow\quad \lambda=\mu^{\otimes k}.
+\]
+They also obtained convergence for weakly mixing systems that are measurably
+distal extensions of pairwise independently determined systems.
+
+To see the role of the diagonal, put
+\[
+ R=T^{a_1}\times\cdots\times T^{a_d},\qquad
+ F=f_1\otimes\cdots\otimes f_d,\qquad \Delta x=(x,\ldots,x).
+\]
+Then
+\[
+ A_N(f_1,\ldots,f_d)(x)=\frac1N\sum_{n=1}^N F(R^n\Delta x).
+\]
+For nonatomic $\mu$ on a standard space and $d\ge2$,
+$\Delta_*\mu\perp\mu^{\otimes d}$. Birkhoff's theorem on the product space
+therefore gives no direct information on the starting points $\Delta x$.
+
+Huang, Shao and Ye~\cite[Theorems~A and~B]{HSY} addressed this issue by
+constructing a strictly ergodic model $(\widehat X,\widehat T)$ of an ergodic
+standard system for each fixed $d$. With
+\[
+ \tau_d=\widehat T^{\times d},\qquad
+ \sigma_d=\widehat T\times\widehat T^2\times\cdots\times\widehat T^d,\qquad
+ N_d=\overline{\{\sigma_d^n\Delta x:x\in\widehat X,\ n\in\Z\}},
+\]
+the action of $\langle\tau_d,\sigma_d\rangle$ on $N_d$ is strictly ergodic.
+They deduced that, for bounded inputs,
+\[
+ \frac1{N^2}\sum_{m,n=0}^{N-1}\prod_{j=1}^d f_j(T^{n+(j-1)m}x)
+ \longrightarrow c(f_1,\ldots,f_d)\qquad\mu\text{-almost everywhere}.
+\]
+For related strictly ergodic models and pointwise convergence along cubes
+see Huang, Shao and Ye~\cite{HSYCubes}, Assani~\cite{AssaniCubes} and
+Chu and Frantzikinakis~\cite{ChuFrantzikinakis}.
+
+For an ergodic measurably distal system, Huang, Shao and
+Ye~\cite[Theorem~C]{HSY} also proved almost-everywhere convergence of the
+single-parameter averages \eqref{averages} with $a_j=j$.
+Donoso and Sun proved the pointwise theorem for two commuting
+transformations~\cite{DonosoSun} and then for any finite commuting
+family~\cite[Theorem~1.3]{DS} under the hypothesis that the generated
+action is ergodic and measurably distal. Their proof combines the
+topological models of Huang, Shao and Ye with the sated and magic
+extensions of Austin~\cite{AustinPleasant} and Host~\cite{HostSeminorms}.
+
+Let $T$ now be ergodic on a standard probability space. Denote its maximal
+measurably distal factor by $\pi:X\to D$ and put
+\[
+ \D=\pi^{-1}\B_D,\qquad f^D=\E(f\mid\D),\qquad \nu=\pi_*\mu.
+\]
+The Furstenberg--Zimmer structure theorem~\cite{Fur,Zimmer,Gl} gives relative
+weak mixing of $X\to D$. Our second theorem uses this property to reduce
+the averages pointwise to the system on which the distal theorem applies.
+
+\begin{theorem}\label{characteristic}
+Let $T$ be ergodic on a standard probability space and let $a_1,\ldots,a_d$ be distinct nonzero
+integers. For all $f_1,\ldots,f_d\in L^\infty(\mu)$,
+\begin{equation}\label{char}
+ A_N(f_1,\ldots,f_d)-A_N(f_1^D,\ldots,f_d^D)
+   \longrightarrow 0\qquad\mu\text{-almost everywhere}.
+\end{equation}
+\end{theorem}
+
+If $T_D$ is the transformation on $D$, then $T_D^{a_1},\ldots,T_D^{a_d},T_D$
+generate the same ergodic distal action as $T_D$. Taking the constant
+function $1$ at the last transformation, the theorem of Donoso and Sun gives
+convergence of the second average in \eqref{char}. For weakly mixing $T$ the
+factor $D$ is trivial, which gives the product in \eqref{weaklimit}.
+
+The restriction on the powers in Theorem~\ref{characteristic} is essential.
+For instance, take $a_1=a_2=1$ and a nonzero bounded mean-zero function $f$
+on a weakly mixing system. Then
+\[
+ A_N(f,\overline f)(x)\longrightarrow\norm f_2^2>0
+ \quad\text{a.e.},\qquad A_N(f^D,\overline{f^D})=0 .
+\]
+
+Once Theorem~\ref{main} is known, every $L^2$ characteristic factor for
+\eqref{averages} is pointwise characteristic for bounded inputs. Indeed,
+the two averages converge almost everywhere and their difference tends to
+zero in $L^2$. In particular, the characteristic factor results
+of Host and Kra~\cite{HK} and Ziegler~\cite{Zie} give, for $d\ge2$ and distinct
+nonzero powers,
+\begin{equation}\label{nilchar}
+ A_N(f_1,\ldots,f_d)-A_N(f_1^{\mathcal Z_{d-1}},\ldots,f_d^{\mathcal Z_{d-1}})
+ \longrightarrow 0\qquad\mu\text{-almost everywhere}.
+\end{equation}
+The distinction between \eqref{char} and \eqref{nilchar} enters in the proof.
+The extension $X\to D$ is relatively weakly mixing, a property that may fail for
+the extension over $\mathcal Z_{d-1}$.
+
+\subsection{Outline of the proof}
+Our proof uses two constructions from OpenAI~\cite[Sections~3--6]{OAI}.
+The first takes limits of orbit distributions with the averaging length
+chosen as a function of the initial point. The second repeats the construction
+on an extension and compares two correlations by a square identity.
+In~\cite{OAI} the argument for mixing systems uses higher-order mixing and
+pointwise convergence for triples on auxiliary systems. Here Birkhoff's and Bourgain's theorems determine the
+marginals on one and two coordinates in Lemma~\ref{pairs}. We pass from these
+marginals to the conditional independence in Proposition~\ref{all} by a
+spectral argument over $D$ and the weighted estimates of Section~\ref{maxsec}.
+
+Fix distinct nonzero $a_1,\ldots,a_d$ and write $f_i$ for the function at
+exponent $i\in I=\{a_1,\ldots,a_d\}$.
+By multilinearity, \eqref{char} reduces to
+\begin{equation}\label{centeredgoal}
+ \E(f_b\mid D)=0\text{ for some }b\in I
+ \quad\Longrightarrow\quad
+ \frac1N\sum_{n=0}^{N-1}\prod_{i\in I}f_i(T^{in}x)\longrightarrow0
+ \quad\mu\text{-a.e.}
+\end{equation}
+Suppose \eqref{centeredgoal} fails. Section~\ref{finish} constructs measurable lengths
+$L_\ell:X\to\N$ with $\inf_X L_\ell\to\infty$ such that a subsequential limit
+\[
+ \lambda=\lim_{\ell\to\infty}\int_X
+ \frac1{L_\ell(x)}\sum_{n=0}^{L_\ell(x)-1}
+       \delta_{(T^{in}x)_{i\in I}}\dd\mu(x)
+\]
+on products of bounded measurable functions satisfies
+\[
+ \int_{X^I}\prod_{i\in I} f_i(x_i)\dd\lambda\ne0.
+\]
+Writing $\mu=\int\mu_z\dd\nu(z)$, the desired vanishing would follow from
+\[
+ \law_\lambda\big((x_i)_{i\in I}\mid(\pi x_i)_{i\in I}\big)
+   =\bigotimes_{i\in I}\mu_{\pi x_i}.
+\]
+Even invariance and product pair marginals do not suffice. Let $T$ be the shift on
+$\{0,1\}^{\Z}$ with the fair Bernoulli measure. For four independent sequences $u,v,s,t$ with
+this law put
+\[
+ w_{3n}=u_n+v_{2n}\pmod 2,\qquad
+ w_{3n+1}=s_n,\qquad w_{3n+2}=t_n .
+\]
+The law of $(u,v,w)$ is invariant under $T\times T^2\times T^3$. Conditional on $u$ or on $v$,
+the sequence $w$ still has the fair Bernoulli law, yet $w_0=u_0+v_0\pmod 2$.
+
+In Section~\ref{limits} we therefore consider extensions $Y$ with a distal factor $\pi_P:Y\to P$
+and coordinates $x_0,x_1,\ldots,x_p$. Given $P$, the coordinates $x_1,\ldots,x_p$ are
+independent and $x_0$ is independent of each $x_\gamma$ separately. The averaging length is
+$L_\ell(x_0)$. With $P_i=\pi_P(y_i)$ and $z_{\gamma,i}=\pi(x_\gamma(y_i))$,
+Proposition~\ref{all} gives
+\[
+ \law_\lambda\big((x_\gamma(y_i))_{1\le\gamma\le p,\,i\in I}\mid(P_i)_{i\in I}\big)
+ =\bigotimes_{i\in I}\bigotimes_{\gamma=1}^p\mu_{z_{\gamma,i}}.
+\]
+A minimal failure of this identity gives, by two relative squares and Host's theorem,
+a nonzero conditional expectation satisfying the approximation property of Lemma~\ref{square}.
+Proposition~\ref{maximum} bounds the maximum of $r_N=\lceil(1+\log N)^2\rceil$ weighted
+averages in $L^1(\mu_z)$, with a bound tending to zero in $L^1(\nu)$. By the restriction
+\eqref{lengths} on the possible lengths, the errors in \eqref{cost} satisfy
+\[
+ \sum_{N\in L_\ell(X)}\frac1{r_N+1}
+ \ \ll\sum_{k\ge\lfloor\log_2(\inf_X L_\ell)\rfloor}\frac1{(1+k)^2}
+ \longrightarrow 0.
+\]
+
+Among the correlations \eqref{extreme} we minimize the number $k$ of centered functions and,
+for this $k$, maximize the number $r$ of centered functions evaluated on additional
+coordinates. Proposition~\ref{all} gives $r<k$. In Section~\ref{finish} a second averaging and
+the identity \eqref{squareid} give a nonzero correlation in which exactly $r+1$ of the $k$
+centered functions are evaluated on additional coordinates. The sum over residue classes in \eqref{squareid} allows us to work with
+integer iterates throughout.
+
+\section{Conditional measures and distal factors}\label{prelim}
+
+We work on standard probability spaces, modulo null sets, except in the proof of
+Theorem~\ref{main}. All transformations are invertible unless otherwise specified. Write
+$\II(R)$ for the invariant $\sigma$-algebra of $R$ and
+$\av_{n<N}u_n=N^{-1}\sum_{n=0}^{N-1}u_n$. For bounded functions, changing the range in
+\eqref{averages} to $0\le n<N$ costs at most $2N^{-1}\prod_i\norm{f_i}_\infty$.
+
+\subsection{Conditional products}
+For a measurable map $A$ on $(\Omega,\lambda)$, write $\law_\lambda(A)=A_*\lambda$. Given a
+sub-$\sigma$-algebra $\C$, $\law_\lambda(A\mid\C)$ denotes a regular conditional distribution
+given $\C$. Write $\E_\lambda(F\mid A)$ for $\E_\lambda(F\mid\sigma(A))$. We identify factors
+with their factor maps or sub-$\sigma$-algebras when integrating. For
+$\pi:(V,m,R)\to(P,\nu,R_P)$ write
+\begin{equation}\label{disint}
+ m=\int_P m_z\dd\nu(z),\qquad R_*m_z=m_{R_Pz},\qquad
+ \E_m(F\mid P)(z)=\int F\dd m_z.
+\end{equation}
+The middle identity follows from uniqueness of disintegration. We call $F$ centered over $P$ if
+$\E_m(F\mid P)=0$.
+
+A joining of systems $(V_j,m_j,R_j)$ is a probability measure with marginals $m_j$ invariant
+under $\prod_jR_j$. Suppose that $V_j\to P_j$ are extensions, $m_{j,z_j}$ their conditional
+measures, and $\pi_j:P\to P_j$ factor maps. The relatively independent product over $P$ has
+measure
+\begin{equation}\label{relprod}
+ \nu(\dd z)\prod_j m_{j,\pi_j z}(\dd v_j).
+\end{equation}
+Invariance follows from \eqref{disint}. The relative square of $V$ over $P$ carries the measure
+\[
+ m\otimes_P m=\int_P m_z\otimes m_z\dd\nu(z).
+\]
+In particular,
+\begin{equation}\label{squarece}
+ \int F(v)\overline{G(v')}\dd(m\otimes_Pm)(v,v')
+ =\int \E(F\mid P)\overline{\E(G\mid P)}\dd\nu .
+\end{equation}
+
+\subsection{Relative weak mixing}
+An extension $V\to P$ is relatively weakly mixing if every invariant function on the relative
+square is $P$-measurable. We use the equivalent condition that for $F,G\in L^\infty(m)$ with
+$\E(F\mid P)=0$,
+\begin{equation}\label{rwm}
+ \lim_{H\to\infty}\frac1H\sum_{h=1}^H
+ \norm{\E\big((F\circ R^{ch})G\mid P\big)}_2^2=0
+ \qquad(c\in\Z\setminus\{0\}).
+\end{equation}
+Indeed, with $\widehat R=R\times R$, the summand for $c=1$ equals
+\[
+ \int (F\otimes\overline F)\circ\widehat R^h
+       \,(G\otimes\overline G)\dd(m\otimes_Pm).
+\]
+The projection of $F\otimes\overline F$ onto $P$ is $|\E(F\mid P)|^2=0$. The mean ergodic
+theorem gives \eqref{rwm} for $c=1$. Comparison with the sum up to $cH$ gives $c>0$, and
+$\II(\widehat R^{-1})=\II(\widehat R)$ gives $c<0$.
+
+Conversely, for bounded $F_1,F_2,G_1,G_2$ with $\E(F_1\mid P)=0$, \eqref{squarece} gives
+\[
+ \begin{aligned}
+ &\left|\int(F_1\otimes F_2)\circ\widehat R^h\,(G_1\otimes G_2)\dd(m\otimes_Pm)\right|\\
+ &\qquad=\left|\int_P\prod_{j=1}^2\E\big((F_j\circ R^h)G_j\mid P\big)\dd\nu\right|\\
+ &\qquad\le\norm{F_2}_\infty\norm{G_2}_\infty\norm{\E((F_1\circ R^h)G_1\mid P)}_1.
+ \end{aligned}
+\]
+By \eqref{rwm} the Ces\`aro mean tends to zero. The same holds when $F_2$ is centered.
+Expanding $F_j=(F_j-\E(F_j\mid P))+\E(F_j\mid P)$ and using density of tensor products proves
+the converse.
+
+Thus relative weak mixing passes to every nonzero power. Moreover, every eigenfunction is
+$P$-measurable. For a bounded eigenfunction with centered part $F$, the summand in \eqref{rwm}
+with $G=\overline F$ equals $\norm{\E(|F|^2\mid P)}_2^2$. For an unbounded eigenfunction first
+truncate on the invariant sets where its modulus is bounded.
+
+If each $V_j\to P_j$ is relatively weakly mixing, then so is \eqref{relprod} over $P$. For
+$F=\prod_j F_j(v_j)$, $G=\prod_j G_j(v_j)$ and $R$ the product action including the base,
+\begin{equation}\label{rwmprod}
+ \E\big((F\circ R^h)G\mid P\big)(z)
+ =\prod_j \E_{m_j}\big((F_j\circ R_j^h)G_j\mid P_j\big)(\pi_jz).
+\end{equation}
+If some $F_j$ is centered, apply \eqref{rwm} to the $j$-th factor and bound the others in
+$L^\infty$. Expansion into conditional means and centered parts, with bounded coefficients on
+$P$, gives the general case by $L^2$ approximation. The case of one factor in \eqref{rwmprod}
+is the change of base property.
+
+\subsection{Distal extensions}
+We recall the measure-theoretic conventions of the Furstenberg--Zimmer structure
+theorem~\cite{Fur,Zimmer,Gl}. An extension is compact if its $L^2$ space is spanned by closed
+invariant modules of finite rank over the base. A distal extension is obtained by a tower of
+compact extensions, taking inverse limits at limit ordinals. On a standard space the tower can
+be taken countable. A system is distal if it is distal over a point. For the maximal distal
+factor $D$ of $X$, the extension $X\to D$ is relatively weakly mixing, also in the nonergodic
+case~\cite[Theorem~2.1]{FStrong}. The relative version gives a maximal distal extension of any
+given factor inside $X$.
+
+An invariant module of rank at most $r$ generates a module of rank at most $r$ after pullback
+and enlargement of the base. Applying this observation to each stage of a tower shows that
+finite joinings of distal systems are distal, and that a distal system is distal over any
+factor. A tower for $R$ is also a distal tower for $R^a$, $a\ne0$.
+
+We shall use the following consequence. If $V\to P$ is relatively weakly mixing, $W\to P$ is
+distal and $\lambda$ is a joining over the common copy of $P$, then
+\begin{equation}\label{disjoint}
+ \E_\lambda(F(v)\mid W)=\E_m(F\mid P)
+ \qquad(F\in L^2(m)).
+\end{equation}
+Suppose first that $W\to P$ is compact. Denote the actions on $V,W$ by $R,S$, respectively.
+The operator $J G=\E_\lambda(G(w)\mid V)$ satisfies
+\[
+ J(G\circ S)=(JG)\circ R,\qquad J(aG)=a\,JG
+ \quad(a\in L^\infty(P)).
+\]
+The closure of the image under $J$ of a finite rank invariant module, projected off
+$L^2(P)$, is again a finite rank invariant module.
+
+Such a module in $L^2(V)\ominus L^2(P)$ must be zero. Indeed, on an invariant set of positive base
+measure where its rank is $r>0$, take a measurable fibrewise orthonormal basis $e_1,\ldots,e_r$
+and extend by zero elsewhere. The change of basis under $R$ is unitary. Hence
+\[
+ K(v,v')=\sum_{j=1}^r e_j(v)\overline{e_j(v')}
+\]
+is invariant on the relative square, $\E(K\mid P)=0$, and its conditional squared norm is $r$
+on the rank-$r$ set. This contradicts relative weak mixing. Duality gives \eqref{disjoint} for
+compact extensions.
+
+At a successor stage $W_{\alpha+1}\to W_\alpha$ the induction hypothesis identifies the law of
+$(V,W_\alpha)$ with the relatively independent product over $P$. By \eqref{rwmprod} this
+product is relatively weakly mixing over $W_\alpha$. The compact case gives
+\[
+ \E_\lambda(F(v)\mid W_{\alpha+1})
+ =\E_\lambda(F(v)\mid W_\alpha)=\E_m(F\mid P).
+\]
+At a limit stage use convergence of the increasing orthogonal projections.
+
+In Sections~\ref{maxsec}--\ref{finish} we fix an ergodic system $(X,\mu,T)$, $\pi:X\to D$ and
+$\mu=\int_D\mu_z\dd\nu(z)$. For $a\ne0$ and $U_T f=f\circ T$,
+\[
+ L^2(\II(T^a))=\bigoplus_{\zeta^{|a|}=1}\ker(U_T-\zeta)
+ \subseteq L^2(D).
+\]
+Each eigenspace has dimension at most one. Thus $\II(T^a)$ has $s_a\le |a|$ atoms
+$E_1,\ldots,E_{s_a}$, permuted transitively by $T$. Since $\mu(E_j)=1/s_a$, for $g\ge0$ we have
+\begin{equation}\label{powerbound}
+ \E(g\mid\II(T^a))
+ =s_a\sum_{j=1}^{s_a}\one_{E_j}\int_{E_j}g\dd\mu
+ \le |a|\int_X g\dd\mu .
+\end{equation}
+
+\section{A spectral estimate on the fibres}\label{spectral}
+
+Let $(X,\mu,U)\to(D,\nu,U)$ be an extension. Write $m_{\T}$ for normalized Haar measure on
+$\T=\mathbb R/\Z$ and $\sigma_u$ for the spectral measure of $u\in L^2(\mu)$, with the
+convention
+\[
+ \widehat\sigma_u(n)=\int_{\T}e^{2\pi i nt}\dd\sigma_u(t)
+   =\int_X (u\circ U^n)\overline u\dd\mu,\qquad n\in\Z.
+\]
+We need a bound on the translates of $u$ in each $L^2(\mu_z)$. Denote by $\HH(U,D)$ the
+$L^2(\mu)$-closure of the functions $u$ for which there is a constant $C_u<\infty$ such that
+\begin{equation}\label{bessel}
+ \int_X\left|\sum_{n\in\Z} c_n u(U^n x)\right|^2\dd\mu_z(x)
+ \le C_u\sum_{n\in\Z}|c_n|^2
+\end{equation}
+for $\nu$-almost every $z$ and all finitely supported complex sequences $(c_n)$. By continuity
+in the coefficients one may test on a countable dense family, so that the exceptional set is
+independent of the coefficients.
+
+The space $\HH(U,D)$ is linear and closed under complex conjugation. To see that it is
+orthogonal to $L^2(D)$, set $u_D=\E(u\mid D)$ for $u$ satisfying \eqref{bessel}. Jensen's
+inequality and duality give
+\[
+ \sum_{n=0}^{N-1}|u_D(U^nz)|^2
+ =\sup_{\sum_{n=0}^{N-1}|c_n|^2\le1}
+   \left|\sum_{n=0}^{N-1}c_n u_D(U^nz)\right|^2\le C_u .
+\]
+Integrating over $z$ gives $N\norm{u_D}_2^2\le C_u$ for every $N$, hence $u_D=0$.
+For $p(t)=\sum_n c_n e^{2\pi i nt}$, integration of \eqref{bessel} gives
+\[
+ \int_{\T}|p|^2\dd\sigma_u
+ =\left\|\sum_n c_n u\circ U^n\right\|_2^2
+ \le C_u\sum_n|c_n|^2=C_u\int_{\T}|p|^2\dd m_{\T}.
+\]
+Thus $\sigma_u\le C_u m_{\T}$. Since the absolutely continuous spectral subspace is closed,
+\[
+ u\in\HH(U,D)\quad\Longrightarrow\quad
+ \E(u\mid D)=0\quad\text{and}\quad \sigma_u\ll m_{\T}.
+\]
+
+We use Host's theorem on pairwise independent joinings~\cite{Host} in the single-function
+formulation of Assani~\cite[Theorem~1, p.~156]{Ass}.
+
+\begin{lemma}\label{host}
+Let $\lambda$ be a pairwise independent joining of three ergodic systems $(X_i,\mu_i,S_i)$,
+$1\le i\le3$. If $f_i\in L^2(\mu_i)$ and $\sigma_{f_1}$ is singular and nonatomic, then
+\[
+ \int f_1(x_1)f_2(x_2)f_3(x_3)\dd\lambda=0 .
+\]
+\end{lemma}
+
+In the cited statement $f_2,f_3$ are bounded. Truncation gives the version above since, by
+pairwise independence,
+$\int |f_1 f_2 f_3|\dd\lambda\le\prod_{i=1}^3\norm{f_i}_2$.
+For the next lemma the marginal systems need not be ergodic. We will apply Lemma~\ref{host}
+after disintegrating over their invariant factors.
+
+\begin{lemma}\label{square}
+Let $(X,\mu,U)\to(D,\nu,U)$ and $(X',\mu',V)\to(D',\nu',V)$ be extensions with conditional
+measures $\mu_z$ and $\mu'_w$. Suppose that the second extension is relatively weakly mixing.
+Let $A,B$ be factor maps from a system $(\Omega,\lambda,S)$ to $X,X'$, respectively, and denote
+their base coordinates by $z,w$. Let $\C$ be an invariant sub-$\sigma$-algebra containing
+$\sigma(z,w)$. Suppose that
+\begin{align}
+ \law_\lambda(A\mid\C)&=\mu_z,\qquad \law_\lambda(B\mid\C)=\mu'_w,\label{singles}\\
+ \law_\lambda(A,B\mid z,w)&=\mu_z\otimes\mu'_w,\qquad
+ \law_\lambda(z,w)\le M(\nu\otimes\nu')\label{basebound}
+\end{align}
+for some $M<\infty$. Then for every bounded $\C\vee\sigma(B)$-measurable function $L$,
+\[
+ \E_\lambda(L\mid A)-\E_\lambda(L\mid z)\in\HH(U,D),
+\]
+where the difference is viewed as a function on $X$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. The relative square over $\C$.}
+Take two conditionally independent copies $(A,B)$ and $(\widetilde A,\widetilde B)$ of the pair
+given $\C$. Let $\sigma$ be the law of $(A,\widetilde A,B,\widetilde B)$, put $W=(B,\widetilde B)$
+and set
+\[
+ \theta=\int_D\mu_z^{\otimes 2}\dd\nu(z),\qquad
+ \eta=\int_{D'}(\mu'_w)^{\otimes 2}\dd\nu'(w).
+\]
+The two copies share $z,w$. By \eqref{singles}, the conditional law of $(A,\widetilde A)$ given
+$(z,w)$ is $\mu_z^{\otimes2}$. Also,
+\[
+ \law_\sigma(A,W\mid z,w)=\law_\sigma(\widetilde A,W\mid z,w)
+      =\mu_z\otimes(\mu'_w)^{\otimes2}.
+\]
+Indeed, given $\C,A,B$, the law of $\widetilde B$ is $\mu'_w$, so the first identity with the
+product follows from \eqref{basebound}. Interchanging the copies gives the other one.
+
+Let $r$ denote the density of $\law_\lambda(z,w)$ with respect to $\nu\otimes\nu'$. To obtain
+product measure on the base, set
+\begin{equation}\label{fill}
+ \tau=\frac1M\sigma+
+ \int\left(1-\frac{r(z,w)}M\right)
+ \mu_z^{\otimes2}\otimes(\mu'_w)^{\otimes2}\dd\nu(z)\dd\nu'(w).
+\end{equation}
+This is an invariant probability measure since $0\le r\le M$ and $r$ is invariant under
+$U\times V$ on the base. For each of the three marginals computed above the weights in
+\eqref{fill} add up to $r/M+(1-r/M)=1$ relative to $\nu\otimes\nu'$. Integrating against the
+new base distribution gives
+\begin{equation}\label{indep}
+ \law_\tau(A,\widetilde A,w)=\theta\otimes\nu',\qquad
+ \law_\tau(A,W)=\law_\tau(\widetilde A,W)=\mu\otimes\eta.
+\end{equation}
+
+\emph{Step 2. The relative square over $A$.}
+For $f\in L^\infty(\mu)$ and $g\in L^2(\eta)$ write
+\[
+ Q(f,g)(A)=\E_\tau\big(f(\widetilde A)g(W)\mid A\big).
+\]
+We claim that
+\begin{equation}\label{Q}
+ \E_\eta(g\mid w)=0\quad\Longrightarrow\quad Q(f,g)\in\HH(U,D).
+\end{equation}
+The system $(X'\times X',\eta,R)$, where $R=V\times V$, is relatively weakly mixing over $w$ by
+\eqref{rwmprod}. Assume $\E_\eta(g\mid w)=0$ and write $g=g_s+g_a$ for its singular and
+absolutely continuous spectral parts. Both are centered over $w$, since the projection onto
+$L^2(D')$ commutes with the spectral projections of $R$.
+
+Take two conditionally independent copies $(\widetilde A_i,W_i)$, $i=1,2$, given $A$ under
+$\tau$. Denote the resulting measure by $\rho$, put $H=(\widetilde A_1,\widetilde A_2)$ and let
+$w_i$ be the base of $W_i$. By \eqref{indep},
+\[
+ \law_\tau(W\mid A)=\eta,\qquad
+ \law_\tau(\widetilde A,w\mid A)=\mu_z\otimes\nu'.
+\]
+Consequently
+\begin{equation}\label{thirdlaws}
+ \begin{aligned}
+ \law_\rho(W_1,W_2)&=\eta\otimes\eta,\\
+ \law_\rho(H,W_1,w_2)&=\theta\otimes\eta\otimes\nu',\\
+ \law_\rho(H,w_1,W_2)&=\theta\otimes\nu'\otimes\eta .
+ \end{aligned}
+\end{equation}
+For the second identity in \eqref{thirdlaws}, integrate $(\widetilde A_2,w_2)$ first. Its
+conditional law is $\mu_z\otimes\nu'$, where $z$ is also the base of $\widetilde A_1$, and
+$(\widetilde A_1,W_1)$ has law $\mu\otimes\eta$. The third identity follows by symmetry.
+
+We next condition on the marginal ergodic components. Write
+\[
+ \theta=\int\theta_c\dd\beta(c),\qquad
+ \eta=\int\eta_e\dd\kappa(e),\qquad
+ c=c(H),\quad e_i=e(w_i)\quad(i=1,2).
+\]
+Here $c$ indexes the ergodic components for $U\times U$. Relative weak mixing over $w$
+implies that the invariant $\sigma$-algebra of $R$ is the pullback of the invariant
+$\sigma$-algebra of the base, so $e$ depends only on $w$.
+
+For bounded $\varphi$, $h=\E_\rho(\varphi(c)\mid W_1,W_2)$ is $(R\times R)$-invariant.
+By \eqref{thirdlaws}
+and \eqref{rwmprod}, $(W_1,W_2)$ is relatively weakly mixing over $(w_1,w_2)$. Hence
+\[
+ h=\E_\rho(\varphi(c)\mid w_1,w_2)=\int\varphi(c(H))\dd\theta(H),
+\]
+where the last equality follows from \eqref{thirdlaws}. Thus $c$ is independent of $(W_1,W_2)$.
+Also $(H,W_1)$ is independent of $e_2$ and $(H,W_2)$ of $e_1$ by \eqref{thirdlaws}.
+Disintegration gives
+\begin{equation}\label{ergpairs}
+ \begin{aligned}
+ \law_\rho(W_1,W_2\mid c,e_1,e_2)&=\eta_{e_1}\otimes\eta_{e_2},\\
+ \law_\rho(H,W_i\mid c,e_1,e_2)&=\theta_c\otimes\eta_{e_i}\qquad(i=1,2).
+ \end{aligned}
+\end{equation}
+The conditional joinings are invariant since the conditioning variables are invariant.
+
+Let $\sigma_e$ be the spectral measure of $g_s$ on $\eta_e$. Comparing Fourier coefficients
+and using $\sigma_{g_s}\perp m_{\T}$ gives
+\[
+ \sigma_{g_s}=\int\sigma_e\dd\kappa(e),\qquad
+ 0=\sigma_{g_s}(\T\setminus E)=\int\sigma_e(\T\setminus E)\dd\kappa(e)
+\]
+for some Borel set $E$ with $m_{\T}(E)=0$. Thus $\sigma_e\perp m_{\T}$ for $\kappa$-almost
+every $e$. To exclude atoms, use that $e$ is
+a function of $w$ to get
+\[
+ \av_{n<N}\int|\widehat\sigma_e(n)|\dd\kappa(e)
+ \le\av_{n<N}\big\|\E_\eta\big((g_s\circ R^n)\overline{g_s}\mid w\big)\big\|_1
+ \longrightarrow 0 .
+\]
+For bounded centered functions this follows from \eqref{rwm} and Cauchy--Schwarz. Replacing
+$g_s$ by such an approximation $v$ changes the $L^1$ norm by at most
+$\norm{g_s-v}_2(\norm{g_s}_2+\norm v_2)$ uniformly in $n$. Along a subsequence,
+$\av_{n<N}|\widehat\sigma_e(n)|\to0$ for almost every $e$. For each such $e$ and every
+$t\in\T$,
+\[
+ \sigma_e(\{t\})=\lim_{N\to\infty}
+ \av_{n<N}e^{-2\pi i nt}\widehat\sigma_e(n)=0
+\]
+by dominated convergence and the subsequence bound. By \eqref{ergpairs}, Lemma~\ref{host}
+applies to the conditional joining of $W_1,W_2,H$ given $(c,e_1,e_2)$, with first spectral
+measure $\sigma_{e_1}$. Integrating over the components gives
+\[
+ \norm{Q(f,g_s)}_2^2
+ =\int g_s(W_1)\overline{g_s(W_2)}
+ f(\widetilde A_1)\overline{f(\widetilde A_2)}\dd\rho=0.
+\]
+
+\emph{Step 3. The absolutely continuous part.}
+Write $\sigma_{g_a}=p\,m_{\T}$ and let $v_k$ be the spectral projection of $g_a$ onto $\{p\le k\}$. Then
+\[
+ \norm{g_a-v_k}_2^2=\int_{\{p>k\}}p\dd m_{\T}\longrightarrow0,\qquad
+ \left\|\sum_n d_n v_k\circ R^n\right\|_2^2\le k\sum_n|d_n|^2
+\]
+by Parseval's identity. For $q_k=Q(f,v_k)$, equivariance gives
+\[
+ q_k(U^n A)=\E_\tau\big(f(U^n\widetilde A)v_k(R^n W)\mid A\big).
+\]
+Since $z$ is the base of both $A$ and $\widetilde A$, \eqref{indep} gives $\law_\tau(\widetilde A,W\mid z)=\mu_z\otimes\eta$.
+Conditional Jensen's inequality now yields
+\begin{align*}
+ &\int\left|\sum_n c_n q_k(U^n x)\right|^2\dd\mu_z(x)\\
+ &\qquad\le\iint\left|\sum_n c_n f(U^n x')v_k(R^n W)\right|^2
+               \dd\eta(W)\dd\mu_z(x')\\
+ &\qquad\le k\norm f_\infty^2\sum_n|c_n|^2.
+\end{align*}
+In the last inequality we took $d_n=c_n f(U^n x')$ for fixed $x'$. Since
+$\norm{Q(f,g)-q_k}_2\le\norm f_\infty\norm{g_a-v_k}_2$, this proves \eqref{Q}.
+
+\emph{Step 4. Orthogonality.}
+Let $h\in L^2(\mu)$ be orthogonal to $L^2(D)\oplus\HH(U,D)$. For a bounded function $v$ on $X'$
+centered over $D'$, set $g(W)=\overline{v(B)}v(\widetilde B)$. Then $\E_\eta(g\mid w)=0$. We
+may use $f=h$ in \eqref{Q} by truncation, since $\norm{Q(f,g)}_2\le\norm g_\infty\norm f_2$.
+Hence
+\begin{align*}
+ 0&=\int\overline{h(A)v(B)}\,h(\widetilde A)v(\widetilde B)\dd\tau\\
+  &=\frac1M\norm{\E_\lambda\big(h(A)v(B)\mid\C\big)}_2^2 .
+\end{align*}
+The product term of \eqref{fill} integrates to zero on each fibre. For the $\sigma/M$ term we
+used \eqref{squarece} over $\C$. For $D'$-measurable $v$ the same conditional expectation
+vanishes by \eqref{singles} and $\E(h\mid D)=0$. Splitting an arbitrary $v$ into these two
+parts shows that $h(A)$ is orthogonal to all products $Fv(B)$ with $F$ bounded and
+$\C$-measurable. Their linear span is dense in $L^2(\C\vee\sigma(B))$. Hence
+\[
+ \E_\lambda(L\mid A)\in L^2(D)\oplus\HH(U,D),\qquad
+ \E_\lambda\big(\E_\lambda(L\mid A)\mid z\big)=\E_\lambda(L\mid z),
+\]
+which proves the lemma.
+\end{proof}
+
+\section{Maxima of weighted averages}\label{maxsec}
+
+We estimate products in which several iterates are evaluated at the same point.
+Only one factor will require a spectral hypothesis. The weights may be chosen
+separately on each fibre, and the choice among them may depend on the point
+of that fibre.
+
+\begin{prop}\label{maximum}
+Let $b,b_1,\ldots,b_s$ be distinct nonzero integers, with $s\ge0$.
+Let $(V,m,R)\to P$ be a relatively weakly mixing extension, and let $K$
+be the conditional expectation operator of a joining of $(X,\mu,T^b)$
+with $(V,m,R)$, so that $KG(x)=\E(G(v)\mid x)$. Suppose that
+\begin{equation}\label{K}
+ KG\in\HH(T^b,D)\qquad
+ \text{for every }G\in L^\infty(m)\text{ with }\E(G\mid P)=0.
+\end{equation}
+Fix such a $G$ and functions $f_1,\ldots,f_s\in L^\infty(\mu)$, all real
+and bounded by one in modulus. Put
+\[
+ u_n(x)=(KG)(T^{bn}x)\prod_{j=1}^s f_j(T^{b_jn}x).
+\]
+For positive integers $r_N$ with $r_N^{2^s}=o(N)$, define
+\begin{equation}\label{max}
+ C_N(z)=\max_{a\in[-1,1]^{r_N\times N}}
+ \int_X\max_{1\le\ell\le r_N}
+ \left|\av_{n<N} a_{\ell n}u_n(x)\right|\dd\mu_z(x).
+\end{equation}
+Then $\int_D C_N\dd\nu\to0$ as $N\to\infty$.
+In particular, this holds whenever $\log r_N=o(\log N)$.
+\end{prop}
+
+\begin{proof}
+For each $z$ the integral in \eqref{max} is convex in $a$, so its maximum
+is attained at a sign matrix. Taking the first maximizing sign matrix in
+a fixed ordering gives a measurable choice $a(z)$. For $z=\pi(x)$ take
+the first maximizing row $\ell(x)$ in the integrand, and let $\varepsilon(x)$
+be the sign of the corresponding average, with sign $1$ at zero.
+Setting $F_{N,n}(x)=\varepsilon(x)a_{\ell(x)n}(\pi(x))$, we have
+\[
+ \int_D C_N\dd\nu=\av_{n<N}\int_X F_{N,n}u_n\dd\mu .
+\]
+On each fibre the vector $(F_{N,n}(x))_{n<N}$ takes at most $2r_N$ values.
+
+We prove by induction on $s$ that
+\begin{equation}\label{row}
+ I_N:=\av_{n<N}\int_X F_{N,n}u_n\dd\mu\longrightarrow0
+\end{equation}
+for all real measurable $F_{N,n}$ bounded by one in modulus for which
+$(F_{N,n})_{n<N}$ takes at most $m_N$ values almost everywhere on
+almost every fibre, with $m_N^{2^s}=o(N)$. The values may vary with the fibre.
+
+For $s=0$, take $v$ satisfying \eqref{bessel} for $U=T^b$.
+Fix a fibre and denote the possible vectors there by $a^1,\ldots,a^k$,
+where $k\le m_N$. By \eqref{bessel},
+\begin{align*}
+ \int_X\left|\av_{n<N}F_{N,n}(x)v(T^{bn}x)\right|^2\dd\mu_z(x)
+ &\le\sum_{j=1}^k\int_X\left|\av_{n<N}a^j_n v(T^{bn}x)\right|^2\dd\mu_z(x)\\
+ &\le \frac{C_v}{N^2}\sum_{j=1}^k\sum_{n<N}|a^j_n|^2
+ \le \frac{C_v m_N}{N}.
+\end{align*}
+Consequently, by invariance of $\mu$,
+\[
+ |I_N|\le\norm{KG-v}_2+\big(C_v m_N/N\big)^{1/2}.
+\]
+First let $N\to\infty$ and then approximate $KG$ in $L^2$ using \eqref{K}.
+
+Suppose $s\ge1$. Fix $H\ge1$ and extend $F_{N,n}$ by zero outside $0\le n<N$.
+For $1\le h\le H$ make the change of variables
+\[
+ (n,x)\longmapsto(n+qh,T^{-b_1qh}x),\qquad
+ q=|b|,\quad c=\frac{q(b-b_1)}{b}\in\Z\setminus\{0\}.
+\]
+This omits at most $qh$ terms in \eqref{row} and leaves the argument of $f_1$ unchanged.
+Invariance of the joining gives $K(G\circ R^t)=(KG)\circ T^{bt}$. In particular,
+\[
+ (KG)(T^{b(n+qh)-b_1qh}x)
+ =(KG)(T^{b(n+ch)}x)=K(G\circ R^{ch})(T^{bn}x).
+\]
+Write
+\[
+ F^h_{N,n}=F_{N,n+qh}\circ T^{-b_1qh},\qquad
+ G_h=G\circ R^{ch},\qquad
+ f_{j,h}=f_j\circ T^{(b_j-b_1)qh}\quad(j\ge2).
+\]
+Let $\kappa_x$ be the conditional measure defining $K$, and set
+\[
+ B_{n,h}(x)=F^h_{N,n}(x)\prod_{j=2}^s f_{j,h}(T^{b_jn}x).
+\]
+Averaging the translated identities gives
+\[
+ I_N=\av_{n<N}\int_X f_1(T^{b_1n}x)
+ \int_V\frac1H\sum_{h=1}^H B_{n,h}(x)G_h(v)
+ \dd\kappa_{T^{bn}x}(v)\dd\mu(x)+O(qH/N).
+\]
+The conditional measure in this formula is independent of $h$.
+Applying Cauchy--Schwarz in $(n,x,v)$ before integrating out $v$ gives
+\begin{align}
+ |I_N|^2
+ &\le \av_{n<N}\int_X\int_V
+ \left|\frac1H\sum_{h=1}^H B_{n,h}(x)G_h(v)\right|^2
+ \dd\kappa_{T^{bn}x}(v)\dd\mu(x)+O(qH/N)\notag\\
+ &=\frac1{H^2}\sum_{h,k=1}^H\av_{n<N}\int_X
+ B_{n,h}(x)B_{n,k}(x)\,K(G_hG_k)(T^{bn}x)\dd\mu(x)
+ +O(qH/N).\label{diff}
+\end{align}
+
+For fixed $h,k$, the new coefficients are $F^h_{N,n}F^k_{N,n}$.
+Indeed, the other factors of $B_{n,h}B_{n,k}$ are
+$(f_{j,h}f_{j,k})\circ T^{b_jn}$, $2\le j\le s$.
+Since $(T^{-b_1qh})_*\mu_z=\mu_{T^{-b_1qh}z}$, shifting and padding
+the vector by zeros leaves at most $m_N$ possible values on each fibre
+outside a null set. The product vector thus takes at most $m_N^2$ values, and
+\[
+ (m_N^2)^{2^{s-1}}=m_N^{2^s}=o(N).
+\]
+Write $D_{h,k}=\E(G_hG_k\mid P)$. By \eqref{K} the induction hypothesis
+applies to $(G_hG_k-D_{h,k})/2$, so the contribution of the centered
+part tends to zero for fixed $H$. The remaining average for each pair
+is bounded in modulus by $\norm{KD_{h,k}}_1\le\norm{D_{h,k}}_1$.
+Grouping the pairs by $t=|h-k|$ and using invariance, we obtain
+\begin{align*}
+ \limsup_{N\to\infty}|I_N|^2
+ &\le \frac1H+\frac2{H^2}\sum_{t=1}^{H-1}(H-t)
+ \norm{\E\big((G\circ R^{ct})G\mid P\big)}_1\\
+ &\le \frac1H+2\left(\frac1H\sum_{t=1}^{H-1}
+ \norm{\E\big((G\circ R^{ct})G\mid P\big)}_2^2\right)^{1/2}.
+\end{align*}
+This tends to zero by \eqref{rwm}, since $c\ne0$ and $\E(G\mid P)=0$.
+This proves \eqref{row} and hence the proposition.
+\end{proof}
+
+\section{Averages with lengths depending on the initial point}\label{limits}
+
+Fix a finite nonempty $I\subset\Z\setminus\{0\}$. For a system $(Y,m,S)$ put
+\[
+ \Delta_n^I y=(S^{in}y)_{i\in I},\qquad
+ S_I((y_i)_{i\in I})=(S^i y_i)_{i\in I}.
+\]
+We use systems equipped with coordinates in $X$ and a common distal factor. The initial
+coordinate determines the averaging length.
+
+\begin{definition}\label{admissible}
+Let $\pi_P:Y\to P$ be a distal factor of $(Y,m,S)$ with action $S_P$. Write $\zeta=\pi_P(y)$.
+For $0\le\gamma\le p$ let $x_\gamma:Y\to X$ and $q_\gamma\in\Z\setminus\{0\}$ satisfy
+\begin{equation}\label{coordmaps}
+ (x_\gamma)_*m=\mu,\qquad x_\gamma\circ S=T^{q_\gamma}\circ x_\gamma,\qquad
+ z_\gamma:=\pi\circ x_\gamma\ \text{is $P$-measurable}.
+\end{equation}
+We call the system with these data admissible if, for some $C_Y<\infty$,
+\begin{align}
+ \law_m((x_\gamma)_{\gamma=1}^p\mid P)
+   &=\bigotimes_{\gamma=1}^p\mu_{z_\gamma},\label{out}\\
+ \law_m(x_0\mid P)&=\mu_{z_0},\qquad
+ \law_m(x_0,x_\gamma\mid P)=\mu_{z_0}\otimes\mu_{z_\gamma}
+ \quad(1\le\gamma\le p),\label{ini}\\
+ \law_m(x_0,x_\gamma)&\le C_Y(\mu\otimes\mu)
+ \quad(1\le\gamma\le p).\label{density}
+\end{align}
+\end{definition}
+
+We call $x_0$ the initial coordinate and $x_1,\ldots,x_p$ the additional coordinates. The case
+$p=0$ includes $Y=X$, $m=\mu$, $S=T$, $\pi_P=\pi$, $x_0=\mathrm{id}_X$ and $q_0=1$. Write
+\begin{equation}\label{lists}
+ \begin{aligned}
+ \xi_0&=x_0,& \kappa_0(\zeta)&=\mu_{z_0},\\
+ \xi_1&=(x_1,\ldots,x_p),& \kappa_1(\zeta)&=\bigotimes_{\gamma=1}^p\mu_{z_\gamma}.
+ \end{aligned}
+\end{equation}
+Thus $\law_m(\xi_e\mid P)=\kappa_e(\zeta)$ for $e=0,1$, with the usual one-point space for the
+empty product. In particular, \eqref{ini} does not require conditional independence of $\xi_0$
+and $\xi_1$.
+
+\subsection{Passage to a joining}
+Let $L_\ell:X\to\N$ be measurable, with
+\begin{equation}\label{lengths}
+ \underline L_\ell:=\inf_X L_\ell\longrightarrow\infty,\qquad
+ \sup_{\ell\ge1,\,k\ge0}\#\big(L_\ell(X)\cap[2^k,2^{k+1})\big)<\infty .
+\end{equation}
+Here $k$ is an integer and all lengths are positive. Put $N_\ell(y)=L_\ell(x_0(y))$ and
+\begin{equation}\label{finitejoin}
+ \lambda_\ell=\int_Y\frac1{N_\ell(y)}
+       \sum_{n=0}^{N_\ell(y)-1}\delta_{\Delta_n^I y}\dd m(y).
+\end{equation}
+Every subsequence admits a further subsequence along which, for some probability measure
+$\lambda$ on $Y^I$ and all $G_i\in L^\infty(m)$,
+\begin{equation}\label{limit}
+ \int_{Y^I}\prod_{i\in I}G_i(y_i)\dd\lambda
+ =\lim_{\ell\to\infty}\int_Y\av_{n<N_\ell(y)}
+               \prod_{i\in I}G_i(S^{in}y)\dd m(y).
+\end{equation}
+Only the lower bound $\underline L_\ell\to\infty$ is needed for \eqref{limit}. In fact, if
+$\lambda_{\ell,i}$ is the $i$-th marginal of $\lambda_\ell$, Birkhoff's theorem for $S^i$
+gives, for each bounded measurable $G$,
+\[
+ \int G\dd\lambda_{\ell,i}\longrightarrow
+ \int \E_m(G\mid\II(S^i))\dd m=\int G\dd m .
+\]
+Embed $Y$ as a Borel subset of a compact metric space $K$ and pass to a weak limit on $K^I$.
+The marginals of the limit are $m$, so the limit gives full measure to $Y^I$. For
+$|G_i|,|g_i|\le1$, $g_i\in C(K)$, telescoping gives
+\[
+ \limsup_\ell\left|\int\prod_i G_i\dd(\lambda_\ell-\lambda)\right|
+ \le \limsup_\ell\sum_i\int |G_i-g_i|\dd(\lambda_{\ell,i}+m)
+ =2\sum_i\norm{G_i-g_i}_{L^1(m)} .
+\]
+Approximation proves \eqref{limit} on the same subsequence for every such product. Finally, for
+$G=\bigotimes_i G_i$,
+\[
+ \left|\int(G\circ S_I-G)\dd\lambda_\ell\right|
+ \le 2\underline L_\ell^{-1}\prod_i\norm{G_i}_\infty .
+\]
+Applying \eqref{limit} to both products gives $(S_I)_*\lambda=\lambda$.
+
+\subsection{One and two indices}
+Write $P_i=\pi_P(y_i)$, $\mathbf P=(P_i)_{i\in I}$,
+$x_{\gamma,i}=x_\gamma(y_i)$ and $z_{\gamma,i}=\pi(x_{\gamma,i})$.
+The factor $\mathbf P$ is distal under $S_I$ as a joining of powers of $S_P$.
+
+\begin{lemma}\label{pairs}
+For $J\subseteq I$, $1\le |J|\le2$, and $e:J\to\{0,1\}$,
+\begin{equation}\label{pairlaw}
+ \law_\lambda\big((\xi_{e_i}(y_i))_{i\in J}\mid\mathbf P\big)
+ =\bigotimes_{i\in J}\kappa_{e_i}(P_i).
+\end{equation}
+For $0\le\gamma,\delta\le p$ and $i\ne j$,
+\begin{equation}\label{pairbound}
+ \law_\lambda(x_{\gamma,i},x_{\delta,j})
+ \le |q_\delta(j-i)|(\mu\otimes\mu).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $F,G\in L^\infty(m)$ and $i\ne j$, Bourgain's theorem~\cite{Bou,ZK} gives almost everywhere
+convergence of $\av_{n<N}(F\circ S^{in})(G\circ S^{jn})$. Since $N_\ell(y)\ge\underline L_\ell\to\infty$,
+the averages along $N_\ell(y)$ have the same limit almost everywhere. By \eqref{limit},
+dominated convergence, invariance and the mean ergodic theorem,
+\begin{equation}\label{pairformula}
+ \begin{aligned}
+ \int F(y_i)G(y_j)\dd\lambda
+ &=\lim_{N\to\infty}\int F\,\av_{n<N}G\circ S^{(j-i)n}\dd m\\
+ &=\int F\,\E_m(G\mid\II(S^{j-i}))\dd m .
+ \end{aligned}
+\end{equation}
+Let $\mathcal F_e=\sigma(\pi_P,\xi_e)$. By \eqref{coordmaps}--\eqref{ini} and \eqref{rwmprod},
+$\mathcal F_e\to P$ is relatively weakly mixing for every nonzero power of $S$. For $F\in L^\infty(\mathcal F_e)$
+and $a\ne0$, all the averages of $F$ under $S^a$ are $\mathcal F_e$-measurable. Their limit
+belongs to $L^2(P)$, so
+\begin{equation}\label{invproj}
+ \E_m(F\mid\II(S^a))=\E_m\big(\E_m(F\mid P)\mid\II(S^a)\big).
+\end{equation}
+By self-adjointness of the invariant projection, \eqref{pairformula} and \eqref{invproj} give
+\[
+ \int F(y_i)G(y_j)\dd\lambda
+ =\int \E_m(F\mid P)(P_i)\,\E_m(G\mid P)(P_j)\dd\lambda
+\]
+for $F\in L^\infty(\mathcal F_{e_i})$, $G\in L^\infty(\mathcal F_{e_j})$. Taking
+$F=(u\circ\pi_P)f(\xi_{e_i})$, $G=(v\circ\pi_P)g(\xi_{e_j})$ proves \eqref{pairlaw} conditioned
+on $(P_i,P_j)$.
+
+For $1\le |J|\le2$, put
+\[
+ P_J=(P_i)_{i\in J},\qquad
+ V_J=\big(P_J,(\xi_{e_i}(y_i))_{i\in J}\big).
+\]
+By the preceding calculation for $|J|=2$ and \eqref{lists} for $|J|=1$,
+\[
+ \law_\lambda\big((\xi_{e_i}(y_i))_{i\in J}\mid P_J\big)
+ =\bigotimes_{i\in J}\kappa_{e_i}(P_i).
+\]
+This identifies $V_J\to P_J$ with \eqref{relprod}. By \eqref{coordmaps}, $x_{\gamma,i}\circ S_I=T^{iq_\gamma}\circ x_{\gamma,i}$
+with $iq_\gamma\ne0$. Hence $V_J\to P_J$ is relatively weakly mixing, while $\mathbf P\to P_J$
+is distal. Applying \eqref{disjoint} gives
+\[
+ \E_\lambda(H\mid\mathbf P)=\E_\lambda(H\mid P_J)
+ \qquad (H\in L^\infty(V_J)),
+\]
+which proves \eqref{pairlaw}.
+
+For $G=g\circ x_\delta$ with $g\ge0$ bounded, the mean ergodic theorem and \eqref{coordmaps},
+\eqref{powerbound} give
+\[
+ \E_m(G\mid\II(S^{j-i}))
+ =\E_\mu(g\mid\II(T^{q_\delta(j-i)}))\circ x_\delta
+ \le |q_\delta(j-i)|\int g\dd\mu .
+\]
+Use $F=f\circ x_\gamma$, $f\ge0$, in \eqref{pairformula}. The resulting domination on
+rectangles extends to finite disjoint unions and then to the product $\sigma$-algebra by the
+monotone class theorem.
+\end{proof}
+
+\section{Relative independence of the additional coordinates}\label{outputs}
+
+Given $P$, the length $L_\ell(x_0)$ is independent of each additional coordinate, but it need
+not be independent of the tuple $(x_1,\ldots,x_p)$. We show that this dependence does not
+affect the joint conditional distribution of the additional coordinates in the limit.
+
+\begin{prop}\label{all}
+For every admissible system and every $\lambda$ as in \eqref{limit},
+\[
+ \law_\lambda\big((x_{\gamma,i})_{1\le\gamma\le p,\,i\in I}\mid\mathbf P\big)
+ =\bigotimes_{i\in I}\bigotimes_{\gamma=1}^p\mu_{z_{\gamma,i}}.
+\]
+\end{prop}
+
+\begin{proof}
+\emph{Step 1. Reduction to a single conditional expectation.}
+Write $x_\alpha=x_{\gamma,i}$ and $z_\alpha=z_{\gamma,i}$ for $\alpha=(\gamma,i)$. If the
+assertion fails, choose a set $J\subset\{1,\ldots,p\}\times I$ of least cardinality for which
+the conditional product formula fails. By Lemma~\ref{pairs}, $J$ meets at least three distinct
+indices in $I$.
+There exist real functions $f_\alpha$ centered over $D$ and $\Phi_j$ on $P$, all bounded by one
+in modulus, such that
+\begin{equation}\label{nonzero}
+ \int\Phi(\mathbf P)\prod_{\alpha\in J}f_\alpha(x_\alpha)\dd\lambda\ne0,
+ \qquad \Phi(\mathbf P)=\prod_{j\in I}\Phi_j(P_j).
+\end{equation}
+Indeed, test the two measures on the coordinates in $J$ and $\mathbf P$ against products of
+bounded real functions. In the expansion of each coordinate test into its conditional mean and
+centered part, all terms involving a proper subset of centered factors agree by minimality. The
+remaining term has zero integral under the conditional product measure. Rescaling gives
+\eqref{nonzero}.
+
+Fix $\alpha=(\gamma,i)\in J$ and let $V$ be the factor generated by $\mathbf P$ and
+$(x_\xi)_{\xi\in J\setminus\{\alpha\}}$. By minimality of $J$,
+\[
+ \law_\lambda\big((x_\xi)_{\xi\in J\setminus\{\alpha\}}\mid\mathbf P\big)
+ =\bigotimes_{\xi\in J\setminus\{\alpha\}}\mu_{z_\xi}.
+\]
+Hence $V\to\mathbf P$ is relatively weakly mixing by \eqref{rwmprod}.
+The joining of $V$ with $(X,\mu,T^{q_\gamma i})$
+induced by $x_\alpha$ defines the operator
+\[
+ (KF)(x_\alpha)=\E_\lambda(F\mid x_\alpha),\qquad F\in L^\infty(V).
+\]
+We claim that
+\begin{equation}\label{Kalpha}
+ \E_\lambda(F\mid\mathbf P)=0
+ \quad\Longrightarrow\quad KF\in\HH(T^{q_\gamma i},D).
+\end{equation}
+Choose $\beta=(\delta,j)\in J$ with $j\ne i$. In Lemma~\ref{square} take
+\[
+ A=x_\alpha,\qquad B=x_\beta,\qquad
+ \C=\sigma\big(\mathbf P,(x_\xi)_{\xi\in J\setminus\{\alpha,\beta\}}\big).
+\]
+The conditional product formulas for $J\setminus\{\beta\}$ and $J\setminus\{\alpha\}$ give
+\eqref{singles}. The formula for $\{\alpha,\beta\}$ and the projection of \eqref{pairbound}
+onto $D\times D$ give
+\[
+ \law_\lambda(A,B\mid z_\alpha,z_\beta)=\mu_{z_\alpha}\otimes\mu_{z_\beta},
+ \qquad \law_\lambda(z_\alpha,z_\beta)\le |q_\delta(j-i)|(\nu\otimes\nu).
+\]
+Since $V$ corresponds to $\C\vee\sigma(B)$ and $\E_\lambda(F\mid z_\alpha)=0$ for $F$ as in
+\eqref{Kalpha}, Lemma~\ref{square} proves the claim.
+
+Now set
+\[
+ G=\Phi(\mathbf P)\prod_{\xi\in J\setminus\{\alpha\}} f_\xi(x_\xi).
+\]
+By minimality, $\E_\lambda(G\mid\mathbf P)=0$. The integral in \eqref{nonzero} is $\int f_\alpha KG\dd\mu$,
+so $KG\ne0$. Replacing just $f_\alpha$ by $KG$ gives
+\begin{equation}\label{positiveKG}
+ \int (KG)(x_\alpha)G\dd\lambda=\norm{KG}_{L^2(\mu)}^2>0.
+\end{equation}
+
+\emph{Step 2. The contribution of one length.}
+On $Y$ put $x=x_\gamma$, $w=(x_\delta)_{1\le\delta\le p,\,\delta\ne\gamma}$ and
+$\zeta=\pi_P(y)$. In the averages defining \eqref{limit} for the left hand side of
+\eqref{positiveKG}, the integrand at time $n$ is $u_n(x)v_n(\zeta,w)$, where
+\begin{equation}\label{factorproduct}
+ \begin{aligned}
+ u_n(x)&=(KG)(T^{q_\gamma i n}x)
+    \prod_{\substack{(\gamma,j)\in J\\j\ne i}}f_{\gamma,j}(T^{q_\gamma j n}x),\\
+ v_n(\zeta,w)&=\prod_{j\in I}\Phi_j(S_P^{jn}\zeta)
+    \prod_{\substack{(\delta,j)\in J\\\delta\ne\gamma}}
+        f_{\delta,j}(T^{q_\delta j n}w_\delta).
+ \end{aligned}
+\end{equation}
+All the exponents $q_\gamma j$ in \eqref{factorproduct} are distinct and nonzero. Thus
+\eqref{Kalpha} allows us to apply Proposition~\ref{maximum} with $r_N=\lceil(1+\log N)^2\rceil$.
+For the functions $C_N$ of \eqref{max} we have
+\begin{equation}\label{smallC}
+ \lim_{N\to\infty}\int C_N\dd\nu=0 .
+\end{equation}
+
+Fix $\ell$ and $N\in L_\ell(X)$. Put $E_N=\{L_\ell(x_0)=N\}$, $p_N=\E_m(\one_{E_N}\mid P)$ and
+\[
+ h_N(x,w)=\left|\av_{n<N}u_n(x)v_n(\zeta,w)\right|.
+\]
+We suppress $\zeta$ in $h_N$. By \eqref{out} and \eqref{ini},
+\begin{equation}\label{marg}
+ \law_m(x,w\mid P)=\mu_{z_\gamma}\otimes\kappa_\zeta,\quad
+ \E_m(\one_{E_N}\mid P,x)=p_N,
+ \quad \kappa_\zeta=\bigotimes_{\substack{1\le\delta\le p\\\delta\ne\gamma}}\mu_{z_\delta}.
+\end{equation}
+We will show that
+\begin{equation}\label{cost}
+ \E_m\big(\one_{E_N} h_N(x,w)\mid P\big)
+ \le p_N C_N(z_\gamma)+\frac1{r_N+1}.
+\end{equation}
+
+Let $r=r_N$ and $w^{(0)}=w$. Given $P$, adjoin $r$ independent samples $w^{(1)},\ldots,w^{(r)}$
+with law $\kappa_\zeta$, independent of the original point $y$ conditionally on $P$. Write $\E$
+for expectation on this enlarged probability space. Put $H_j=h_N(x,w^{(j)})$ and $M=\max_{1\le j\le r}H_j$.
+We have
+\[
+ \one_{E_N}H_0\le \one_{E_N}M+(H_0-M)_+ .
+\]
+For fixed $\zeta,w^{(1)},\ldots,w^{(r)}$, the rows $(v_n(\zeta,w^{(j)}))_{n<N}$ are admissible
+in \eqref{max}. Therefore \eqref{marg} gives
+\[
+ \E(\one_{E_N} M\mid P,(w^{(j)})_{j=1}^r)
+ =p_N \int \max_{1\le j\le r} h_N(x,w^{(j)})\dd\mu_{z_\gamma}(x)
+ \le p_N C_N(z_\gamma).
+\]
+On the other hand, given $(P,x)$, the variables $H_0,\ldots,H_r$ are identically distributed
+and independent by \eqref{marg}. Since they take values in $[0,1]$, symmetry gives
+\[
+ (r+1)\E\big((H_0-M)_+\mid P,x\big)
+ =\E\left(\left.\sum_{j=0}^r
+       \big(H_j-\max_{a\ne j}H_a\big)_+
+          \,\right|\,P,x\right)\le1.
+\]
+Only a strict maximum can contribute to the sum. This proves \eqref{cost}.
+
+\emph{Step 3. Summation over the lengths.}
+Since $z_\gamma$ is $P$-measurable and $E_N$ depends only on $x_0$, \eqref{density} yields
+\[
+ \int p_N C_N(z_\gamma)\dd m
+ =\int_{E_N} C_N(\pi(x_\gamma))\dd m
+ \le C_Y\,m(E_N)\int C_N\dd\nu .
+\]
+Let $B$ be the uniform bound in \eqref{lengths}. Summing \eqref{cost} over the partition
+$(E_N)_{N\in L_\ell(X)}$ gives
+\begin{align*}
+ \int_Y h_{L_\ell(x_0)}(x,w)\dd m
+ &\le C_Y\sup_{N\ge \underline L_\ell}\int C_N\dd\nu
+       +\sum_{N\in L_\ell(X)}\frac1{r_N+1}\\
+ &\le C_Y\sup_{N\ge \underline L_\ell}\int C_N\dd\nu
+       +B\sum_{k\ge\lfloor\log_2 \underline L_\ell\rfloor}\frac1{(1+k\log 2)^2}.
+\end{align*}
+Both terms tend to zero by \eqref{smallC} and \eqref{lengths}. But \eqref{limit},
+\eqref{positiveKG} and \eqref{factorproduct} give
+\[
+ 0<\norm{KG}_2^2
+ =\lim_{\ell\to\infty}\int_Y\av_{n<N_\ell(y)}u_n(x)v_n(\zeta,w)\dd m
+ \le\limsup_{\ell\to\infty}\int_Y h_{N_\ell(y)}(x,w)\dd m=0,
+\]
+a contradiction.
+\end{proof}
+
+\section{Proofs of the main theorems}\label{finish}
+
+\subsection{A nonzero correlation}
+We prove \eqref{centeredgoal}. By multilinearity and scaling we may assume $f_i$ real and
+$|f_i|\le1$. Fix $b\in I$ with $\E(f_b\mid D)=0$, and put
+\[
+ u_n=\prod_{i\in I} f_i\circ T^{in},\qquad A_N^0=\av_{n<N}u_n .
+\]
+We first record the norm estimate
+\begin{equation}\label{normzero}
+ \lim_{N\to\infty}\norm{A_N^0}_2=0 .
+\end{equation}
+Induct on $|I|$. For $h\ge1$ set $f_{i,h}=(f_i\circ T^{ih})f_i$. By invariance,
+\begin{equation}\label{lag}
+ \av_{n<N}\ip{u_{n+h}}{u_n}
+ =\int f_{b,h}\av_{n<N}\prod_{i\ne b}
+       f_{i,h}\circ T^{(i-b)n}\dd\mu .
+\end{equation}
+For fixed $h$, the exponents $i-b$, $i\ne b$, are distinct and nonzero. Expanding each
+$f_{i,h}$ as $f_{i,h}^D+(f_{i,h}-f_{i,h}^D)$ and applying the induction hypothesis gives
+\[
+ \left\|\av_{n<N}\prod_{i\ne b}f_{i,h}\circ T^{(i-b)n}
+ -\av_{n<N}\prod_{i\ne b}f_{i,h}^D\circ T^{(i-b)n}\right\|_2
+ \longrightarrow 0 .
+\]
+For $|I|=1$ both products equal $1$. The second average is $D$-measurable and bounded by one,
+so pairing it with $f_{b,h}$ in \eqref{lag} costs at most $\norm{f_{b,h}^D}_1$.
+The Hilbert space van der Corput inequality and \eqref{lag}
+give
+\[
+ \limsup_{N\to\infty}\norm{A_N^0}_2^2
+ \le \frac1H+\frac2{H^2}\sum_{h=1}^{H-1}(H-h)\norm{f_{b,h}^D}_1
+ \le\frac1H+2\left(\frac1H\sum_{h=1}^{H-1}\norm{f_{b,h}^D}_2^2\right)^{1/2}.
+\]
+Let $H\to\infty$ and apply \eqref{rwm} with $c=b$.
+
+If \eqref{centeredgoal} fails, changing the sign of one $f_i$ if necessary gives $\varepsilon>0$ with
+\[
+ E=\{x:\limsup_N A_N^0(x)>2\varepsilon\},\qquad \mu(E)>0 .
+\]
+Fix an integer $K>4/\varepsilon$ and put
+\[
+ \mathcal M=\{\lfloor 2^k(1+j/K)\rfloor:k\ge0,\ 0\le j<K\}.
+\]
+For $2^k\le N<2^{k+1}$ there exists $M\in\mathcal M$ with $0\le N-M\le 2^k/K+1$. Since
+$|u_n|\le1$,
+\[
+ |A_N^0(x)-A_M^0(x)|\le\frac{2(N-M)}{N}
+ \le\frac2K+\frac2N<\varepsilon
+ \qquad(N\text{ sufficiently large}).
+\]
+Thus each $x\in E$ satisfies $A_M^0(x)>\varepsilon$ for arbitrarily large $M\in\mathcal M$.
+Define the measurable functions
+\begin{equation}\label{badlength}
+ L_\ell(x)=
+ \begin{cases}
+ \min\{M\in\mathcal M:M\ge2^\ell,\ A_M^0(x)>\varepsilon\},&x\in E,\\
+ 2^\ell,&x\notin E .
+ \end{cases}
+\end{equation}
+The bound in \eqref{lengths} is at most $K$. Apply \eqref{limit} with $Y=X$, $p=0$, $\pi_P=\pi$
+and \eqref{badlength}. By \eqref{normzero},
+\begin{equation}\label{initialcorr}
+ \int\prod_{i\in I}f_i(y_i)\dd\lambda
+ =\lim_{\ell\to\infty}
+ \left(\int_E A^0_{L_\ell(x)}(x)\dd\mu(x)+\int_{E^c} A^0_{2^\ell}\dd\mu\right)
+ \ge\varepsilon\mu(E)>0 .
+\end{equation}
+
+\subsection{An extremal choice}
+Keep $I$ fixed. Let $(Y,m,S)$ range over all admissible systems and $\lambda$ over all limits
+\eqref{limit} with \eqref{lengths}. For $\varnothing\ne J\subseteq I$ and $e:J\to\{0,1\}$
+consider bounded real functions $F_i$ such that
+\begin{equation}\label{testchoice}
+ \begin{cases}
+ F_i\in L^\infty(P,\xi_{e_i}),\quad \E_m(F_i\mid P)=0,&i\in J,\\
+ F_i\in L^\infty(P),&i\notin J .
+ \end{cases}
+\end{equation}
+Here $L^\infty(P,\xi_e)$ denotes the functions measurable with respect to
+$\sigma(\pi_P,\xi_e)$. Among all choices with
+\begin{equation}\label{extreme}
+ \Lambda_\lambda(F):=\int\prod_{i\in I} F_i(y_i)\dd\lambda\ne0,
+\end{equation}
+first minimize $k=|J|$ and then maximize $r=\sum_{i\in J}e_i$. The family is nonempty by
+\eqref{initialcorr}, on expanding $f_i=f_i^D+(f_i-f_i^D)$. The term with no centered factor
+vanishes since $f_b^D=0$. By \eqref{pairlaw} and Proposition~\ref{all},
+\begin{equation}\label{kr}
+ 3\le k\le |I|,\qquad 0\le r<k.
+\end{equation}
+
+We record the consequence of extremality for an arbitrary choice of lists. For $A\subseteq I$
+and $\delta:A\to\{0,1\}$,
+\begin{equation}\label{extremal-law}
+ \law_\lambda\big((\xi_{\delta_i}(y_i))_{i\in A}\mid\mathbf P\big)
+ =\bigotimes_{i\in A}\kappa_{\delta_i}(P_i)
+\end{equation}
+if $|A|<k$, or if $|A|=k$ and $\sum_{i\in A}\delta_i>r$.
+Indeed, for bounded real tests $u_i$ set
+\[
+ m_i(P_i)=\int u_i\dd\kappa_{\delta_i}(P_i),\qquad
+ u_i^\circ(y_i)=u_i(\xi_{\delta_i}(y_i))-m_i(P_i).
+\]
+Multiply the expansion of $\prod_{i\in A}(m_i(P_i)+u_i^\circ(y_i))$ by
+$\prod_{i\in I}\phi_i(P_i)$. A term with centered factors at
+$\varnothing\ne J'\subseteq A$ has the form \eqref{testchoice}, with the multipliers
+$\phi_i(P_i)$ absorbed into $F_i$. Its integral vanishes by minimality if $|J'|<k$ and by
+maximality if $|J'|=k$. Products of the $\phi_i$ determine the conditional law, proving
+\eqref{extremal-law}.
+
+\subsection{A new admissible system}
+Fix an extremizer and choose $b\in J$ with $e_b=0$. Set $B=|b|$ and $\epsilon=\operatorname{sgn}(b)$. Define
+\begin{equation}\label{newsys}
+ Z=Y^I,\quad m_Z=\lambda,\quad R=S_I^\epsilon,\quad
+ \rho_j((y_i)_i)=y_j,\quad P_Z=\mathbf P .
+\end{equation}
+The map $R$ preserves $\lambda$ and $P_Z$ is distal. By \eqref{coordmaps},
+\begin{equation}\label{semiconj}
+ \rho_j R=S^{\epsilon j}\rho_j,\qquad
+ \rho_b R=S^B\rho_b,\qquad
+ x_{\gamma,j}\circ R=T^{\epsilon j q_\gamma}\circ x_{\gamma,j}.
+\end{equation}
+For the two lists of the new system take
+\begin{equation}\label{newlists}
+ \xi_0^Z=x_{0,b},\qquad
+ \xi_1^Z=\big(\xi_1(y_b),\,(\xi_{e_j}(y_j))_{j\in J\setminus\{b\}}\big),
+\end{equation}
+viewing $\xi_1^Z$ as one tuple of $X$-coordinates. In \eqref{extremal-law} take $A=J$,
+$\delta_b=1$, $\delta_j=e_j$ for $j\ne b$. Since $\sum\delta_j=r+1$, we obtain
+\begin{equation}\label{newlaw}
+ \law_\lambda(\xi_1^Z\mid P_Z)=
+ \kappa_1(P_b)\otimes\bigotimes_{j\in J\setminus\{b\}}\kappa_{e_j}(P_j).
+\end{equation}
+This is \eqref{out} for $Z$.
+
+For an additional coordinate $x_{\gamma,j}$ of $\xi_1^Z$ in \eqref{newlists} with $j\ne b$,
+\eqref{pairlaw} gives
+\[
+ \law_\lambda(x_{0,b},x_{\gamma,j}\mid P_Z)
+   =\mu_{z_{0,b}}\otimes\mu_{z_{\gamma,j}}.
+\]
+For $j=b$, \eqref{ini} gives the same formula conditioned on $P_b$. The extension
+$(P_b,x_{0,b},x_{\gamma,b})\to P_b$ is relatively weakly mixing for $R$ by \eqref{semiconj} and
+\eqref{rwmprod}. Since $P_Z\to P_b$ is distal, \eqref{disjoint} gives the formula conditioned
+on $P_Z$. The law of $x_{0,b}$ alone follows from \eqref{pairlaw}. Finally, by \eqref{density}
+and \eqref{pairbound},
+\[
+ \law_\lambda(x_{0,b},x_{\gamma,j})
+ \le
+ \begin{cases}
+ C_Y(\mu\otimes\mu),&j=b,\\
+ |q_\gamma(j-b)|(\mu\otimes\mu),&j\ne b .
+ \end{cases}
+\]
+Taking the maximum of these finitely many constants proves admissibility.
+
+\subsection{The second average}
+For $z=(y_j)_{j\in I}\in Z$ put
+\begin{equation}\label{defQ}
+ Q(z)=\prod_{j\ne b}F_j(y_j),\qquad
+ g\circ\rho_b=\E_\lambda(Q\mid\rho_b),\qquad
+ Q_t=Q\circ S_I^t .
+\end{equation}
+Since $\int F_b g\dd m=\Lambda_\lambda(F)\ne0$, we have $\norm g_{L^2(m)}>0$.
+Use the lengths
+\[
+ M_\ell(x)=\lfloor L_\ell(x)/B\rfloor,\qquad
+ N_\ell^Z(z)=M_\ell(x_0(\rho_b z)).
+\]
+After omitting finitely many terms, $M_\ell$ satisfies \eqref{lengths}. Indeed, $2^k\le M_\ell<2^{k+1}$
+implies $B2^k\le L_\ell<B2^{k+1}$, an interval meeting at most two dyadic intervals. Along a
+further subsequence of the one defining $\lambda$, take a limit $\lambda_Z$ as in \eqref{limit}
+on $Z^I$ for $R$ and $M_\ell$. Thus both limits use the same indices $\ell$.
+
+For $\boldsymbol z=(z_i)_{i\in I}\in Z^I$, write $z_i=(y_{ij})_{j\in I}$. Let
+\[
+ C_b(\boldsymbol z)=(y_{ib})_{i\in I},\qquad D_b(\boldsymbol z)=z_b=(y_{bj})_{j\in I}.
+\]
+We claim that
+\begin{equation}\label{squareid}
+ \frac1B\sum_{t=0}^{B-1}\int_{Z^I}
+ (Q_t\circ C_b)(Q_t\circ D_b)\dd\lambda_Z
+ =\int_Z Q(g\circ\rho_b)\dd\lambda
+ =\norm g_{L^2(m)}^2 .
+\end{equation}
+For fixed $t$, $Q_t\circ C_b$ is a product over $i\ne b$ and $Q_t\circ D_b$ depends only on
+$z_b$. Also $Q(g\circ\rho_b)$ is a product over $j\in I$. Thus both limits in \eqref{squareid}
+can be computed by \eqref{limit}. For $y=\rho_b z$, set $\boldsymbol z(n)=(R^{in}z)_{i\in I}$.
+Equations \eqref{semiconj} and \eqref{defQ} give
+\begin{align}
+ Q_t(C_b(\boldsymbol z(n)))&=Q\big((S^{i(Bn+t)}y)_{i\in I}\big),\notag\\
+ Q_t(D_b(\boldsymbol z(n)))&=Q(R^{bn+\epsilon t}z).\label{rowcol}
+\end{align}
+For $v\in\Z$ we have $\E_\lambda(Q\circ R^v\mid\rho_b)=g\circ S^{Bv}\circ\rho_b$ by
+\eqref{semiconj}. Both the first expression in \eqref{rowcol} and the weight
+$\one_{\{n<N_\ell^Z(z)\}}/N_\ell^Z(z)$ are $\rho_b$-measurable. Since $B(bn+\epsilon t)=b(Bn+t)$,
+conditioning the second expression gives
+\begin{align*}
+ &\frac1B\sum_{t=0}^{B-1}\int_Z\av_{n<N_\ell^Z(z)}
+       Q_t(C_b(\boldsymbol z(n)))Q_t(D_b(\boldsymbol z(n)))\dd\lambda(z)\\
+ &\quad=\int_Y\frac1{B M_\ell(x_0(y))}
+ \sum_{n<M_\ell(x_0(y))}\sum_{t=0}^{B-1}
+ Q(\Delta_{Bn+t}^I y)\,g(S^{b(Bn+t)}y)\dd m(y)\\
+ &\quad=\int_Y\av_{u<B M_\ell(x_0(y))}
+       Q(\Delta_u^I y)g(S^{bu}y)\dd m(y).
+\end{align*}
+The sums are absolutely integrable since the weights sum to one at each $y$. Since $0\le L_\ell-BM_\ell<B$,
+replacing $BM_\ell$ by $L_\ell$ in the last line costs at most
+\[
+ \frac{2B}{\underline L_\ell}\norm g_\infty\prod_{j\ne b}\norm{F_j}_\infty .
+\]
+Here the bound on $Q(\Delta_u^I y)$ follows from the product in \eqref{defQ} and $S$-invariance
+of $m$. Letting $\ell\to\infty$ proves the first equality of \eqref{squareid}. The second
+follows from \eqref{defQ}.
+
+Choose $t$ with nonzero integral in \eqref{squareid}. Define functions on $Z$ by
+\begin{equation}\label{newtests}
+ \widetilde F_i(z)=
+ \begin{cases}
+ F_i(S^{it}\rho_b z),&i\ne b,\\
+ \displaystyle\prod_{j\ne b}F_j(S^{jt}\rho_j z),&i=b .
+ \end{cases}
+\end{equation}
+Then $\prod_{i\in I}\widetilde F_i(z_i)=(Q_t\circ C_b)(Q_t\circ D_b)$.
+Let $\widetilde e_b=1$ and $\widetilde e_i=e_i$ on $J\setminus\{b\}$. By \eqref{coordmaps} and
+\eqref{newlists}, $\widetilde F_i$ is a function of $(P_Z,\xi_{\widetilde e_i}^Z)$ for $i\in J$,
+and of $P_Z$ alone for $i\notin J$. For $i\in J\setminus\{b\}$, \eqref{disint} and
+\eqref{pairlaw} give
+\[
+ \E_\lambda(\widetilde F_i\mid P_Z)=
+ \E_m(F_i\mid P)(S_P^{it}P_b)=0 .
+\]
+At $b$, \eqref{newlaw} gives
+\[
+ \E_\lambda(\widetilde F_b\mid P_Z)
+ =\prod_{j\ne b}\E_m(F_j\mid P)(S_P^{jt}P_j)=0
+\]
+since $J\setminus\{b\}\ne\varnothing$. Thus \eqref{newtests} satisfies \eqref{testchoice} on
+$Z$ with $|J|=k$ and $\sum_{i\in J}\widetilde e_i=r+1$. Its nonzero integral contradicts the
+choice in \eqref{extreme}. This proves \eqref{centeredgoal}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{characteristic}]
+Returning to the original indexing, we have
+\[
+ A_N(f_1,\ldots,f_d)-A_N(f_1^D,\ldots,f_d^D)
+ =\sum_{j=1}^d
+ A_N(f_1^D,\ldots,f_{j-1}^D,f_j-f_j^D,f_{j+1},\ldots,f_d).
+\]
+Each summand tends to zero almost everywhere by \eqref{centeredgoal}, applied to real and
+imaginary parts. This proves \eqref{char}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First suppose that the $f_i$ are bounded. For $c\in\{0,a_1,\ldots,a_d\}$ put
+$g_c=\prod_{i:a_i=c}f_i$, with the empty product equal to $1$. Then
+\[
+ A_N(f_1,\ldots,f_d)(x)=g_0(x)\frac1N\sum_{n=1}^N
+ \prod_{c\in\{a_1,\ldots,a_d\}\setminus\{0\}}g_c(T^{cn}x).
+\]
+We may therefore assume the $a_i$ distinct and nonzero. Choose bounded measurable
+representatives, changing the averages only on a countable union of null sets. For invertible
+$T$, let $K\subset\mathbb C^d$ be a closed ball containing the range of $\boldsymbol f=(f_1,\ldots,f_d)$.
+With $S$ the left shift, put
+\[
+ \rho:X\to K^\Z,\qquad \rho(x)_n=\boldsymbol f(T^nx),\qquad
+ \eta=\rho_*\mu,\qquad h_i(\omega)=(\omega_0)_i .
+\]
+Then $\rho T=S\rho$ and $A_N^T(\boldsymbol f)=A_N^S(\boldsymbol h)\circ\rho$ for every $N$. If
+$T$ is noninvertible and $a_i\ge0$, use $K^{\Z_{\ge0}}$ and lift its stationary law to the
+two-sided shift by the natural extension. All averages involved are functions of the
+nonnegative coordinates. In either case it suffices to prove convergence on a standard
+invertible system.
+
+The set on which $(A_N^S(\boldsymbol h))_N$ is Cauchy is measurable. Disintegrating $\eta$ into
+ergodic measures reduces the claim to an ergodic system $(X,\mu,T)$. By \eqref{char} it remains
+to prove convergence of the averages of $f_i^D=h_i'\circ\pi$. Write $T_D$ for the action on
+$D$. The commuting family
+\[
+ T_D^{a_1},\ldots,T_D^{a_d},T_D
+ \qquad\text{with functions}\qquad h_1',\ldots,h_d',1
+\]
+generates the ergodic distal action of $T_D$. If one exponent is $1$, omit the last
+transformation and function. By Donoso and Sun~\cite[Theorem~1.3]{DS}, the corresponding
+averages converge almost everywhere.
+
+Now suppose that $T$ is weakly mixing and that the $a_i$ are distinct and nonzero.
+The shift factor is weakly mixing since its square is a factor of the ergodic square of $T$.
+If $T$ is noninvertible, denote the natural extension of the one-sided shift by
+$(K^\Z,\widehat\eta,\widehat S)$. On its square put
+\[
+ R=\widehat S\times\widehat S,\qquad
+ \omega=\widehat\eta\otimes\widehat\eta,\qquad
+ \mathcal F_k=\sigma\big((x_j,y_j):j\ge-k\big)\quad(k\ge0).
+\]
+For $H\in L^2(\omega)$ with $H\circ R=H$ and $G\in L^\infty(\mathcal F_0)$, the mean
+ergodic theorem on the one-sided square gives
+\[
+ \int HG\dd\omega=\lim_{N\to\infty}\int H\,\av_{n<N}G\circ R^n\dd\omega
+ =\left(\int H\dd\omega\right)\left(\int G\dd\omega\right).
+\]
+Replacing $G$ by $G\circ R^{-k}$ preserves the equality by invariance. Hence
+$\E_\omega(H\mid\mathcal F_k)=\int H\dd\omega$ for every $k\ge0$. Since $\mathcal F_k$
+increases to the full $\sigma$-algebra, $H$ is constant.
+
+In either case the resulting weakly mixing system has trivial maximal distal factor, since
+the first nontrivial compact stage would yield a nonconstant eigenfunction. Thus
+\[
+ f_i^D=\int_X f_i\dd\mu,\qquad
+ A_N(f_1^D,\ldots,f_d^D)=\prod_{i=1}^d\int_X f_i\dd\mu .
+\]
+Together with \eqref{char} this proves \eqref{weaklimit} for bounded inputs, in agreement
+with the $L^2$ limit in \cite[Theorem~1.2]{PET}.
+
+Finally, set $J=\{i:p_i<\infty\}$ and, for $i\in J$, let $f_{i,M}=f_i\one_{\{|f_i|\le M\}}$.
+Leave the other functions unchanged. Put
+\[
+ P_{i,N}v=\frac1N\sum_{n=1}^N v\circ T^{a_i n},
+ \qquad P_i v=\E(v\mid\II(T^{a_i})),\qquad
+ c=\prod_{i\notin J}\norm{f_i}_\infty .
+\]
+Telescoping and H\"older's inequality for normalized counting measure give
+\begin{align*}
+ |A_N(\boldsymbol f)-A_N(\boldsymbol f_M)|
+ &\le c\sum_{i\in J}
+  \big[P_{i,N}(|f_i|^{p_i}\one_{\{|f_i|>M\}})\big]^{1/p_i}
+  \prod_{j\in J\setminus\{i\}}\big[P_{j,N}|f_j|^{p_j}\big]^{1/p_j}.
+\end{align*}
+On one conull set for all integer $M\ge1$, the right hand side converges as $N\to\infty$ to the
+same expression with $P_i$ in place of $P_{i,N}$. Since
+$P_i(|f_i|^{p_i}\one_{\{|f_i|>M\}})\downarrow0$ almost everywhere,
+\[
+ \lim_{M\to\infty}\limsup_{N\to\infty}|A_N(\boldsymbol f)-A_N(\boldsymbol f_M)|=0
+ \quad\text{a.e.}
+\]
+This proves convergence by the Cauchy criterion. In the weakly mixing case $\int f_{i,M}\dd\mu\to\int f_i\dd\mu$,
+giving \eqref{weaklimit} in the stated range.
+\end{proof}
+
+\section*{Formal verification}
+The
+\href{https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/tree/main/projects/linear-pointwise-averages/formalization}{Lean~4
+formalization}~\cite{GHWXZLean} proves the bounded-input case of Theorem~\ref{main} for invertible $T$, including
+\eqref{weaklimit}, relative to the published results registered there as external axioms. The
+declarations are \texttt{mainTheorem} and \texttt{weakMixingLimit} in the namespace
+\texttt{LinearPointwiseFull}.
+
+The formal proof uses finite-rank projections and a suspension flow. Sections~\ref{maxsec}--\ref{finish} give a discrete proof using finite maxima and residue
+classes. The $L^p$ extension and the noninvertible case are outside the scope of the
+formalization.
+
+\medskip
+\noindent\textit{Use of AI.} The authors used ChatGPT in developing the arguments, checking proofs and preparing
+the manuscript. The authors take responsibility for the mathematical content.
+
+\begin{thebibliography}{99}
+\bibitem{AssaniWM}
+I. Assani, \emph{Multiple recurrence and almost sure convergence for weakly mixing dynamical
+systems}, Israel J. Math. \textbf{103} (1998), 111--124.
+
+\bibitem{Ass}
+I. Assani, \emph{Multiple return times theorems for weakly mixing systems},
+Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{36} (2000), 153--165.
+
+\bibitem{AssaniCubes}
+I. Assani, \emph{Pointwise convergence of ergodic averages along cubes}, J. Anal. Math. \textbf{110} (2010), 241--269.
+
+\bibitem{AustinNorm}
+T. Austin, \emph{On the norm convergence of non-conventional ergodic averages}, Ergodic Theory
+Dynam. Systems \textbf{30} (2010), 321--338.
+
+\bibitem{AustinPleasant}
+T. Austin, \emph{Pleasant extensions retaining algebraic structure, {I}}, J. Anal. Math. \textbf{125} (2015), 1--36.
+
+\bibitem{PET}
+V. Bergelson, \emph{Weakly mixing PET}, Ergodic Theory Dynam. Systems \textbf{7} (1987), 337--349.
+
+\bibitem{BergelsonSurvey}
+V. Bergelson, \emph{Ergodic {Ramsey} theory---an update}, Ergodic Theory of $\Z^d$ Actions (Warwick, 1993--1994), London Math. Soc. Lecture Note Ser., vol. 228, Cambridge Univ. Press, Cambridge, 1996, pp.~1--61.
+
+\bibitem{BergelsonLeibman}
+V. Bergelson and A. Leibman, \emph{A nilpotent {Roth} theorem}, Invent. Math. \textbf{147} (2002), 429--470.
+
+\bibitem{Birkhoff}
+G. D. Birkhoff, \emph{Proof of the ergodic theorem}, Proc. Natl. Acad. Sci. USA \textbf{17} (1931), 656--660.
+
+\bibitem{BourgainPolynomial}
+J. Bourgain, \emph{Pointwise ergodic theorems for arithmetic sets}, Inst. Hautes \'Etudes Sci. Publ. Math. \textbf{69} (1989), 5--41.
+
+\bibitem{Bou}
+J. Bourgain, \emph{Double recurrence and almost sure convergence},
+J. Reine Angew. Math. \textbf{404} (1990), 140--161.
+
+\bibitem{BMSW}
+J. Bourgain, M. Mirek, E. M. Stein and J. Wright, \emph{On a multi-parameter variant of the {Bellow--Furstenberg} problem}, Forum Math. Pi \textbf{11} (2023), e23, 64~pp.
+
+\bibitem{ChuFrantzikinakis}
+Q. Chu and N. Frantzikinakis, \emph{Pointwise convergence for cubic and polynomial multiple ergodic averages of non-commuting transformations}, Ergodic Theory Dynam. Systems \textbf{32} (2012), 877--897.
+
+\bibitem{ConzeLesigne}
+J.-P. Conze and E. Lesigne, \emph{Th\'eor\`emes ergodiques pour des mesures diagonales}, Bull. Soc. Math. France \textbf{112} (1984), 143--175.
+
+\bibitem{CLthree}
+J.-P. Conze and E. Lesigne, \emph{Sur un th\'eor\`eme ergodique pour des mesures diagonales}, C. R. Acad. Sci. Paris S\'er. I Math. \textbf{306} (1988), 491--493.
+
+\bibitem{DerrienLesigne}
+J.-M. Derrien and E. Lesigne, \emph{Un th\'eor\`eme ergodique polynomial ponctuel pour les
+endomorphismes exacts et les {$K$}-syst\`emes}, Ann. Inst. H. Poincar\'e Probab. Statist.
+\textbf{32} (1996), 765--778.
+
+\bibitem{DOP}
+Y. Do, R. Oberlin and E. A. Palsson, \emph{Variation-norm and fluctuation estimates for ergodic bilinear averages}, Indiana Univ. Math. J. \textbf{66} (2017), 55--99.
+
+\bibitem{DonosoSun}
+S. Donoso and W. Sun, \emph{Pointwise multiple averages for systems with two commuting
+transformations}, Ergodic Theory Dynam. Systems \textbf{38} (2018), 2132--2157.
+
+\bibitem{DS}
+S. Donoso and W. Sun, \emph{Pointwise convergence of some multiple ergodic averages},
+Adv. Math. \textbf{330} (2018), 946--996.
+
+\bibitem{DKST}
+P. Durcik, V. Kova\v{c}, K. A. \v{S}kreb and C. Thiele, \emph{Norm-variation of ergodic
+averages with respect to two commuting transformations}, Ergodic Theory Dynam. Systems
+\textbf{39} (2019), 658--688.
+
+\bibitem{DST}
+P. Durcik, L. Slav\'ikov\'a and C. Thiele, \emph{Norm-variation of triple ergodic averages for commuting transformations}, Anal. PDE \textbf{19} (2026), 539--586.
+
+\bibitem{FStrong}
+N. Frantzikinakis, \emph{The structure of strongly stationary systems}, J. Anal. Math.
+\textbf{93} (2004), 359--388.
+
+\bibitem{Fra}
+N. Frantzikinakis, \emph{Some open problems on multiple ergodic averages},
+Bull. Hellenic Math. Soc. \textbf{60} (2016), 41--90. See also \arxiv{1103.3808v3}.
+
+\bibitem{Fur}
+H. Furstenberg, \emph{Ergodic behavior of diagonal measures and a theorem of {Szemer\'edi} on
+arithmetic progressions}, J. Analyse Math. \textbf{31} (1977), 204--256.
+
+\bibitem{FurBook}
+H. Furstenberg, \emph{Recurrence in ergodic theory and combinatorial number theory}, Princeton University Press, Princeton, NJ, 1981.
+
+\bibitem{FurICM}
+H. Furstenberg, \emph{Ergodic structures and non-conventional ergodic theorems}, in \emph{Proceedings of the International Congress of Mathematicians, Hyderabad, 2010}, Vol.~I, Hindustan Book Agency, New Delhi, 2010, 286--298.
+
+\bibitem{FurstenbergKatznelson}
+H. Furstenberg and Y. Katznelson, \emph{An ergodic {Szemer\'edi} theorem for commuting
+transformations}, J. Analyse Math. \textbf{34} (1978), 275--291.
+
+\bibitem{FW}
+H. Furstenberg and B. Weiss, \emph{A mean ergodic theorem for $\frac1N\sum_{n=1}^N f(T^n x)g(T^{n^2}x)$}, in \emph{Convergence in Ergodic Theory and Probability}, de Gruyter, Berlin, 1996, 193--227.
+
+\bibitem{Gl}
+E. Glasner, \emph{Ergodic Theory via Joinings}, Mathematical Surveys and Monographs,
+vol. 101, American Mathematical Society, Providence, RI, 2003.
+
+\bibitem{GHWXZLean}
+Z. Guo, Z. Hu, R. Wan, R. Xiao and S. Zhang,
+\emph{Formal verification of pointwise convergence of linear multiple ergodic
+averages for one transformation}, Lean~4 source code and verification records, 2026.
+{\raggedright\def\UrlBreaks{\do\/}\def\UrlBigBreaks{\do\/}%
+\url{https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/tree/main/projects/linear-pointwise-averages/formalization}.\par}
+
+\bibitem{GXZ}
+Z. Guo, R. Xiao and S. Zhang, \emph{Pointwise convergence of bilinear ergodic averages for
+commuting transformations}, \arxiv{2610.26388v2}, 2026.
+
+\bibitem{GHSY}
+Y. Gutman, W. Huang, S. Shao and X. Ye, \emph{Almost sure convergence of the multiple ergodic
+average for certain weakly mixing systems}, Acta Math. Sin. (Engl. Ser.) \textbf{34} (2018),
+79--90.
+
+\bibitem{Host}
+B. Host, \emph{Mixing of all orders and pairwise independent joinings of systems with singular spectrum},
+Israel J. Math. \textbf{76} (1991), 289--298.
+
+\bibitem{HostSeminorms}
+B. Host, \emph{Ergodic seminorms for commuting transformations and applications}, Studia Math.
+\textbf{195} (2009), 31--49.
+
+\bibitem{HKthree}
+B. Host and B. Kra, \emph{Convergence of {Conze--Lesigne} averages}, Ergodic Theory Dynam. Systems \textbf{21} (2001), 493--509.
+
+\bibitem{HK}
+B. Host and B. Kra, \emph{Nonconventional ergodic averages and nilmanifolds},
+Ann. of Math. (2) \textbf{161} (2005), 397--488.
+
+\bibitem{HSYCubes}
+W. Huang, S. Shao and X. Ye, \emph{Strictly ergodic models under face and parallelepiped group actions}, Commun. Math. Stat. \textbf{5} (2017), 93--122.
+
+\bibitem{HSY}
+W. Huang, S. Shao and X. Ye, \emph{Pointwise convergence of multiple ergodic averages and
+strictly ergodic models}, J. Anal. Math. \textbf{139} (2019), 265--305.
+
+\bibitem{IMMS}
+A. D. Ionescu, \'A. Magyar, M. Mirek and T. Z. Szarek, \emph{Polynomial averages and pointwise ergodic theorems on nilpotent groups}, Invent. Math. \textbf{231} (2023), 1023--1140.
+
+\bibitem{KMPWW}
+D. Kosz, M. Mirek, S. Peluse, R. Wan and J. Wright, \emph{The multilinear circle method and a
+question of {Bergelson}}, Ann. of Math. (2), to appear, \arxiv{2411.09478v4}.
+
+\bibitem{KMT}
+B. Krause, M. Mirek and T. Tao, \emph{Pointwise ergodic theorems for non-conventional bilinear
+polynomial averages}, Ann. of Math. (2) \textbf{195} (2022), 997--1109.
+
+\bibitem{KMTT}
+B. Krause, H. Mousavi, T. Tao and J. Ter\"av\"ainen, \emph{Pointwise convergence of bilinear polynomial averages over the primes}, Ergodic Theory Dynam. Systems \textbf{45} (2025), 3760--3799.
+
+\bibitem{LeibmanNil}
+A. Leibman, \emph{Pointwise convergence of ergodic averages of polynomial sequences of
+translations on a nilmanifold}, Ergodic Theory Dynam. Systems \textbf{25} (2005), 201--213.
+
+\bibitem{LesigneDistal}
+E. Lesigne, \emph{Th\'eor\`emes ergodiques ponctuels pour des mesures diagonales. {Cas} des syst\`emes distaux}, Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{23} (1987), 593--612.
+
+\bibitem{MST}
+M. Mirek, E. M. Stein and B. Trojan, \emph{{$\ell^p(\Z^d)$}-estimates for discrete operators of {Radon} type: variational estimates}, Invent. Math. \textbf{209} (2017), 665--748.
+
+\bibitem{MWW}
+M. Mirek, R. Wan and J. Wright, \emph{Pointwise convergence of polynomial multiple ergodic averages along the primes}, \arxiv{2505.15549v2}, 2026.
+
+\bibitem{vonNeumann}
+J. von Neumann, \emph{Proof of the quasi-ergodic hypothesis}, Proc. Natl. Acad. Sci. USA
+\textbf{18} (1932), 70--82.
+
+\bibitem{OAIAnnular}
+OpenAI, \emph{Annular variation of the triangular {Hilbert} transform at the symmetric point}, \href{https://github.com/openai/math/blob/main/preprints/Annular-variation-of-the-triangular-Hilbert-transform-at-the-symmetric-point-October-5-2026/annular-variation.pdf}{preprint}, October~5, 2026.
+
+\bibitem{OAI}
+OpenAI, \emph{Pointwise multiple ergodic averages for mixing transformations}, \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Pointwise-Multiple-Ergodic-Averages-for-Mixing-Transformations-October-4-2026/multiple-ergodic-averages.pdf}{preprint}, October~4, 2026.
+
+\bibitem{OAIThree}
+OpenAI, \emph{Triple ergodic averages with distinct integer slopes}, \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Triple-ergodic-averages-with-distinct-integer-slopes-October-4-2026/triple-ergodic-distinct-slopes.pdf}{preprint}, October~4, 2026.
+
+\bibitem{Szemeredi}
+E. Szemer\'edi, \emph{On sets of integers containing no {$k$} elements in arithmetic
+progression}, Acta Arith. \textbf{27} (1975), 199--245.
+
+\bibitem{Tao}
+T. Tao, \emph{Norm convergence of multiple ergodic averages for commuting transformations},
+Ergodic Theory Dynam. Systems \textbf{28} (2008), 657--688.
+
+\bibitem{NormVariationCommuting}
+F. van Doorn, P. Durcik, J. Roos, L. Slav\'ikov\'a and C. Thiele, \emph{A blueprint for the
+formalization of norm-variation of multiple ergodic averages for commuting transformations},
+\arxiv{2608.27321}, 2026.
+
+\bibitem{Pal}
+F. van Doorn, P. Durcik, J. Roos, L. Slav\'ikov\'a and C. Thiele,
+\emph{Pointwise a.e. convergence of ergodic averages with respect to two commuting transformations in Lean},
+Palomar, \href{https://palomar-registry.org/entry?id=PALOMAR-2026-10-18-000026&version=1}{PALOMAR-2026-10-18-000026 v1}, 2026. \href{https://github.com/roos-j/lean-twocommuting}{Lean source}.
+
+\bibitem{Walsh}
+M. N. Walsh, \emph{Norm convergence of nilpotent ergodic averages}, Ann. of Math. (2)
+\textbf{175} (2012), 1667--1688.
+
+\bibitem{Zie}
+T. Ziegler, \emph{Universal characteristic factors and Furstenberg averages},
+J. Amer. Math. Soc. \textbf{20} (2007), 53--97.
+
+\bibitem{Zimmer}
+R. J. Zimmer, \emph{Extensions of ergodic group actions}, Illinois J. Math. \textbf{20} (1976), 373--409.
+
+\bibitem{ZK}
+P. Zorin-Kranich, \emph{A double return times theorem}, Israel J. Math. \textbf{229} (2019), 255--267.
+
+\end{thebibliography}
+\end{document}

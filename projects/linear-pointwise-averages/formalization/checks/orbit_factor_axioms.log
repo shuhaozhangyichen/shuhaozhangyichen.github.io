@@ -1,0 +1,23 @@
+$ lake env lean checks/OrbitFactorAxioms.lean
+LinearPointwiseFull.fullPointwiseStatement_of_standardBorel.{u_1} {X : Type u_1} [MeasurableSpace X]
+  (hstandard :
+    ∀ (Y : Type) [inst : MeasurableSpace Y] [StandardBorelSpace Y], LinearPointwiseFull.FullPointwiseStatement Y) :
+  LinearPointwiseFull.FullPointwiseStatement X
+'LinearPointwiseFull.orbitSpace_standardBorel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.orbitMeasure_isProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.measurable_orbitName' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.measurePreserving_orbitName' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.orbitName_semiconj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.measurePreserving_orbitShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.integerIterate_semiconj' depends on axioms: [propext, Quot.sound]
+'LinearPointwiseFull.multipleAverage_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.convergesAE_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.orbitName_integerIterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.measurable_orbitCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.orbitCoordinate_comp_orbitName' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.memLp_orbitCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.multipleAverage_orbitName' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.convergesAE_of_orbitFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.fullPointwiseStatement_of_orbitSpaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.fullPointwiseStatement_of_standardBorel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit status: 0

@@ -1,0 +1,180 @@
+{
+  "checked_at_utc": "2026-12-11T22:29:23.841440+00:00",
+  "status": "blocked",
+  "main_theorem_formalized": false,
+  "weak_mixing_limit_formalized": false,
+  "public_release_allowed_by_this_check": false,
+  "reasons": [
+    "The exact unconditional main theorem and/or weak-mixing limit certificate is missing."
+  ],
+  "steps": [
+    {
+      "name": "lean_version",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "checks/lean_version.log"
+    },
+    {
+      "name": "project_build",
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "log": "checks/project_build.log"
+    },
+    {
+      "name": "verified_module_axioms",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "checks/VerifiedModules.lean"
+      ],
+      "exit_code": 0,
+      "log": "checks/verified_module_axioms.log"
+    },
+    {
+      "name": "full_certificate",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "checks/FullCertificate.lean"
+      ],
+      "exit_code": 1,
+      "log": "checks/full_certificate.log"
+    }
+  ],
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "dependency_revisions": {
+    "lean-twocommuting": "2c01a4079a79bf59dd7c32906d2544c63aef011e",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "source_sha256": {
+    "LinearPointwiseFull/BilinearInput.lean": "3205b871a635fdd2b0c6d69ceb131da54a4c758eae47f8b2a021a4e99577ff21",
+    "LinearPointwiseFull/ExtremalClosure.lean": "c6e3529c4d626a392afb7f8fc093a28027d19bf69afa3bb8d3cc0ff944fb114f",
+    "LinearPointwiseFull/GramEstimate.lean": "5d193760a6dedbdd5c166da73b93d922988dbb202f1abf303dd9274a0f9cb9ab",
+    "LinearPointwiseFull/MainStatement.lean": "9e624c4ac0eb937e1a4377a2311aa5a36068d75123b621a89c3c61d9a767d06b",
+    "LinearPointwiseFull/Reductions.lean": "db70c1d8c328eb5d9f8c51c926d75d4bb136d7c04072afee0c23e329d1ec55c0",
+    "LinearPointwiseFull/SignedPowers.lean": "66fb9db09c26794f9b98af9079e47f54f88dfa17199346f3713fee998242656c",
+    "LinearPointwiseFull.lean": "1695a69fa505bc74bbd8290255b02a8718f23816c522833281ef9b5a2ef7e47c"
+  },
+  "verified_modules": {
+    "theorems": {
+      "LinearPointwiseFull.measurePreserving_integerIterate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ae_all_integer_translates_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.multipleAverage_ae_eq_all_lengths": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.convergesAE_congr": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.convergesAE_of_pointwise_difference": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.integerIterate_eq_zpow": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.integerIterate_add": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.integerIterate_commute": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.iterate_integerIterate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "pointwise_convergence_two_commuting": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.signed_bilinear_convergence": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.signed_single_convergence": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.GramEstimate.trace_mul_re_nonneg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.GramEstimate.trace_mul_re_le_of_posSemidef_sub": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.GramEstimate.finite_gram_residual_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwise.existsLeastIndex": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwise.existsGreatestBoundedIndex": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwise.existsExtremalWitness": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwise.noWitnessOfExtremalUpgrade": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "unexpected_axioms": {}
+  },
+  "certificate_axioms": {
+    "theorems": {},
+    "unexpected_axioms": {}
+  }
+}

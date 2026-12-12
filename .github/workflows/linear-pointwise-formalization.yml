@@ -1,0 +1,112 @@
+name: Linear pointwise Lean checks
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - projects/linear-pointwise-averages/formalization/**
+      - .github/workflows/linear-pointwise-formalization.yml
+  pull_request:
+    paths:
+      - projects/linear-pointwise-averages/formalization/**
+      - .github/workflows/linear-pointwise-formalization.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linear-pointwise-lean-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+    working-directory: projects/linear-pointwise-averages/formalization
+
+jobs:
+  auxiliary:
+    name: Auxiliary Lean modules and axiom audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Restore pinned Lean and dependency cache
+        id: lean-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ~/.cache/linear-pointwise-lean-4.35.0
+            projects/linear-pointwise-averages/formalization/.lake
+          key: ${{ runner.os }}-linear-pointwise-435-${{ hashFiles('projects/linear-pointwise-averages/formalization/lean-toolchain', 'projects/linear-pointwise-averages/formalization/lake-manifest.json') }}
+      - name: Install exact Lean release
+        run: |
+          set -euo pipefail
+          lean_cache_dir="$HOME/.cache/linear-pointwise-lean-4.35.0"
+          lean_bin_dir="$lean_cache_dir/lean-4.35.0-linux/bin"
+          if [ ! -x "$lean_bin_dir/lean" ]; then
+            mkdir -p "$lean_cache_dir"
+            lean_archive="$RUNNER_TEMP/linear-pointwise-lean-4.35.0-linux.tar.zst"
+            curl --fail --location --retry 3 \
+              https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst \
+              --output "$lean_archive"
+            printf '%s  %s\n' \
+              7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d \
+              "$lean_archive" | sha256sum --check -
+            tar --zstd -xf "$lean_archive" -C "$lean_cache_dir"
+          fi
+          printf '%s\n' "$lean_bin_dir" >> "$GITHUB_PATH"
+      - name: Resolve pinned dependencies
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: "1"
+        run: |
+          set -euo pipefail
+          lake update
+          git diff --exit-code -- lake-manifest.json
+          lake exe cache get Mathlib
+      - name: Save resolved dependencies before proof checks
+        if: steps.lean-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ~/.cache/linear-pointwise-lean-4.35.0
+            projects/linear-pointwise-averages/formalization/.lake
+          key: ${{ steps.lean-cache.outputs.cache-primary-key }}
+      - name: Check auxiliary proofs and transitive axioms
+        run: python3 tools/verify_auxiliary.py
+      - name: Save auxiliary check records
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: linear-pointwise-auxiliary-checks
+          path: projects/linear-pointwise-averages/formalization/checks/
+          if-no-files-found: error
+
+  full-certificate:
+    name: Complete main-theorem certificate
+    needs: auxiliary
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Restore pinned Lean and dependency cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ~/.cache/linear-pointwise-lean-4.35.0
+            projects/linear-pointwise-averages/formalization/.lake
+          key: ${{ runner.os }}-linear-pointwise-435-${{ hashFiles('projects/linear-pointwise-averages/formalization/lean-toolchain', 'projects/linear-pointwise-averages/formalization/lake-manifest.json') }}
+      - name: Locate checked toolchain
+        run: |
+          set -euo pipefail
+          lean_bin_dir="$HOME/.cache/linear-pointwise-lean-4.35.0/lean-4.35.0-linux/bin"
+          test -x "$lean_bin_dir/lean"
+          printf '%s\n' "$lean_bin_dir" >> "$GITHUB_PATH"
+      - name: Check both exact main targets
+        run: python3 tools/verify_full.py
+      - name: Save full certificate records
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: linear-pointwise-full-certificate-checks
+          path: projects/linear-pointwise-averages/formalization/checks/
+          if-no-files-found: error

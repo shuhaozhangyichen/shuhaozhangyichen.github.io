@@ -1,0 +1,53 @@
+$ /workspace/scratch/e7c59ff94a71/formal-work/lean-4.35.0-linux/bin/lake env lean checks/quantitative_clipping_check.lean
+LinearPointwiseFull.QuantitativeClipping.exists_clipping_polynomial_degree_sqrt :
+  ∃ C,
+    1 ≤ C ∧
+      ∀ (δ : ℝ),
+        0 < δ →
+          ∀ (r : ℕ),
+            1 ≤ r →
+              ∃ p,
+                ↑p.natDegree ≤ (C / δ ^ 2 + 2) * √↑r ∧
+                  ∀ (t : ℝ),
+                    |t| ≤ √↑r / δ →
+                      |clip δ t - Polynomial.eval t p| ≤ δ ∧
+                        |Polynomial.eval t p| ≤ δ⁻¹ + δ ∧ |t - Polynomial.eval t p| ≤ δ * t ^ 2 + δ
+LinearPointwiseFull.QuantitativeClipping.tendsto_log_monomial_count_div_log (D : ℕ → ℕ) (K : ℝ)
+  (hD : ∀ᶠ (m : ℕ) in Filter.atTop, ↑(D m) ≤ K * √↑(rankBudget m)) :
+  Filter.Tendsto (fun m => Real.log ↑((rankBudget m + 1) ^ (D m + 1)) / Real.log ↑m) Filter.atTop (nhds 0)
+LinearPointwiseFull.QuantitativeClipping.eventually_monomial_count_le_rpow (D : ℕ → ℕ) (K : ℝ)
+  (hD : ∀ᶠ (m : ℕ) in Filter.atTop, ↑(D m) ≤ K * √↑(rankBudget m)) (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (m : ℕ) in Filter.atTop, ↑((rankBudget m + 1) ^ (D m + 1)) ≤ ↑m ^ ε
+LinearPointwiseFull.QuantitativeClipping.exists_subpolynomial_clipping_family (δ : ℝ) (hδ : 0 < δ) :
+  ∃ K,
+    0 ≤ K ∧
+      ∃ p,
+        (∀ (m : ℕ), ↑(p m).natDegree ≤ K * √↑(rankBudget m)) ∧
+          (∀ (m : ℕ) (t : ℝ),
+              |t| ≤ √↑(rankBudget m) / δ →
+                |clip δ t - Polynomial.eval t (p m)| ≤ δ ∧
+                  |Polynomial.eval t (p m)| ≤ δ⁻¹ + δ ∧ |t - Polynomial.eval t (p m)| ≤ δ * t ^ 2 + δ) ∧
+            Filter.Tendsto (fun m => Real.log ↑((rankBudget m + 1) ^ ((p m).natDegree + 1)) / Real.log ↑m) Filter.atTop
+                (nhds 0) ∧
+              ∀ (ε : ℝ), 0 < ε → ∀ᶠ (m : ℕ) in Filter.atTop, ↑((rankBudget m + 1) ^ ((p m).natDegree + 1)) ≤ ↑m ^ ε
+'LinearPointwiseFull.QuantitativeClipping.lipschitzWith_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.QuantitativeClipping.abs_sub_clip_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.QuantitativeClipping.approximationDegree_sqrt_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.QuantitativeClipping.tendsto_log_monomial_count_div_log' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.QuantitativeClipping.eventually_monomial_count_le_rpow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.QuantitativeClipping.exists_clipping_polynomial_degree_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearPointwiseFull.Published.jackson_lipschitz_polynomial]
+'LinearPointwiseFull.QuantitativeClipping.exists_subpolynomial_clipping_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearPointwiseFull.Published.jackson_lipschitz_polynomial]
+
+exit_code=0

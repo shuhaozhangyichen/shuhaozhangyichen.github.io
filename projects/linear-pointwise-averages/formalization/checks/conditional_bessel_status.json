@@ -1,0 +1,29 @@
+{
+  "module": "LinearPointwiseFull/ConditionalBessel.lean",
+  "main_theorem_claimed": false,
+  "steps": [
+    {
+      "command": [
+        "lake",
+        "build",
+        "LinearPointwiseFull.ConditionalBessel"
+      ],
+      "exit_code": 0,
+      "log": "checks/conditional_bessel_build.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "checks/ConditionalBesselCheck.lean"
+      ],
+      "exit_code": 0,
+      "log": "checks/conditional_bessel_axioms.log"
+    }
+  ],
+  "checked_theorems": 27,
+  "unexpected_axioms": {},
+  "source_sha256": "581b9202b0e63c12ea80a672bb2fe323fd5e6dda832235cafd35b408e971b2fe",
+  "status": "verified_partial_module"
+}

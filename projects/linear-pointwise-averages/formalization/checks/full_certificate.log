@@ -1,0 +1,4 @@
+checks/FullCertificate.lean:13:2: error(lean.unknownIdentifier): Unknown identifier `LinearPointwiseFull.mainTheorem`
+checks/FullCertificate.lean:17:2: error(lean.unknownIdentifier): Unknown identifier `LinearPointwiseFull.weakMixingLimit`
+checks/FullCertificate.lean:19:14: error(lean.unknownIdentifier): Unknown constant `LinearPointwiseFull.mainTheorem`
+checks/FullCertificate.lean:20:14: error(lean.unknownIdentifier): Unknown constant `LinearPointwiseFull.weakMixingLimit`

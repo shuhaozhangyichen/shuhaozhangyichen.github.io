@@ -1,0 +1,32 @@
+{
+  "module": "LinearPointwiseFull/ConditionalBesselTransfer.lean",
+  "scope": "actual Markov kernel L2 contraction and moving-coefficient Bessel transfer on product measures",
+  "dynamic_conditional_bessel_wrapper_formalized": false,
+  "full_square_lemma_formalized": false,
+  "main_theorem_claimed": false,
+  "steps": [
+    {
+      "command": [
+        "lake",
+        "build",
+        "LinearPointwiseFull.ConditionalBesselTransfer"
+      ],
+      "exit_code": 0,
+      "log": "checks/conditional_bessel_transfer_build.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "checks/ConditionalBesselTransferCheck.lean"
+      ],
+      "exit_code": 0,
+      "log": "checks/conditional_bessel_transfer_axioms.log"
+    }
+  ],
+  "checked_theorems": 7,
+  "unexpected_axioms": {},
+  "source_sha256": "b4ba4f5e8a9f4101f46380cbc4d2300a9a479f3f74a47760bbf4654f8b020108",
+  "status": "verified_partial_module"
+}

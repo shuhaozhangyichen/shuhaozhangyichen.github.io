@@ -1,0 +1,4 @@
+$ lake build LinearPointwiseFull.ErgodicReduction
+✔ [3088/3088] Built LinearPointwiseFull.ErgodicReduction (8.0s)
+Build completed successfully (3088 jobs).
+Exit status: 0

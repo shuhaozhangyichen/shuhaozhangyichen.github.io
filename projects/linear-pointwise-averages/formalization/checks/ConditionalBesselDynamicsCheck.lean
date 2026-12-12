@@ -1,0 +1,14 @@
+import LinearPointwiseFull.ConditionalBesselDynamics
+
+/-! Fresh-import audit of the actual dynamical conditional-Bessel wrapper.
+This file does not assert the square lemma or either main theorem. -/
+
+#check @LinearPointwiseFull.ConditionalBesselDynamics.sequenceBesselBound_congr_ae
+#check @LinearPointwiseFull.ConditionalBesselDynamics.kernelAverage_orbit_ae
+#check @LinearPointwiseFull.ConditionalBesselDynamics.conditionalKernelAverage_sequenceBesselBound
+#check @LinearPointwiseFull.ConditionalBesselDynamics.isConditionalBessel_kernelAverage
+
+#print axioms LinearPointwiseFull.ConditionalBesselDynamics.sequenceBesselBound_congr_ae
+#print axioms LinearPointwiseFull.ConditionalBesselDynamics.kernelAverage_orbit_ae
+#print axioms LinearPointwiseFull.ConditionalBesselDynamics.conditionalKernelAverage_sequenceBesselBound
+#print axioms LinearPointwiseFull.ConditionalBesselDynamics.isConditionalBessel_kernelAverage

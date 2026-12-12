@@ -79,9 +79,11 @@ sup { font-size: .72em; line-height: 0; }
 .biography p { margin-bottom: 1.65rem; }
 .profile-links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin-bottom: 1.4rem; }
 .latest-papers { list-style: none; padding: 0; margin: 0; }
-.latest-papers li { margin-bottom: 1rem; }
-.latest-papers .authors { margin-top: .2rem; }
-.latest-papers .paper-links { display: inline-flex; flex-direction: row; align-items: center; margin-left: .7rem; gap: .7rem; font-size: .88rem; }
+.latest-papers li { padding: .85rem 0; margin: 0; border-bottom: 1px solid var(--rule); }
+.latest-papers li:first-child { padding-top: 0; }
+.latest-papers .authors { margin-top: .25rem; }
+.latest-papers .paper-links { display: flex; flex-direction: row; align-items: center; flex-wrap: wrap; margin-top: .35rem; gap: .25rem 1rem; font-size: .9rem; }
+.latest-papers .paper-links a { color: var(--link); text-decoration: underline; }
 .quick-links { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; }
 .research-intro { max-width: 1100px; }
 .interest-list { margin-top: 0; margin-bottom: 1.5rem; }
@@ -144,7 +146,6 @@ sup { font-size: .72em; line-height: 0; }
   .paper { grid-template-columns: 1.5rem minmax(0, 1fr); gap: .5rem; padding: 1rem 0; }
   .paper > .paper-links { grid-column: 2; flex-direction: row; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; }
   .talk { grid-template-columns: 1fr; gap: .3rem; }
-  .latest-papers .paper-links { display: flex; margin: .3rem 0 0; }
   .contact-line { overflow-wrap: anywhere; }
 }
 @media (max-width: 480px) {
