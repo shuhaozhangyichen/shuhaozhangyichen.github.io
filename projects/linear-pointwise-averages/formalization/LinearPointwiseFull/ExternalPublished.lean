@@ -2,6 +2,8 @@ module
 
 public import LinearPointwiseFull.MainStatement
 public import LinearPointwiseFull.SpectralModel
+public import LinearPointwiseFull.DistalModel
+public import LinearPointwiseFull.DistalJoiningSemantics
 public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.MeasureTheory.Measure.MutuallySingular
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
@@ -162,3 +164,196 @@ axiom LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_dominat
     (hdom : σ ≤ ENNReal.ofReal C • AddCircle.haarAddCircle (T := (1 : ℝ))) :
     LinearPointwiseFull.SpectralModel.ComplexSequenceBesselBound μ
       (fun n x => f (integerIterate R n x)) C
+
+/-- FZ2023: the standard Borel, integer-action specialization of the
+Furstenberg--Zimmer structure theorem. Jamneshan (2023), Theorem 1.1 and
+Remark 5.6, together with the corrected module criterion in the published
+corrigendum (2026), Theorem 2.5(ii)', supply the countable compact-module tower.
+Definition 6.1 and Remark 6.3 give the usual relative weak mixing condition,
+here in its positive Cesaro conditional self-correlation formulation.
+
+The factor is realized as a standard Borel system. A common invariant conull
+set gives strict equivariance; a null fixed point accommodates its complement.
+This standard realization is included in the documented external input.
+No selected law, conditional Bessel bound, or pointwise assertion is assumed.
+-/
+axiom LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor
+    {X : Type*} [MeasurableSpace X] [StandardBorelSpace X] [Nonempty X]
+    (μ : Measure X) [IsProbabilityMeasure μ]
+    (T : X ≃ᵐ X) (hT : Ergodic T μ) :
+    Nonempty (LinearPointwiseFull.DistalModel.DistalFactor μ T)
+
+/-- DS2018: the signed-power specialization of Donoso--Sun, Advances in
+Mathematics 330 (2018), 946--996, Theorem 1.3. The system must be ergodic
+and distal; `Distal` is an actual countable tower of compact modules.
+Jamneshan, Theorem 5.3 with the correction in the 2026 corrigendum, identifies
+its ergodic successor extensions with
+the isometric extensions in Donoso--Sun, Definition 6.9.
+
+Adding T with the constant function one, when necessary, makes the generated
+action ergodic. Omitting this dummy factor leaves the averages unchanged.
+The difference between sums starting at zero and one tends to zero for
+bounded inputs. These elementary specializations are part of this external
+statement. The main pointwise theorem for arbitrary systems is not assumed.
+-/
+axiom LinearPointwiseFull.Published.donoso_sun_distal_pointwise
+    {X : Type*} [MeasurableSpace X] [StandardBorelSpace X] [Nonempty X]
+    (μ : Measure X) [IsProbabilityMeasure μ]
+    (T : X ≃ᵐ X) (hT : Ergodic T μ)
+    (hDistal : LinearPointwiseFull.DistalModel.Distal μ T hT.toMeasurePreserving)
+    (d : ℕ) (hd : 0 < d) (a : Fin d → ℤ) (f : Fin d → X → ℂ)
+    (ha : Function.Injective a) (ha0 : ∀ j, a j ≠ 0)
+    (hf : ∀ j, MemLp (f j) ⊤ μ) :
+    LinearPointwiseFull.ConvergesAE μ T a f
+
+/-- K2018: the q_j = 0, centered-input specialization of Yuri Kifer,
+*Ergodic theorems for nonconventional arrays and an extension of the
+Szemeredi theorem*, Discrete Contin. Dyn. Syst. 38(6) (2018), 2687--2716,
+Proposition 3.1, equation (3.3), with the distinct nonzero signed slopes of
+Theorem 2.2. The author's arXiv version states (3.3) on printed p.11.
+
+Relative weak mixing is supplied in the source's actual relative-square
+ERGODICITY form, not merely assumed from a named predicate. The standard
+Borel factor is represented by its true conditional joining. The centered
+factor average is its conditional expectation; setting one such input to
+zero eliminates the conditional-mean product in (3.3). We retain only real,
+measurable, everywhere unit-bounded inputs, which are a subclass of the
+source's L-infinity inputs. The average starts at 1 exactly as in the source.
+This asserts L2 convergence only. All selected-length and pointwise arguments
+remain separate Lean proofs.
+-/
+axiom LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2
+    {X Z : Type*} [MeasurableSpace X] [MeasurableSpace Z]
+    [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace Z] [Nonempty Z]
+    (μ : Measure X) [IsProbabilityMeasure μ]
+    (π : X → Z) (hπ : Measurable π)
+    (T : X ≃ᵐ X) (S : Z ≃ᵐ Z) (hT : MeasurePreserving T μ μ)
+    (hfactor : Function.Semiconj π T S)
+    (hsquare : Ergodic (T.prodCongr T)
+      (LinearPointwiseFull.ConditionalJoinings.relativeJoining μ μ π π))
+    (d : ℕ) (hd : 0 < d) (a : Fin d → ℤ) (r : Fin d → X → ℝ)
+    (ha : Function.Injective a) (ha0 : ∀ j, a j ≠ 0)
+    (hr : ∀ j, Measurable (r j)) (hrb : ∀ j x, ‖r j x‖ ≤ 1)
+    (hcenter : ∃ j, LinearPointwiseFull.SelectedExtension.factorAverage μ π (r j)
+      =ᵐ[μ.map π] 0) :
+    Tendsto (fun N : ℕ => eLpNorm (fun x => (N : ℝ)⁻¹ *
+      ∑ n ∈ Finset.range N, ∏ j : Fin d,
+        r j (LinearPointwiseFull.integerIterate T (a j * (n + 1 : ℕ)) x)) 2 μ)
+      atTop (𝓝 0)
+
+
+/-- KKLR2023-FINITE: finite-joining specialization of the countable-joining
+closure of the class DIST in Kanigowski, Kulaga-Przymus, Lemanczyk and
+ de la Rue, *On arithmetic functions orthogonal to deterministic sequences*,
+Adv. Math. 428 (2023), 109138, Section 2.1, the DIST example.
+
+The checked author version is arXiv:2105.11737v3, printed pp.16--17.
+Section 1 defines arbitrary standard Borel probability automorphisms; neither
+the marginal systems nor their joining are assumed ergodic. Distality there
+is a countable tower of relative discrete spectrum and inverse limits.
+The algebraic finite-module criterion in the published Jamneshan corrigendum,
+Theorem 2.5(ii)', matches the concrete tower used here.
+
+This is only a classical closure property of an actual invariant joining.
+No selected law, conditional independence, or new pointwise conclusion is
+included. The distinct binary-space specialization is registered separately
+because the project represents those spaces by literal products.
+-/
+axiom LinearPointwiseFull.Published.kklr_distal_finite_joining
+    {J : Type*} [Fintype J] {X : J → Type*}
+    [∀ j, MeasurableSpace (X j)] [∀ j, StandardBorelSpace (X j)]
+    [∀ j, Nonempty (X j)]
+    (μ : ∀ j, Measure (X j)) (hμ : ∀ j, IsProbabilityMeasure (μ j))
+    (T : ∀ j, X j ≃ᵐ X j)
+    (hT : ∀ j, MeasurePreserving (T j) (μ j) (μ j))
+    (hDistal : ∀ j, LinearPointwiseFull.DistalModel.Distal (μ j) (T j) (hT j))
+    (ρ : Measure (∀ j, X j)) (hprob : IsProbabilityMeasure ρ)
+    (hmarg : ∀ j, ρ.map (fun x => x j) = μ j)
+    (hρ : MeasurePreserving (MeasurableEquiv.piCongrRight T) ρ ρ) :
+    LinearPointwiseFull.DistalModel.Distal ρ (MeasurableEquiv.piCongrRight T) hρ
+
+/-- KKLR2023-BINARY: the literal binary-product specialization of the same
+published nonergodic countable-joining closure, Section 2.1 of Kanigowski,
+Kulaga-Przymus, Lemanczyk and de la Rue (2023). The source and interpretation
+are identical to `kklr_distal_finite_joining`; this declaration introduces
+no stronger mathematical assertion. The actual two marginals and invariance
+are supplied explicitly, and no ergodicity is presumed.
+-/
+axiom LinearPointwiseFull.Published.kklr_distal_binary_joining
+    {X Y : Type*}
+    [MeasurableSpace X] [StandardBorelSpace X] [Nonempty X]
+    [MeasurableSpace Y] [StandardBorelSpace Y] [Nonempty Y]
+    (μ : Measure X) [IsProbabilityMeasure μ]
+    (ν : Measure Y) [IsProbabilityMeasure ν]
+    (T : X ≃ᵐ X) (S : Y ≃ᵐ Y)
+    (hT : MeasurePreserving T μ μ) (hS : MeasurePreserving S ν ν)
+    (hDistalT : LinearPointwiseFull.DistalModel.Distal μ T hT)
+    (hDistalS : LinearPointwiseFull.DistalModel.Distal ν S hS)
+    (ρ : Measure (X × Y)) (hprob : IsProbabilityMeasure ρ)
+    (hfst : ρ.fst = μ) (hsnd : ρ.snd = ν)
+    (hρ : MeasurePreserving (T.prodCongr S) ρ ρ) :
+    LinearPointwiseFull.DistalModel.Distal ρ (T.prodCongr S) hρ
+
+/-- F2004-MINIMAL: the smallest-factor assertion immediately following
+Theorem 2.1 in Section 2.2 of Frantzikinakis, *The structure of strongly
+stationary systems*, J. Analyse Math. 93 (2004), 359--388.  The checked
+author version is arXiv:math/0403453v1, printed pp.3--4.
+
+That section defines arbitrary Lebesgue probability systems and defines
+relative weak mixing by relative ergodicity of the actual relative square.
+The hypothesis below is exactly its invariant-function formulation: every
+measurable invariant on that square is a function of the common base. It
+does not substitute a correlation condition for this source hypothesis.
+
+The maximal distal factor is the smallest factor over which the extension
+is relatively weakly mixing. Hence every actual distal factor has its L2
+space contained in the L2 space of such a base. The real L2 containment
+form is retained here. No joining-independence conclusion is included.
+-/
+axiom LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base
+    {X Z : Type*} [MeasurableSpace X] [MeasurableSpace Z]
+    [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace Z] [Nonempty Z]
+    (μ : Measure X) [IsProbabilityMeasure μ]
+    (T : X ≃ᵐ X) (R : Z ≃ᵐ Z) (hT : MeasurePreserving T μ μ)
+    (π : X → Z) (hπ : Measurable π)
+    (hfactor : (π ∘ T) =ᵐ[μ] (R ∘ π))
+    (hsquare : ∀ F : X × X → ℂ, StronglyMeasurable F →
+      (∀ᵐ xy ∂LinearPointwiseFull.ConditionalJoinings.relativeJoining μ μ π π,
+        F (T xy.1, T xy.2) = F xy) →
+      ∃ h : Z → ℂ, StronglyMeasurable h ∧
+        (∀ᵐ xy ∂LinearPointwiseFull.ConditionalJoinings.relativeJoining μ μ π π,
+          F xy = h (π xy.1)))
+    (D : LinearPointwiseFull.DistalModel.DistalFactorMap μ T)
+    (f : X → ℝ) (hf : MemLp f 2 μ)
+    (hD : AEStronglyMeasurable[D.measurableZ.comap D.factor] f μ) :
+    AEStronglyMeasurable[(inferInstance : MeasurableSpace Z).comap π] f μ
+
+/-- KKLR2023-OBSERVATIONS: Proposition 2.1 and Proposition 2.2, equation
+(19), specialized to the characteristic class DIST, in Kanigowski,
+Kulaga-Przymus, Lemanczyk and de la Rue (2023), Section 2.1. The checked
+author version arXiv:2105.11737v3 prints these statements on p.16 and the
+DIST example on pp.16--17 (the final journal numbering differs).
+
+The joining's Markov operator takes L2 functions on a distal system into
+the L2 space of the other system's largest distal factor.  We retain only
+real measurable unit-bounded functions and forget maximality of that
+factor. The returned factor has its actual law, dynamics, equivariance,
+and concrete distal tower. No common factor, relative weak mixing, or
+conditional-product conclusion is assumed or returned by this input.
+-/
+axiom LinearPointwiseFull.Published.kklr_distal_joining_observations
+    {X B : Type*} [MeasurableSpace X] [MeasurableSpace B]
+    [StandardBorelSpace X] [Nonempty X] [StandardBorelSpace B] [Nonempty B]
+    (μ : Measure X) [IsProbabilityMeasure μ]
+    (η : Measure B) [IsProbabilityMeasure η]
+    (T : X ≃ᵐ X) (S : B ≃ᵐ B)
+    (hT : MeasurePreserving T μ μ) (hS : MeasurePreserving S η η)
+    (hDistal : LinearPointwiseFull.DistalModel.Distal η S hS)
+    (ρ : Measure (X × B)) [IsProbabilityMeasure ρ]
+    (hfst : ρ.fst = μ) (hsnd : ρ.snd = η)
+    (hρ : MeasurePreserving (T.prodCongr S) ρ ρ) :
+    ∃ D : LinearPointwiseFull.DistalModel.DistalFactorMap μ T,
+      ∀ (g : B → ℝ), Measurable g → (∀ y, ‖g y‖ ≤ 1) →
+        AEStronglyMeasurable[D.measurableZ.comap D.factor]
+          (LinearPointwiseFull.SelectedExtension.factorAverage ρ Prod.fst
+            (fun xb : X × B => g xb.2)) μ

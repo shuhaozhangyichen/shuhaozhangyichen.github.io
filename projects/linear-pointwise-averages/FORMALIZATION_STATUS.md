@@ -1,88 +1,57 @@
 # Formalization status
 
-Updated: 12 December 2026.
+**Complete relative to the explicitly registered published inputs.** Both original target declarations have passed the recorded Lean kernel check and transitive axiom audit. The full acceptance command returned **exit code `0`**, with status `complete_relative_to_published_inputs`.
 
-**The formalization is incomplete.** Working source may be uploaded to this
-repository. No completed-formalization announcement, verified release or complete
-badge will be made before the exact full certificate succeeds.
+## Exact targets
 
-## Actual integrated checks
+[`MainTheorem.lean`](formalization/LinearPointwiseFull/MainTheorem.lean) proves:
 
-The current checked snapshot has **73 Lean source files and 875 explicitly
-audited declarations**. The auxiliary build and dependency audit both succeeded;
-`formalization/checks/auxiliary_status.json` reports `verified_auxiliary_only`
-and no unexpected axioms. Its source hashes identify exactly what was checked.
-These counts are not a percentage of completion of the manuscript.
+| Declaration | Exact type |
+|---|---|
+| `LinearPointwiseFull.mainTheorem` | `FullPointwiseStatement X`, for every measurable space `X` |
+| `LinearPointwiseFull.weakMixingLimit` | `WeakMixingLimitStatement X`, for every measurable space `X` |
 
-The complete-target check was also actually run. It returned **exit code 2,
-status `blocked`**: `LinearPointwiseFull.mainTheorem` and
-`LinearPointwiseFull.weakMixingLimit` are still missing. Their exact target
-statements and the full-certificate gate have not been weakened.
+The definitions in [`MainStatement.lean`](formalization/LinearPointwiseFull/MainStatement.lean) retain their original locked fingerprint. They use the actual multiple averages along all positive integer lengths. The main statement concerns arbitrary finite integer powers of one invertible probability-preserving transformation and complex essentially bounded inputs. The weak-mixing statement identifies the limit with the product of integrals for distinct nonzero powers.
 
-## Newly checked proof chain
+The final declarations have no additional copy-law, Bessel, witness-existence or centered-convergence premise.
 
-The repeated-observation rank-test induction now covers arbitrary finite
-families of distinct nonzero signed slopes, with at least one centered input,
-under actual conditional Bessel and relative-mixing hypotheses. Its conclusion
-has no remaining induction hypothesis. Shared-sample differencing, exact
-changes of variables, rank multiplication and the correlation-limit estimate
-have actual Lean proofs.
+## Verification evidence
 
-Measurable Gram–Schmidt representatives, their fibrewise L² identification,
-the frame-energy estimate, bounded polynomial clipping with L¹ error at most
-3δ, and the actual masked-polynomial span-rank estimate are proved. Their
-composition into the full low-rank projection statement is still in progress.
+| Check | Recorded result |
+|---|---|
+| Source coverage | 228 modules plus one aggregate entry point, totaling 229 Lean source files |
+| Named public declarations | 1992 |
+| Transitive axiom checks | 1993, including the imported two-commuting theorem |
+| Complete build and both exact targets | Passed |
+| Unregistered mathematical axioms | None |
+| `sorry`, `admit`, `sorryAx`, `native_decide` | None in the checked source |
+| Published inputs used by the main theorem | 12 |
+| Published inputs used by the weak-mixing formula | 13 |
 
-Actual selected measures now yield a common subsequence for all bounded
-measurable slot-product tests, correct marginals and real-flow invariance.
-The real-time one- and two-function averages and the two-slot invariant
-conditional-expectation formula are proved. An actual finite and limiting
-selected-measure row/column square identity is also proved.
+The [full acceptance report](formalization/checks/verification_status.json) records the source hashes, pinned dependencies, successful commands and final axiom lists. The [final certificate output](formalization/checks/full_certificate.log) displays both target declarations' dependencies. The [whole-project report](formalization/checks/auxiliary_status.json) records build and declaration coverage; its auxiliary-only scope is supplemented by the separate full certificate.
 
-The cyclic spectral model is used to construct the singular/ac split,
-Radon–Nikodym truncations and ordinary Bessel approximants. The conditional
-spectral estimate on an ergodic component is proved with actual kernel and
-marginal hypotheses. Assembly from the original relatively weakly mixing
-systems and the complete filled-square argument remain to be completed.
+## Published-input boundary
 
-## Published inputs
+All external mathematical inputs are explicitly registered in [`EXTERNAL_INPUTS.json`](formalization/EXTERNAL_INPUTS.json), with their exact signatures, published sources, theorem locations and declaration fingerprints. The main theorem uses 12 such inputs; weak-mixing limit identification additionally uses Bergelson's L² theorem. These external proofs remain to be replaced by same-type Lean theorems in any future foundational formalization. The new argument leading to the two targets is already proved from them.
 
-Six accurately stated published results are registered in
-`formalization/EXTERNAL_INPUTS.json`: HA2000 (Host–Assani), J1912 (Jackson),
-V1963 (Varadarajan), B1987 (Bergelson L² weak-mixing limit), P2017-CYCLIC and
-P2017-BESSEL (Philipp). These are explicit mathematical axioms whose own
-proofs are not yet checked by this development. The new arguments of the
-manuscript must have actual Lean proofs. No pointwise main theorem is an axiom.
+The remaining logical axioms are `propext`, `Classical.choice`, and `Quot.sound`. See the [dependency audit](formalization/audit/dependency_audit_20261212.md) and the [current proof mapping](MANUSCRIPT_MAPPING.md).
 
-## Remaining main proof chain
+## Reproduce and inspect CI
 
-The remaining work includes the precise published structural interfaces,
-component assembly for the full conditional square, the complete low-rank
-projection composition, the conditional output-product proposition with its
-actual selected-event densities, the admissible extension and analytic witness
-upgrade, and composition into the two original full targets.
-
-GitHub Actions has separate auxiliary and full-certificate jobs. An auxiliary
-success does not imply a full-certificate success. Current complete-target
-failure is expected until both target proofs exist.
-
-## Reproduce
-
-From `formalization/`, use the pinned Lean 4.35.0 toolchain and committed
-`lake-manifest.json`:
+With Lean **4.35.0** on `PATH`, retain `lake-manifest.json` and run the following from the repository root:
 
 ```sh
+cd projects/linear-pointwise-averages/formalization
 lake exe cache get
+python3 tools/sync_auxiliary.py --check
 python3 tools/verify_auxiliary.py
 python3 tools/verify_full.py
 ```
 
-The last command currently exits 2. Its `--foundational` mode additionally
-rejects the registered external mathematical axioms.
+The last command checks the complete relative certificate. Its optional `--foundational` mode additionally rejects all registered external mathematical axioms.
+
+The [GitHub Actions workflow](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/actions/workflows/linear-pointwise-formalization.yml) reports the result for each tested commit, with separate auxiliary and full-certificate jobs. The records linked above establish the checked source snapshot; they do not substitute for the status of a particular GitHub-hosted run. Earlier scoped logs retain their historical results.
 
 ## 中文说明
 
-当前只保存“进行中”的形式化工作代码，不宣称整篇已验证。统一构建与
-875 个声明的依赖检查已通过，但完整主定理与弱混合极限公式仍未完成。
-完整验收通过后才发布完成声明。详细中文范围见
-[当前检查点](formalization/STATUS.zh-CN.md)。
+完整主定理与弱混合极限公式，已经在明确登记的已发表外部输入下通过 Lean 验证和传递公理审计。本文新增论证已接通；已登记的经典外部结果本身仍作为公理，其证明尚未在本工程重建。当前完整验收状态为 `complete_relative_to_published_inputs`，退出码为 `0`。详见[中文说明](formalization/README.zh-CN.md)与[当前检查点](formalization/STATUS.zh-CN.md)。

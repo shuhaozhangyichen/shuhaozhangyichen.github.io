@@ -1,0 +1,11 @@
+Running lean_version
+Running project_build
+Running verified_module_axioms
+Running full_certificate
+{
+  "status": "complete_relative_to_published_inputs",
+  "main_theorem_formalized": true,
+  "weak_mixing_limit_formalized": true,
+  "public_release_allowed_by_this_check": true,
+  "reasons": []
+}

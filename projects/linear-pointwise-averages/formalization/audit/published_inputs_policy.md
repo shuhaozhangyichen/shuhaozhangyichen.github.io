@@ -7,9 +7,9 @@ The new arguments in the manuscript require Lean proofs.
 
 ## Meaning of the certificate
 
-A successful **relative** certificate will mean that Lean's kernel checks the
+The successful **relative** certificate means that Lean's kernel checks the
 new proof from the published inputs listed in `EXTERNAL_INPUTS.json`, together
-with the standard logical axioms of mathlib. It will not mean that the listed
+with the standard logical axioms of mathlib. It does not mean that the listed
 published inputs have themselves been formally proved. The exact transitive
 axiom dependencies of each checked theorem are printed in `checks/`.
 
@@ -123,4 +123,9 @@ An unpublished preprint is not an already published external input under this
 policy. Source presence, source compilation, and successful auxiliary checks
 do not replace the exact main-theorem certificate.
 
-Public release remains paused while the main proof is incomplete.
+The complete relative certificate has now passed. The exact current dependency
+table is in `audit/dependency_audit_20261212.md`; the final machine record is
+`checks/verification_status.json`. All 13 registered inputs are disclosed there,
+including the published structural, distal and relative-L2 inputs added after
+the initial spectral and approximation stage. No foundational-only certificate
+is claimed.
