@@ -1,8 +1,6 @@
-# Reproducible development environment
+# Reproducible Lean environment
 
-This is an in-progress project for a full formalization. Setting up its
-dependencies, compiling a target statement, and checking auxiliary results do
-not establish the main pointwise convergence theorem.
+This environment reproduces the complete main-theorem and weak-mixing certificates, relative to the explicitly registered published inputs. The recorded full acceptance check passed; its exact scope and source hashes are in [`checks/verification_status.json`](checks/verification_status.json).
 
 ## Fixed dependencies
 
@@ -13,73 +11,43 @@ not establish the main pointwise convergence theorem.
 | mathlib | `56a005855ea17e0b0958f73ec801ae140b0a1679` |
 | lean-twocommuting | `2c01a4079a79bf59dd7c32906d2544c63aef011e` |
 
-The two direct Git dependencies are fixed in `lakefile.toml`. Their transitive
-dependencies are fixed in `lake-manifest.json` after dependency resolution.
-The standalone four-lemma Lean 4.24.0 project is separate and remains unchanged.
+The direct Git dependencies are fixed in `lakefile.toml`; their transitive dependencies are fixed in `lake-manifest.json`. Retain both files when reproducing the certificate.
 
-The official Linux Lean archive is available at
-<https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst>.
-Its release digest is
-`7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d` (SHA-256).
-An `elan` installation can instead obtain the version specified by `lean-toolchain`.
+An `elan` installation can obtain the version specified by `lean-toolchain`. The [official Linux Lean archive](https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst) has SHA-256 digest `7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d`.
 
-## Setup and compilation
+## Reproduce the complete certificate
 
-From this project directory, with the pinned Lean toolchain on `PATH`:
+Put the pinned Lean toolchain on `PATH`. From the repository root, enter the `formalization` directory and run:
 
 ```sh
-lake exe cache get Mathlib
-lake env lean LinearPointwiseFull/MainStatement.lean
+cd projects/linear-pointwise-averages/formalization
+lake exe cache get
+python3 tools/sync_auxiliary.py --check
+python3 tools/verify_auxiliary.py
+python3 tools/verify_full.py
 ```
 
-Preserve the committed manifest and its immutable dependency revisions. The cache command covers the full import closure used by this project.
-The source of `lean-twocommuting` imports the complete `Mathlib` module in its
-analytic sections. Replaying that upstream proof without modifying its sources
-therefore requires the complete mathlib import closure:
+The cache command retrieves the complete Mathlib import closure used by this project. The synchronization check verifies that the source inventory, aggregate imports and public-declaration audit cover the current files. The auxiliary command builds and audits the project; the final command separately checks the exact original types of `LinearPointwiseFull.mainTheorem` and `LinearPointwiseFull.weakMixingLimit` and their transitive axiom dependencies.
 
-```sh
-lake exe cache get Mathlib
-lake build TwoCommuting.Theorems
-```
+A successful full check returns exit code `0` and status `complete_relative_to_published_inputs`. Its optional `--foundational` mode also rejects the registered external mathematical axioms; that stricter mode is not the certificate claimed here.
 
-A successful upstream build must be followed by inspecting the axiom dependencies
-of `pointwise_convergence_two_commuting` before treating it as a replayed input.
-It covers two commuting transformations; it is not the arbitrary-order theorem
-being developed in this project.
+## Recorded results and scope
 
-```sh
-lake env lean checks/UpstreamAxiomCheck.lean
-```
-
-The dependency source trees, Lean installation, downloaded archives, and build
-caches are local development resources. Reproducible distributions should retain
-the toolchain pin, Lake configuration and lock file, project-owned source, and
-actual check logs rather than bundling those large dependencies.
-
-## Recorded environment checks
-
-The setup and upstream replay were actually run with the versions above:
-
-| Check | Observed result | Record |
+| Check | Recorded result | Evidence |
 |---|---|---|
-| Official Lean release | Archive digest and compiler commit matched | `checks/toolchain_and_pins.log` |
-| Dependency resolution | Exit 0; ten Git dependencies locked | `checks/dependency_setup.log`, `lake-manifest.json` |
-| Initial main-statement import closure | 2597 cached files retrieved and decompressed; exit 0 | `checks/mainstatement_cache.log` |
-| Initial main-statement compilation | Exit 0 | `checks/mainstatement_initial_compile.log` |
-| Complete Mathlib import closure | 9031 cached files available; exit 0 | `checks/full_mathlib_cache.log` |
-| TwoCommuting source replay | All nine analytic modules and the theorem entry compiled; exit 0 | `checks/twocommuting_build.log` |
-| TwoCommuting axiom audit | Exactly `propext`, `Classical.choice`, `Quot.sound`; exit 0 | `checks/twocommuting_axioms.log` |
+| Source coverage | 228 modules plus one aggregate entry point: 229 Lean source files | [Full acceptance report](checks/verification_status.json) |
+| Public-declaration audit | 1992 named public declarations; 1993 axiom checks | [Whole-project report](checks/auxiliary_status.json) |
+| Complete target check | Both original targets passed | [Final certificate output](checks/full_certificate.log) |
+| Main-theorem external dependencies | 12 registered published inputs | [External input registry](EXTERNAL_INPUTS.json) |
+| Weak-mixing formula external dependencies | 13 registered inputs, including Bergelson's L² theorem | [Dependency audit](audit/dependency_audit_20261212.md) |
+| Proof escapes and unregistered axioms | None in the checked source | [Full acceptance report](checks/verification_status.json) |
 
-Mathlib's compiled dependencies were obtained from its official cache. The
-pinned TwoCommuting proof sources were compiled locally without modifications;
-both dependency checkouts remained clean. The imported theorem has its actual
-probability-space, measure-preservation, commutation, exponent, and `MemLp`
-hypotheses. It supplies the two-transformation input only.
+The published inputs are explicit mathematical axioms whose proofs are not reconstructed here. The new argument leading to both targets has Lean proofs. The remaining logical axioms are `propext`, `Classical.choice`, and `Quot.sound`.
 
-None of these environment or upstream checks is a certificate of the new
-arbitrary-order theorem. The separate exact-target acceptance check in
-`checks/FullCertificate.lean` controls that claim.
+The imported two-commuting theorem is replayed from its pinned Lean proof, with its original attribution and license. Its audit reports only the three standard logical axioms. The initial environment and upstream-build records remain available in `checks/toolchain_and_pins.log`, `checks/dependency_setup.log`, `checks/twocommuting_build.log`, and `checks/twocommuting_axioms.log`; these are historical setup records, while the full report above determines current completion.
 
-## Integrated auxiliary snapshot, 2026-12-12
+## GitHub-hosted checks
 
-The actual unified check succeeded for 73 project Lean sources and 875 explicitly audited declarations. See `checks/auxiliary_status.json` and its recorded source hashes. No unexpected axioms were found; six precisely documented published inputs remain external mathematical axioms. This result is auxiliary-only. The exact full-target gate remains separate and must block a completed-verification release until both original target proofs exist.
+The [Linear pointwise Lean checks workflow](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/actions/workflows/linear-pointwise-formalization.yml) reports results for individual commits. It runs the auxiliary audit and complete target certificate as separate jobs and uploads their check records. Consult that run's status and logs for its outcome; the committed records describe the source snapshot verified locally.
+
+Lean installations, dependency checkouts and build caches are reproducible local resources. A source distribution needs the toolchain pin, Lake configuration and manifest, project-owned source, registry and check records; it need not bundle the compiled dependencies.
