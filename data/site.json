@@ -94,6 +94,10 @@
       "title": "Pointwise convergence of linear multiple ergodic averages for one transformation",
       "title_url": "/papers/linear-pointwise-averages.html",
       "authors_html": "Zhuowen Guo, Zongrui Hu, Renhui Wan, Rongzhong Xiao, <strong>Shuhao Zhang</strong>",
+      "formalization_note": {
+        "en": "For invertible transformations and bounded functions, Lean verifies convergence and the weak-mixing limit formula using published results registered as axioms.",
+        "zh": "在可逆变换和有界函数的情形下，点态收敛与弱混合极限公式已通过 Lean 验证。所用的已发表定理已登记为外部公理。"
+      },
       "publication_html": {
         "en": "Preprint, 2026",
         "zh": "预印本，2026"
@@ -107,9 +111,9 @@
           "aria_label": "PDF: linear multiple ergodic averages"
         },
         {
-          "href": "https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/tree/main/projects/linear-pointwise-averages",
-          "label": "GitHub",
-          "aria_label": "GitHub manuscript and formalization project"
+          "href": "https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/tree/main/projects/linear-pointwise-averages/formalization",
+          "label": "Lean",
+          "aria_label": "Lean formalization and verification records"
         }
       ],
       "selected": true
