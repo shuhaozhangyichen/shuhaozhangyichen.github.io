@@ -66,6 +66,13 @@
     "LinearPointwiseFull.CyclicSpectral",
     "LinearPointwiseFull.DifferencedRank",
     "LinearPointwiseFull.DifferencingSlopes",
+    "LinearPointwiseFull.DiscreteCube",
+    "LinearPointwiseFull.DiscreteEnvelope",
+    "LinearPointwiseFull.DiscreteMaximal",
+    "LinearPointwiseFull.DiscretePattern",
+    "LinearPointwiseFull.DiscreteResidues",
+    "LinearPointwiseFull.DiscreteSampling",
+    "LinearPointwiseFull.DistalCharacteristic",
     "LinearPointwiseFull.DistalClassicalInterfaces",
     "LinearPointwiseFull.DistalElementary",
     "LinearPointwiseFull.DistalFlowPowers",
@@ -131,6 +138,7 @@
     "LinearPointwiseFull.OutputEventEstimate",
     "LinearPointwiseFull.OutputPatternEstimate",
     "LinearPointwiseFull.PairDomination",
+    "LinearPointwiseFull.PaperConclusion",
     "LinearPointwiseFull.ParameterProductFactor",
     "LinearPointwiseFull.ParameterProductTests",
     "LinearPointwiseFull.ParameterizedEventEstimate",
@@ -168,6 +176,9 @@
     "LinearPointwiseFull.RelativeSquareWeakMixing",
     "LinearPointwiseFull.RelativeWeakMixingDescent",
     "LinearPointwiseFull.RepeatedObservationRank",
+    "LinearPointwiseFull.ResidueBlocks",
+    "LinearPointwiseFull.ResiduePhase",
+    "LinearPointwiseFull.ResidueSquare",
     "LinearPointwiseFull.SelectedAllOutputs",
     "LinearPointwiseFull.SelectedBlockIntegration",
     "LinearPointwiseFull.SelectedBlocks",
@@ -226,6 +237,7 @@
     "LinearPointwiseFull.SuspensionWitness",
     "LinearPointwiseFull.TensorDensity",
     "LinearPointwiseFull.TimeShiftAveraging",
+    "LinearPointwiseFull.WeakMixingDistal",
     "LinearPointwiseFull.WeakMixingIdentification",
     "LinearPointwiseFull.WeightedProductMixing",
     "LinearPointwiseFull.WitnessOutputReindex"
@@ -241,13 +253,13 @@
     "LinearPointwiseFull/AnalyticWitnessContradiction.lean": "c5fc3fcb45bd8f26e564c2bd350a37fed94fcd21b494a3a640a77cba2be15abe",
     "LinearPointwiseFull/AnalyticWitnessDistal.lean": "f26d2bc554769bdabaf061f5a77c2a3e1b3abe1909c3cdd96bdefc9290f0f14d",
     "LinearPointwiseFull/AnalyticWitnessElimination.lean": "fed629627f71260bae04467942c060d7405fbc4984687d0e8ab57a63e221b5d7",
-    "LinearPointwiseFull/AnalyticWitnessExtension.lean": "7fe688ce871cea220b351178506f2915140bb46fbcc026f29fa9f4a6bc744c85",
+    "LinearPointwiseFull/AnalyticWitnessExtension.lean": "b783c7c29538f49c643a886867182e9be9e6cfa0ac00036497c601ebc35783bc",
     "LinearPointwiseFull/AnalyticWitnessLaws.lean": "ce037bb8498b8b0553509cbaf3e53f88fda08bc2cb299ce69265c91a0b77c8af",
     "LinearPointwiseFull/AverageAlgebra.lean": "e64cb87676d3f7d0698a952c2e8ee4096684a318c70ab8adde5be5da2aaec638",
     "LinearPointwiseFull/BaseCoordinateBoxDensity.lean": "9746854d9c083f8ee41d88cc08c8e3da5aad710629d1f20559a721f47ca45bca",
     "LinearPointwiseFull/BesselComponents.lean": "fb5310f0132c4a07f09af0c4cd4e1a26eb34faaf05056443b8dc2bb2a785559b",
     "LinearPointwiseFull/BilinearInput.lean": "3205b871a635fdd2b0c6d69ceb131da54a4c758eae47f8b2a021a4e99577ff21",
-    "LinearPointwiseFull/BoundedRankNormalization.lean": "efce64d72ffe2b65a5bc065f9e63ef8e0f2a94112546d6fb278da24e5962c5a6",
+    "LinearPointwiseFull/BoundedRankNormalization.lean": "4e4d00d0b4b06dc932b10d949f8553312a82b881cd36720882f9d302db7076bc",
     "LinearPointwiseFull/BoundedRepresentatives.lean": "d564aa796af17906cb28c007af76bdbb8232032a8199deef1c5f25575dbf0d0c",
     "LinearPointwiseFull/CanonicalSpatialCentering.lean": "b71cc6b75c2072dc0809b8db1d93a48c2c90812fa93e321c56bb36ca82c8be15",
     "LinearPointwiseFull/CenteredKernelInputs.lean": "40595d6094719577bacc01d9c22ae592321999454ba36aba107f816a77fa20d3",
@@ -296,6 +308,13 @@
     "LinearPointwiseFull/CyclicSpectral.lean": "743ab50180e43dfc1c54e2222c94a65886749d03468a54a4988e3873e12c0105",
     "LinearPointwiseFull/DifferencedRank.lean": "84d70a43076e8e188ed3c695725c090506184288cd36cc658d9024dd2e18f2b9",
     "LinearPointwiseFull/DifferencingSlopes.lean": "b95d6e46e2f6dddbaffcdea21d2f1f4ff92bd9ea0515c7b52d539eb4ccac7773",
+    "LinearPointwiseFull/DiscreteCube.lean": "36be5ea61c93299bbe8fad4eb995dcbf8e05cf95eddd4b06f7af1dfbb09c315a",
+    "LinearPointwiseFull/DiscreteEnvelope.lean": "8d5f352d433b02ca283d26300d986248faaef27de64c149f438eddfcd9b2726a",
+    "LinearPointwiseFull/DiscreteMaximal.lean": "551ab31c79df1663475778398a50399f5e3327472bcfd0cdc1fc9ab5e9fa800a",
+    "LinearPointwiseFull/DiscretePattern.lean": "18d3d6971a284554786c4a3ba0991fab4c9240165846f4a0e3b333b01e8b40ef",
+    "LinearPointwiseFull/DiscreteResidues.lean": "3a47352f2f6d12402f80ac7fdcbebb0753b06805c7d0fd594364240c134e7908",
+    "LinearPointwiseFull/DiscreteSampling.lean": "732ec814000835e420b84fa247e7f8ed990f4976bb25f3c18e8d1f0c7887d074",
+    "LinearPointwiseFull/DistalCharacteristic.lean": "66537400335c118eaed06ccb4de23d3a1bd27b43e5d251e9fce4232cf2fa0852",
     "LinearPointwiseFull/DistalClassicalInterfaces.lean": "39aa723a1d34b7e694dacf13e4313f7aaefc14c68c48fb4280aea0a21c0e8245",
     "LinearPointwiseFull/DistalElementary.lean": "c6dba9d8896661bec89e70102e66f0d2bff3e0783b8a7d5a9fff1ced4fcc9e99",
     "LinearPointwiseFull/DistalFlowPowers.lean": "866640ae8cff44fd49bd912ef64f22111f984f9072a0f9e716a745c4a947310c",
@@ -346,14 +365,14 @@
     "LinearPointwiseFull/KernelSquare.lean": "2e03ed2a1a703e4e4590cc6e77f56a0880df082d455bb506e78c5b62765f38c9",
     "LinearPointwiseFull/LowRankProjection.lean": "92bba481724ab61e35e2922e1a10f4deabf3120d328aa3407eff6dd842fc7cfc",
     "LinearPointwiseFull/MainStatement.lean": "9e624c4ac0eb937e1a4377a2311aa5a36068d75123b621a89c3c61d9a767d06b",
-    "LinearPointwiseFull/MainTheorem.lean": "600dcbbda8d32b24fd71c86ea06d88ee885c797326f740dc330cf07e92c506be",
+    "LinearPointwiseFull/MainTheorem.lean": "95cf02c688fefaa2955cb6be986855361bc3a745f4e27fa827e9e7a9c358ed1a",
     "LinearPointwiseFull/MeasurableSpectralProjection.lean": "e4c91daf1148700badc3fe15085e666a7626f0d7dc61232573abe30588fddd2e",
     "LinearPointwiseFull/MixingCorrelationAverage.lean": "b8734580d3ff020df7ec8f74734ef7da2de9ddc50a6708c60c445d78ef303253",
     "LinearPointwiseFull/NonconvergenceGrid.lean": "b04773e8c1938d8feb5a282007be3c0aa714185f4cf335835bbce29dc38ff29c",
     "LinearPointwiseFull/NonconvergenceIntegral.lean": "5e1bdf4e43a7e6750a283a480f63dee29c5e6516199b24ed8e75d61a23def717",
     "LinearPointwiseFull/NonconvergenceWitness.lean": "b5998649ccd733a08724065b263a90fdedcc4f0d51195cd891cdaa1938a684b1",
     "LinearPointwiseFull/ObservationAverages.lean": "f36559863dba4e0b3f9bd7f86cc0f1c18d6dd17b2c4f8d97f70db26ff6d49dc5",
-    "LinearPointwiseFull/ObservationInductionStep.lean": "d4bf9d082c75c614eaa043dec8b66d8283e0257a82b12872c5296dbfc13e3523",
+    "LinearPointwiseFull/ObservationInductionStep.lean": "4104467bfbe5001f5d5451bb6c10bda1c9eb630e058d23e0e0240b540142a477",
     "LinearPointwiseFull/ObservationSystem.lean": "42c9b4812ea6c9a53f4d710df6d9e9d49ecb8b809644fcb4f2dfe0e4491a8487",
     "LinearPointwiseFull/OrbitFactor.lean": "3e1c5541f068f91a50c5ea76e38e6a645d16d561ca9e61563e2af13a1a550197",
     "LinearPointwiseFull/OriginalOutputSampling.lean": "e0e1bebe7da881274aced4f30a388e9a85c7ca72b3deadc30d1ac1f5c25e4ad7",
@@ -361,6 +380,7 @@
     "LinearPointwiseFull/OutputEventEstimate.lean": "e7d07ff67bc59f1ffe4b66ef50746910cdb3799e93e2f012f2c69a4c6f953536",
     "LinearPointwiseFull/OutputPatternEstimate.lean": "08048d3f88b8f889ab080b98624db46dc17f90d1beafe4a8aaa99566059dfaf5",
     "LinearPointwiseFull/PairDomination.lean": "3fcc2e162e2e3a2b13fdda869d76cdff928383562d5d2b9880dc01bdfa04148c",
+    "LinearPointwiseFull/PaperConclusion.lean": "ab00acb7c6b5b035a3eb10f90c680035a2343b55ea6dd9c526e14f52c13a6ea4",
     "LinearPointwiseFull/ParameterProductFactor.lean": "178109b414470163ce980d3a581d47abc4f509673a66fb193fbc949d142b4e77",
     "LinearPointwiseFull/ParameterProductTests.lean": "c649e7e6d94242e2c852e451466ee25422e601d550e69634a6e60135bc36b7b4",
     "LinearPointwiseFull/ParameterizedEventEstimate.lean": "ec017a35d0259fec3d851c0e078919c6c93f5d622b749b29a48235465d8e437b",
@@ -378,7 +398,7 @@
     "LinearPointwiseFull/RadonNikodymTruncation.lean": "a49c30da11bd4994af614bc2b23fa8c16d72475ac6f243426be5d66dbd6839e0",
     "LinearPointwiseFull/RankBessel.lean": "ce51a928d8da99f81b0b6212e4618c3b29c39fd600ac99b901d04c77137053bb",
     "LinearPointwiseFull/RankDifferencing.lean": "6be1a5ef3a9cf1de543c097eeb1faeab8c053659391e594d5232a4d7fe4330e3",
-    "LinearPointwiseFull/RankTestFamily.lean": "9f03cdc828d1689196beabf329315e9b52a6d35db4981092b0329146c7f495a6",
+    "LinearPointwiseFull/RankTestFamily.lean": "ac4b8153ae734676a9d2a2525f63e844da3319f60905067799102eccc96e9104",
     "LinearPointwiseFull/RealPartBessel.lean": "21ee1d1bdb998ca17c2fc8d97604e13dde8c514b7f1cdf902aae47d979ac8300",
     "LinearPointwiseFull/RealReduction.lean": "d26732f1ea117b556ff110acc7d62b3e6dd8bb33215a42216eb16187d70675cc",
     "LinearPointwiseFull/RealSpectralFamily.lean": "3c18326485ce71b38bafa9acf0f9eb508ea855edeb7d038776d7238ef9e2b567",
@@ -397,7 +417,10 @@
     "LinearPointwiseFull/RelativeSquareMarginals.lean": "1f05b37ca57e9f6956d0ad124dd075783b5cb6c5e7a8869cd32e7f15bf69db1f",
     "LinearPointwiseFull/RelativeSquareWeakMixing.lean": "cf71db0b83f4e226701eaa1122c856e34a5c82a62c104016cb5416fb7426ad40",
     "LinearPointwiseFull/RelativeWeakMixingDescent.lean": "56cd7f25722daaefb2a1a2ac7b8298624ee7c48094c42f2bdb3fbfdb553d2866",
-    "LinearPointwiseFull/RepeatedObservationRank.lean": "28bfe708d2ad8738a247da147d9edec993c76dd385cf36af53f2a9158b6ba4c5",
+    "LinearPointwiseFull/RepeatedObservationRank.lean": "67bf524f9dd1386f935d28f29cac631c046eec6be23a0daf132def0868d10ef5",
+    "LinearPointwiseFull/ResidueBlocks.lean": "b4d3eb0266ab9acf8be18125f5f879142b6e564b036c7984778b33cbf9a7f6f4",
+    "LinearPointwiseFull/ResiduePhase.lean": "c38110d8ea1d64d24e29dc63b141271b843d2ebe2cbcbab4043938c18531329d",
+    "LinearPointwiseFull/ResidueSquare.lean": "308fce561b76669dc80f2c4169c3db3aba1568f707cdde61fd6a9574ee0b5c9a",
     "LinearPointwiseFull/SelectedAllOutputs.lean": "96c4c7f1fc59f4116d7583b0a518fed5045618e460ee736efec4d3f20097d33e",
     "LinearPointwiseFull/SelectedBlockIntegration.lean": "32e1676479028519034075d749a112f221b756fbd58f032a70080bb8baca730c",
     "LinearPointwiseFull/SelectedBlocks.lean": "538b40db4ea68c1b6c03a5b0a50ad417f081f65f96c632cb51895a1b37d3b03a",
@@ -421,12 +444,12 @@
     "LinearPointwiseFull/SelectedFlowBlocks.lean": "d9580d7ae7081233540456b623f19e9ba5cd6c978700460c1008e30fc6644400",
     "LinearPointwiseFull/SelectedFlowConvergence.lean": "e85f22542be1b678558ccc08e7705dc9934b6a79026b22c29db3850555e6dedf",
     "LinearPointwiseFull/SelectedFullParameterLaws.lean": "f549948b22e4f8e40ef15c4318953502da78d56c18f4ce560936f61ce9c38949",
-    "LinearPointwiseFull/SelectedIntegralConvergence.lean": "3868d8bd559cd7d6518259384266a7451e3b3453f42c645af1f322f465019a20",
+    "LinearPointwiseFull/SelectedIntegralConvergence.lean": "bdd288e14983edcf48ad79eb22175cbe93f92ae860471946593c24d40569c3f8",
     "LinearPointwiseFull/SelectedLaw.lean": "88183a1ddb2958c83cf2bc5aaf826f2156c00e6bb60e1d81d5d891668559ea36",
     "LinearPointwiseFull/SelectedLength.lean": "0ef5e7db501d23356ad0ff382cbcc9c97eafb43e4fd212f4e3db0ec2bfbed765",
     "LinearPointwiseFull/SelectedMarginals.lean": "70e6c165adce7b98f1ae3d0f161661cd18109619fab66a24ad51fa71c8cbd3f8",
     "LinearPointwiseFull/SelectedMeasures.lean": "507cfb1f666ee45e5ac08bbff0317eef3536cf713343326fb44d8fd189dfe895",
-    "LinearPointwiseFull/SelectedObservationConvergence.lean": "d530846ed418bc1f8903d101bd8525ee71698f8df035ca86c533e93b6e349ec6",
+    "LinearPointwiseFull/SelectedObservationConvergence.lean": "09dd9f0710e7075699f08e57724e4a2ea8d80caa8ab69f30a79d3ac63b19795c",
     "LinearPointwiseFull/SelectedOriginalCoordinateLaws.lean": "adada65e932971003f597b26c4b6cdc5989dc8c8ecdf7c13e77ae73e290709e0",
     "LinearPointwiseFull/SelectedOutputCentering.lean": "8297845fc2dc1ab25e240cb8db47ba2d68ec80b764194642aac63429eeb596c0",
     "LinearPointwiseFull/SelectedParameterLift.lean": "eba7416d5af9d0053c41878e0070524ee0205076d2641eac300034466c2fd0db",
@@ -439,7 +462,7 @@
     "LinearPointwiseFull/SelectedWitnessCentering.lean": "4977ee2258ed23bf5c5c2bcb8e68b1dc2d2e198b95874178062df3f32b6f8655",
     "LinearPointwiseFull/SelectedWitnessCoordinates.lean": "51f26269b097bf8c26eafc4b46bfc3caa2483201054dda3ce22cae97509f4178",
     "LinearPointwiseFull/SelectedWitnessTests.lean": "720bd6edd5dcb20983e1c228ff49f434bb1aa174ecc61d40309008b0dd97c564",
-    "LinearPointwiseFull/SelectedWitnessUpgrade.lean": "0f691fd503e733dc4f0e1f7c345d73a744e9d6eb05d4855626bf00529d04717f",
+    "LinearPointwiseFull/SelectedWitnessUpgrade.lean": "656dfe478569a5b84747f8891f4b58e3d66d5a8556966505fa15db8f0625baf8",
     "LinearPointwiseFull/SharedObservation.lean": "155f0b35268262accb08055d30b911b3f0887a5cd08e3d2918daa2fc17fba0c6",
     "LinearPointwiseFull/SignedPowers.lean": "66fb9db09c26794f9b98af9079e47f54f88dfa17199346f3713fee998242656c",
     "LinearPointwiseFull/SmallMarginalLaw.lean": "18418b2983e9e195fe14b9fac22aea0a9fc31277c341efa600f58a44cd327393",
@@ -456,6 +479,7 @@
     "LinearPointwiseFull/SuspensionWitness.lean": "e1879454d5f375a002e55767dc68a340cc10d7d5447985f25548f76ab5e83234",
     "LinearPointwiseFull/TensorDensity.lean": "77df68d42bf4ab140b28dc9bbe357b6ecd55c69a477f427563e75c3b9ea92b0a",
     "LinearPointwiseFull/TimeShiftAveraging.lean": "936550544a90c3f0b5fc87a94ec108eeb13efff68a037bba52a368be71f1529b",
+    "LinearPointwiseFull/WeakMixingDistal.lean": "4f61bfa7702a7eed38e5d67aec87a5c36325d20808e7e2be95022f8cc2bc5613",
     "LinearPointwiseFull/WeakMixingIdentification.lean": "8deb92702cbb718e4ae1c975677ce2d350d03be19e0e7939dfbe3cad09658a4a",
     "LinearPointwiseFull/WeightedProductMixing.lean": "49dc437508f7536fb0d23400668f499a93f52e39aa986d39d16f2d425a839872",
     "LinearPointwiseFull/WitnessOutputReindex.lean": "0e25dc19ce23cc5ddb2d5b460fbf5a492821b2d720f3285314c628f110b67a3d"
@@ -4389,6 +4413,510 @@
       "line": 13
     },
     {
+      "name": "LinearPointwiseFull.DiscreteMaximal.integrable_weightedMax",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteCube",
+      "source": "LinearPointwiseFull/DiscreteCube.lean",
+      "line": 25
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteMaximal.weightedMax_convex_combination",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteCube",
+      "source": "LinearPointwiseFull/DiscreteCube.lean",
+      "line": 43
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteMaximal.integral_weightedMax_le_signMax",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteCube",
+      "source": "LinearPointwiseFull/DiscreteCube.lean",
+      "line": 64
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteMaximal.signMax_isGreatest",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteCube",
+      "source": "LinearPointwiseFull/DiscreteCube.lean",
+      "line": 103
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteMaximal.measurable_signMax",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteCube",
+      "source": "LinearPointwiseFull/DiscreteCube.lean",
+      "line": 120
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteMaximal.norm_weightedMax_le_one",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteCube",
+      "source": "LinearPointwiseFull/DiscreteCube.lean",
+      "line": 137
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteMaximal.abs_signMax_le_one",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteCube",
+      "source": "LinearPointwiseFull/DiscreteCube.lean",
+      "line": 156
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteMaximal.signMax_nonneg",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteCube",
+      "source": "LinearPointwiseFull/DiscreteCube.lean",
+      "line": 169
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteEnvelope.rowCount",
+      "kind": "def",
+      "module": "LinearPointwiseFull.DiscreteEnvelope",
+      "source": "LinearPointwiseFull/DiscreteEnvelope.lean",
+      "line": 15
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteEnvelope.one_le_rowCount",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteEnvelope",
+      "source": "LinearPointwiseFull/DiscreteEnvelope.lean",
+      "line": 17
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteEnvelope.rowCount_neZero",
+      "kind": "instance",
+      "module": "LinearPointwiseFull.DiscreteEnvelope",
+      "source": "LinearPointwiseFull/DiscreteEnvelope.lean",
+      "line": 22
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteEnvelope.rowCount_subpolynomial",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteEnvelope",
+      "source": "LinearPointwiseFull/DiscreteEnvelope.lean",
+      "line": 25
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteEnvelope.rowCount_growth",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteEnvelope",
+      "source": "LinearPointwiseFull/DiscreteEnvelope.lean",
+      "line": 39
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteEnvelope.envelope",
+      "kind": "def",
+      "module": "LinearPointwiseFull.DiscreteEnvelope",
+      "source": "LinearPointwiseFull/DiscreteEnvelope.lean",
+      "line": 45
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteEnvelope.envelope_nonneg",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteEnvelope",
+      "source": "LinearPointwiseFull/DiscreteEnvelope.lean",
+      "line": 49
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteEnvelope.pattern_le_envelope",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteEnvelope",
+      "source": "LinearPointwiseFull/DiscreteEnvelope.lean",
+      "line": 53
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteEnvelope.measurable_envelope",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteEnvelope",
+      "source": "LinearPointwiseFull/DiscreteEnvelope.lean",
+      "line": 61
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteEnvelope.integrable_pattern",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteEnvelope",
+      "source": "LinearPointwiseFull/DiscreteEnvelope.lean",
+      "line": 68
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteEnvelope.integrable_envelope",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteEnvelope",
+      "source": "LinearPointwiseFull/DiscreteEnvelope.lean",
+      "line": 78
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteEnvelope.integral_envelope_eq",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteEnvelope",
+      "source": "LinearPointwiseFull/DiscreteEnvelope.lean",
+      "line": 85
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteEnvelope.integral_system_envelope_tendsto_zero",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteEnvelope",
+      "source": "LinearPointwiseFull/DiscreteEnvelope.lean",
+      "line": 97
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteEnvelope.lintegral_system_envelope_tendsto_zero",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteEnvelope",
+      "source": "LinearPointwiseFull/DiscreteEnvelope.lean",
+      "line": 122
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteMaximal.Cell",
+      "kind": "abbrev",
+      "module": "LinearPointwiseFull.DiscreteMaximal",
+      "source": "LinearPointwiseFull/DiscreteMaximal.lean",
+      "line": 36
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteMaximal.signMatrix",
+      "kind": "def",
+      "module": "LinearPointwiseFull.DiscreteMaximal",
+      "source": "LinearPointwiseFull/DiscreteMaximal.lean",
+      "line": 38
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteMaximal.weightedMax",
+      "kind": "def",
+      "module": "LinearPointwiseFull.DiscreteMaximal",
+      "source": "LinearPointwiseFull/DiscreteMaximal.lean",
+      "line": 41
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteMaximal.signMax",
+      "kind": "def",
+      "module": "LinearPointwiseFull.DiscreteMaximal",
+      "source": "LinearPointwiseFull/DiscreteMaximal.lean",
+      "line": 46
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteMaximal.measurable_weightedMax",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteMaximal",
+      "source": "LinearPointwiseFull/DiscreteMaximal.lean",
+      "line": 51
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteMaximal.linearize_signMax",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteMaximal",
+      "source": "LinearPointwiseFull/DiscreteMaximal.lean",
+      "line": 145
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteMaximal.integral_signMax_tendsto_zero",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteMaximal",
+      "source": "LinearPointwiseFull/DiscreteMaximal.lean",
+      "line": 221
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteMaximal.ordinary",
+      "kind": "def",
+      "module": "LinearPointwiseFull.DiscreteMaximal",
+      "source": "LinearPointwiseFull/DiscreteMaximal.lean",
+      "line": 258
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteMaximal.weighted_maximal",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteMaximal",
+      "source": "LinearPointwiseFull/DiscreteMaximal.lean",
+      "line": 310
+    },
+    {
+      "name": "LinearPointwiseFull.DiscretePattern.original_output_pattern_event_bound",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscretePattern",
+      "source": "LinearPointwiseFull/DiscretePattern.lean",
+      "line": 47
+    },
+    {
+      "name": "LinearPointwiseFull.DiscretePattern.actual_factored_event_bound",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscretePattern",
+      "source": "LinearPointwiseFull/DiscretePattern.lean",
+      "line": 97
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.avg",
+      "kind": "def",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 29
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.avg_residues",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 32
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.abs_sub_avg_residues_le",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 44
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.norm_avg_le",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 61
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.measurable_avg",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 74
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.integrable_avg",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 82
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.integral_avg",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 89
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.condition_avg",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 96
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.residue_integral_error",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 141
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.IsDiscreteLimit",
+      "kind": "def",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 167
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.sample",
+      "kind": "def",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 174
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.diag",
+      "kind": "def",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 177
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.diag_apply",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 181
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.secondSample",
+      "kind": "def",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 186
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.shifted",
+      "kind": "def",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 190
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.row_column",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 196
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.finite_identity",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 221
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.square_identity",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 268
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.exists_positive_residue",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 319
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.weight",
+      "kind": "def",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 340
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.measurable_weight",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 344
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.weight_mass",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 351
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.weighted_avg",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 361
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.extract_discrete_limit",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 378
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.IsDiscreteLimit.invariant",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 427
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.iterate_diag",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 478
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteResidues.extract_positive_residue",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteResidues",
+      "source": "LinearPointwiseFull/DiscreteResidues.lean",
+      "line": 493
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteSampling.sampleMax",
+      "kind": "def",
+      "module": "LinearPointwiseFull.DiscreteSampling",
+      "source": "LinearPointwiseFull/DiscreteSampling.lean",
+      "line": 33
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteSampling.excess",
+      "kind": "def",
+      "module": "LinearPointwiseFull.DiscreteSampling",
+      "source": "LinearPointwiseFull/DiscreteSampling.lean",
+      "line": 36
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteSampling.sum_excess_le_one",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteSampling",
+      "source": "LinearPointwiseFull/DiscreteSampling.lean",
+      "line": 74
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteSampling.integral_excess_le",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteSampling",
+      "source": "LinearPointwiseFull/DiscreteSampling.lean",
+      "line": 90
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteSampling.sample_event_cost",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteSampling",
+      "source": "LinearPointwiseFull/DiscreteSampling.lean",
+      "line": 128
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteSampling.absAverage",
+      "kind": "def",
+      "module": "LinearPointwiseFull.DiscreteSampling",
+      "source": "LinearPointwiseFull/DiscreteSampling.lean",
+      "line": 200
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteSampling.measurable_absAverage",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteSampling",
+      "source": "LinearPointwiseFull/DiscreteSampling.lean",
+      "line": 203
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteSampling.absAverage_unit",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteSampling",
+      "source": "LinearPointwiseFull/DiscreteSampling.lean",
+      "line": 217
+    },
+    {
+      "name": "LinearPointwiseFull.DiscreteSampling.selected_event_cost",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DiscreteSampling",
+      "source": "LinearPointwiseFull/DiscreteSampling.lean",
+      "line": 231
+    },
+    {
+      "name": "LinearPointwiseFull.distalCharacteristic",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DistalCharacteristic",
+      "source": "LinearPointwiseFull/DistalCharacteristic.lean",
+      "line": 85
+    },
+    {
+      "name": "LinearPointwiseFull.distalCharacteristicFactor",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DistalCharacteristic",
+      "source": "LinearPointwiseFull/DistalCharacteristic.lean",
+      "line": 118
+    },
+    {
+      "name": "LinearPointwiseFull.distalFactor_maximal",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.DistalCharacteristic",
+      "source": "LinearPointwiseFull/DistalCharacteristic.lean",
+      "line": 131
+    },
+    {
       "name": "LinearPointwiseFull.DistalClassicalInterfaces.RelativeDisjointnessPrinciple",
       "kind": "def",
       "module": "LinearPointwiseFull.DistalClassicalInterfaces",
@@ -7228,14 +7756,14 @@
       "kind": "theorem",
       "module": "LinearPointwiseFull.MainTheorem",
       "source": "LinearPointwiseFull/MainTheorem.lean",
-      "line": 26
+      "line": 25
     },
     {
       "name": "LinearPointwiseFull.weakMixingLimit",
       "kind": "theorem",
       "module": "LinearPointwiseFull.MainTheorem",
       "source": "LinearPointwiseFull/MainTheorem.lean",
-      "line": 33
+      "line": 32
     },
     {
       "name": "LinearPointwiseFull.MeasurableSpectralProjection.thresholdStep",
@@ -7991,14 +8519,14 @@
       "kind": "theorem",
       "module": "LinearPointwiseFull.ObservationInductionStep",
       "source": "LinearPointwiseFull/ObservationInductionStep.lean",
-      "line": 50
+      "line": 51
     },
     {
       "name": "LinearPointwiseFull.RepeatedObservation.frozen_observation_step",
       "kind": "theorem",
       "module": "LinearPointwiseFull.ObservationInductionStep",
       "source": "LinearPointwiseFull/ObservationInductionStep.lean",
-      "line": 71
+      "line": 73
     },
     {
       "name": "LinearPointwiseFull.RepeatedObservation.memLp_boundedKernelAverage",
@@ -8328,6 +8856,48 @@
       "module": "LinearPointwiseFull.PairDomination",
       "source": "LinearPointwiseFull/PairDomination.lean",
       "line": 215
+    },
+    {
+      "name": "LinearPointwiseFull.PaperConclusion.condExp_factorization",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.PaperConclusion",
+      "source": "LinearPointwiseFull/PaperConclusion.lean",
+      "line": 35
+    },
+    {
+      "name": "LinearPointwiseFull.PaperConclusion.ergodic_convergence",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.PaperConclusion",
+      "source": "LinearPointwiseFull/PaperConclusion.lean",
+      "line": 48
+    },
+    {
+      "name": "LinearPointwiseFull.PaperConclusion.product_limit",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.PaperConclusion",
+      "source": "LinearPointwiseFull/PaperConclusion.lean",
+      "line": 62
+    },
+    {
+      "name": "LinearPointwiseFull.PaperConclusion.weakMixing_orbit",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.PaperConclusion",
+      "source": "LinearPointwiseFull/PaperConclusion.lean",
+      "line": 87
+    },
+    {
+      "name": "LinearPointwiseFull.PaperConclusion.convergence_of_ergodic",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.PaperConclusion",
+      "source": "LinearPointwiseFull/PaperConclusion.lean",
+      "line": 100
+    },
+    {
+      "name": "LinearPointwiseFull.PaperConclusion.weakMixing_of_standard",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.PaperConclusion",
+      "source": "LinearPointwiseFull/PaperConclusion.lean",
+      "line": 131
     },
     {
       "name": "LinearPointwiseFull.ParameterProductFactor.factorMap",
@@ -9429,25 +9999,46 @@
       "line": 316
     },
     {
+      "name": "LinearPointwiseFull.RepeatedObservation.RankGrowth",
+      "kind": "def",
+      "module": "LinearPointwiseFull.RankTestFamily",
+      "source": "LinearPointwiseFull/RankTestFamily.lean",
+      "line": 24
+    },
+    {
+      "name": "LinearPointwiseFull.RepeatedObservation.rankGrowth_of_subpolynomial",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.RankTestFamily",
+      "source": "LinearPointwiseFull/RankTestFamily.lean",
+      "line": 27
+    },
+    {
+      "name": "LinearPointwiseFull.RepeatedObservation.RankGrowth.square",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.RankTestFamily",
+      "source": "LinearPointwiseFull/RankTestFamily.lean",
+      "line": 35
+    },
+    {
       "name": "LinearPointwiseFull.RepeatedObservation.RankTestFamily",
       "kind": "structure",
       "module": "LinearPointwiseFull.RankTestFamily",
       "source": "LinearPointwiseFull/RankTestFamily.lean",
-      "line": 22
+      "line": 39
     },
     {
       "name": "LinearPointwiseFull.RepeatedObservation.RankTestFamily.difference",
       "kind": "def",
       "module": "LinearPointwiseFull.RankTestFamily",
       "source": "LinearPointwiseFull/RankTestFamily.lean",
-      "line": 33
+      "line": 49
     },
     {
       "name": "LinearPointwiseFull.RepeatedObservation.rankTestFamily_one_input",
       "kind": "theorem",
       "module": "LinearPointwiseFull.RankTestFamily",
       "source": "LinearPointwiseFull/RankTestFamily.lean",
-      "line": 52
+      "line": 65
     },
     {
       "name": "LinearPointwiseFull.RealPartBessel.sequenceBesselBound_re",
@@ -10777,14 +11368,63 @@
       "kind": "theorem",
       "module": "LinearPointwiseFull.RepeatedObservationRank",
       "source": "LinearPointwiseFull/RepeatedObservationRank.lean",
-      "line": 111
+      "line": 116
     },
     {
       "name": "LinearPointwiseFull.RepeatedObservation.repeated_observation_rank_test",
       "kind": "theorem",
       "module": "LinearPointwiseFull.RepeatedObservationRank",
       "source": "LinearPointwiseFull/RepeatedObservationRank.lean",
-      "line": 125
+      "line": 130
+    },
+    {
+      "name": "LinearPointwiseFull.ResidueBlocks.tendsto_sub_of_residues",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.ResidueBlocks",
+      "source": "LinearPointwiseFull/ResidueBlocks.lean",
+      "line": 106
+    },
+    {
+      "name": "LinearPointwiseFull.ResiduePhase.diag_time_one",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.ResiduePhase",
+      "source": "LinearPointwiseFull/ResiduePhase.lean",
+      "line": 27
+    },
+    {
+      "name": "LinearPointwiseFull.ResiduePhase.phase_sample",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.ResiduePhase",
+      "source": "LinearPointwiseFull/ResiduePhase.lean",
+      "line": 34
+    },
+    {
+      "name": "LinearPointwiseFull.ResiduePhase.row_column_phase",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.ResiduePhase",
+      "source": "LinearPointwiseFull/ResiduePhase.lean",
+      "line": 53
+    },
+    {
+      "name": "LinearPointwiseFull.ResiduePhase.finite_identity",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.ResiduePhase",
+      "source": "LinearPointwiseFull/ResiduePhase.lean",
+      "line": 85
+    },
+    {
+      "name": "LinearPointwiseFull.ResidueSquare.square_identity",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.ResidueSquare",
+      "source": "LinearPointwiseFull/ResidueSquare.lean",
+      "line": 32
+    },
+    {
+      "name": "LinearPointwiseFull.ResidueSquare.positive_upgraded_correlation",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.ResidueSquare",
+      "source": "LinearPointwiseFull/ResidueSquare.lean",
+      "line": 113
     },
     {
       "name": "LinearPointwiseFull.SelectedAllOutputs.pi_map_curry",
@@ -11865,11 +12505,25 @@
       "line": 215
     },
     {
+      "name": "LinearPointwiseFull.SelectedIntegralConvergence.summable_row_error",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.SelectedIntegralConvergence",
+      "source": "LinearPointwiseFull/SelectedIntegralConvergence.lean",
+      "line": 27
+    },
+    {
+      "name": "LinearPointwiseFull.SelectedIntegralConvergence.row_error_tendsto_zero",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.SelectedIntegralConvergence",
+      "source": "LinearPointwiseFull/SelectedIntegralConvergence.lean",
+      "line": 45
+    },
+    {
       "name": "LinearPointwiseFull.SelectedIntegralConvergence.tendsto_integral_zero_of_event_estimates",
       "kind": "theorem",
       "module": "LinearPointwiseFull.SelectedIntegralConvergence",
       "source": "LinearPointwiseFull/SelectedIntegralConvergence.lean",
-      "line": 29
+      "line": 60
     },
     {
       "name": "LinearPointwiseFull.SelectedLaw.abs_prod_sub_prod_le_sum",
@@ -12961,42 +13615,42 @@
       "kind": "def",
       "module": "LinearPointwiseFull.SelectedWitnessUpgrade",
       "source": "LinearPointwiseFull/SelectedWitnessUpgrade.lean",
-      "line": 32
+      "line": 33
     },
     {
       "name": "LinearPointwiseFull.SelectedWitnessUpgrade.measurable_outputTest",
       "kind": "theorem",
       "module": "LinearPointwiseFull.SelectedWitnessUpgrade",
       "source": "LinearPointwiseFull/SelectedWitnessUpgrade.lean",
-      "line": 38
+      "line": 39
     },
     {
       "name": "LinearPointwiseFull.SelectedWitnessUpgrade.norm_outputTest_le_one",
       "kind": "theorem",
       "module": "LinearPointwiseFull.SelectedWitnessUpgrade",
       "source": "LinearPointwiseFull/SelectedWitnessUpgrade.lean",
-      "line": 56
+      "line": 57
     },
     {
       "name": "LinearPointwiseFull.SelectedWitnessUpgrade.chosenTest_eq_upgradedTest",
       "kind": "theorem",
       "module": "LinearPointwiseFull.SelectedWitnessUpgrade",
       "source": "LinearPointwiseFull/SelectedWitnessUpgrade.lean",
-      "line": 80
+      "line": 81
     },
     {
       "name": "LinearPointwiseFull.SelectedWitnessUpgrade.hasCenteredCorrelation_upgrade",
       "kind": "theorem",
       "module": "LinearPointwiseFull.SelectedWitnessUpgrade",
       "source": "LinearPointwiseFull/SelectedWitnessUpgrade.lean",
-      "line": 100
+      "line": 101
     },
     {
       "name": "LinearPointwiseFull.SelectedWitnessUpgrade.hasCenteredCorrelation_upgrade_of_correlation",
       "kind": "theorem",
       "module": "LinearPointwiseFull.SelectedWitnessUpgrade",
       "source": "LinearPointwiseFull/SelectedWitnessUpgrade.lean",
-      "line": 162
+      "line": 164
     },
     {
       "name": "LinearPointwiseFull.SharedObservation.sampleProduct",
@@ -14259,6 +14913,27 @@
       "line": 171
     },
     {
+      "name": "LinearPointwiseFull.relativeJoining_over_point",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.WeakMixingDistal",
+      "source": "LinearPointwiseFull/WeakMixingDistal.lean",
+      "line": 28
+    },
+    {
+      "name": "LinearPointwiseFull.weakMixing_distal_observation",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.WeakMixingDistal",
+      "source": "LinearPointwiseFull/WeakMixingDistal.lean",
+      "line": 39
+    },
+    {
+      "name": "LinearPointwiseFull.weakMixing_distal_condExp",
+      "kind": "theorem",
+      "module": "LinearPointwiseFull.WeakMixingDistal",
+      "source": "LinearPointwiseFull/WeakMixingDistal.lean",
+      "line": 66
+    },
+    {
       "name": "LinearPointwiseFull.WeakMixingIdentification.ae_tendsto_of_exists_limit_of_tendstoInMeasure",
       "kind": "theorem",
       "module": "LinearPointwiseFull.WeakMixingIdentification",
@@ -14407,7 +15082,7 @@
     }
   ],
   "manual_audits_preserved": 875,
-  "expected_audit_count": 1993,
+  "expected_audit_count": 2086,
   "expected_audits": [
     "LinearPointwise.existsExtremalWitness",
     "LinearPointwise.existsGreatestBoundedIndex",
@@ -14962,6 +15637,75 @@
     "LinearPointwiseFull.DifferencedRank.conditionalTestRank_differencedTest_le",
     "LinearPointwiseFull.DifferencedRank.conditionalTestRank_product_le",
     "LinearPointwiseFull.DifferencedRank.conditionalTestRank_shiftedTest_le",
+    "LinearPointwiseFull.DiscreteEnvelope.envelope",
+    "LinearPointwiseFull.DiscreteEnvelope.envelope_nonneg",
+    "LinearPointwiseFull.DiscreteEnvelope.integrable_envelope",
+    "LinearPointwiseFull.DiscreteEnvelope.integrable_pattern",
+    "LinearPointwiseFull.DiscreteEnvelope.integral_envelope_eq",
+    "LinearPointwiseFull.DiscreteEnvelope.integral_system_envelope_tendsto_zero",
+    "LinearPointwiseFull.DiscreteEnvelope.lintegral_system_envelope_tendsto_zero",
+    "LinearPointwiseFull.DiscreteEnvelope.measurable_envelope",
+    "LinearPointwiseFull.DiscreteEnvelope.one_le_rowCount",
+    "LinearPointwiseFull.DiscreteEnvelope.pattern_le_envelope",
+    "LinearPointwiseFull.DiscreteEnvelope.rowCount",
+    "LinearPointwiseFull.DiscreteEnvelope.rowCount_growth",
+    "LinearPointwiseFull.DiscreteEnvelope.rowCount_neZero",
+    "LinearPointwiseFull.DiscreteEnvelope.rowCount_subpolynomial",
+    "LinearPointwiseFull.DiscreteMaximal.Cell",
+    "LinearPointwiseFull.DiscreteMaximal.abs_signMax_le_one",
+    "LinearPointwiseFull.DiscreteMaximal.integrable_weightedMax",
+    "LinearPointwiseFull.DiscreteMaximal.integral_signMax_tendsto_zero",
+    "LinearPointwiseFull.DiscreteMaximal.integral_weightedMax_le_signMax",
+    "LinearPointwiseFull.DiscreteMaximal.linearize_signMax",
+    "LinearPointwiseFull.DiscreteMaximal.measurable_signMax",
+    "LinearPointwiseFull.DiscreteMaximal.measurable_weightedMax",
+    "LinearPointwiseFull.DiscreteMaximal.norm_weightedMax_le_one",
+    "LinearPointwiseFull.DiscreteMaximal.ordinary",
+    "LinearPointwiseFull.DiscreteMaximal.signMatrix",
+    "LinearPointwiseFull.DiscreteMaximal.signMax",
+    "LinearPointwiseFull.DiscreteMaximal.signMax_isGreatest",
+    "LinearPointwiseFull.DiscreteMaximal.signMax_nonneg",
+    "LinearPointwiseFull.DiscreteMaximal.weightedMax",
+    "LinearPointwiseFull.DiscreteMaximal.weightedMax_convex_combination",
+    "LinearPointwiseFull.DiscreteMaximal.weighted_maximal",
+    "LinearPointwiseFull.DiscretePattern.actual_factored_event_bound",
+    "LinearPointwiseFull.DiscretePattern.original_output_pattern_event_bound",
+    "LinearPointwiseFull.DiscreteResidues.IsDiscreteLimit",
+    "LinearPointwiseFull.DiscreteResidues.IsDiscreteLimit.invariant",
+    "LinearPointwiseFull.DiscreteResidues.abs_sub_avg_residues_le",
+    "LinearPointwiseFull.DiscreteResidues.avg",
+    "LinearPointwiseFull.DiscreteResidues.avg_residues",
+    "LinearPointwiseFull.DiscreteResidues.condition_avg",
+    "LinearPointwiseFull.DiscreteResidues.diag",
+    "LinearPointwiseFull.DiscreteResidues.diag_apply",
+    "LinearPointwiseFull.DiscreteResidues.exists_positive_residue",
+    "LinearPointwiseFull.DiscreteResidues.extract_discrete_limit",
+    "LinearPointwiseFull.DiscreteResidues.extract_positive_residue",
+    "LinearPointwiseFull.DiscreteResidues.finite_identity",
+    "LinearPointwiseFull.DiscreteResidues.integrable_avg",
+    "LinearPointwiseFull.DiscreteResidues.integral_avg",
+    "LinearPointwiseFull.DiscreteResidues.iterate_diag",
+    "LinearPointwiseFull.DiscreteResidues.measurable_avg",
+    "LinearPointwiseFull.DiscreteResidues.measurable_weight",
+    "LinearPointwiseFull.DiscreteResidues.norm_avg_le",
+    "LinearPointwiseFull.DiscreteResidues.residue_integral_error",
+    "LinearPointwiseFull.DiscreteResidues.row_column",
+    "LinearPointwiseFull.DiscreteResidues.sample",
+    "LinearPointwiseFull.DiscreteResidues.secondSample",
+    "LinearPointwiseFull.DiscreteResidues.shifted",
+    "LinearPointwiseFull.DiscreteResidues.square_identity",
+    "LinearPointwiseFull.DiscreteResidues.weight",
+    "LinearPointwiseFull.DiscreteResidues.weight_mass",
+    "LinearPointwiseFull.DiscreteResidues.weighted_avg",
+    "LinearPointwiseFull.DiscreteSampling.absAverage",
+    "LinearPointwiseFull.DiscreteSampling.absAverage_unit",
+    "LinearPointwiseFull.DiscreteSampling.excess",
+    "LinearPointwiseFull.DiscreteSampling.integral_excess_le",
+    "LinearPointwiseFull.DiscreteSampling.measurable_absAverage",
+    "LinearPointwiseFull.DiscreteSampling.sampleMax",
+    "LinearPointwiseFull.DiscreteSampling.sample_event_cost",
+    "LinearPointwiseFull.DiscreteSampling.selected_event_cost",
+    "LinearPointwiseFull.DiscreteSampling.sum_excess_le_one",
     "LinearPointwiseFull.DistalClassicalInterfaces.AbsoluteDistalDisjointnessPrinciple",
     "LinearPointwiseFull.DistalClassicalInterfaces.BinaryJoiningDistalityPrinciple",
     "LinearPointwiseFull.DistalClassicalInterfaces.DistalOverFactorPrinciple",
@@ -15434,6 +16178,12 @@
     "LinearPointwiseFull.PairDomination.phaseMean_le_of_condExp_le",
     "LinearPointwiseFull.PairDomination.phaseMean_nonneg",
     "LinearPointwiseFull.PairDomination.selectedLaw_pair_le_power_smul_prod",
+    "LinearPointwiseFull.PaperConclusion.condExp_factorization",
+    "LinearPointwiseFull.PaperConclusion.convergence_of_ergodic",
+    "LinearPointwiseFull.PaperConclusion.ergodic_convergence",
+    "LinearPointwiseFull.PaperConclusion.product_limit",
+    "LinearPointwiseFull.PaperConclusion.weakMixing_of_standard",
+    "LinearPointwiseFull.PaperConclusion.weakMixing_orbit",
     "LinearPointwiseFull.ParameterProductFactor.factorAction",
     "LinearPointwiseFull.ParameterProductFactor.factorAction_coordinate",
     "LinearPointwiseFull.ParameterProductFactor.factorAction_fst",
@@ -15768,6 +16518,8 @@
     "LinearPointwiseFull.RelativeWeakMixingDescent.squareInvariantDescent_of_relativeCorrelationDecay",
     "LinearPointwiseFull.RepeatedObservation.CenteredTesting",
     "LinearPointwiseFull.RepeatedObservation.ObservationSystem",
+    "LinearPointwiseFull.RepeatedObservation.RankGrowth",
+    "LinearPointwiseFull.RepeatedObservation.RankGrowth.square",
     "LinearPointwiseFull.RepeatedObservation.RankTestFamily",
     "LinearPointwiseFull.RepeatedObservation.RankTestFamily.difference",
     "LinearPointwiseFull.RepeatedObservation.boundedConditionalTestRank",
@@ -15802,6 +16554,7 @@
     "LinearPointwiseFull.RepeatedObservation.norm_systemProduct_le_one",
     "LinearPointwiseFull.RepeatedObservation.norm_systemProduct_le_one_factor",
     "LinearPointwiseFull.RepeatedObservation.norm_telescopingInputs_le_one",
+    "LinearPointwiseFull.RepeatedObservation.rankGrowth_of_subpolynomial",
     "LinearPointwiseFull.RepeatedObservation.rankTestFamily_one_input",
     "LinearPointwiseFull.RepeatedObservation.repeated_observation_rank_test",
     "LinearPointwiseFull.RepeatedObservation.repeated_observation_rank_test_bounded_tests",
@@ -15814,6 +16567,13 @@
     "LinearPointwiseFull.RepeatedObservation.telescopingInputs",
     "LinearPointwiseFull.RepeatedObservation.telescopingInputs_centered",
     "LinearPointwiseFull.RepeatedObservation.tendsto_zero_of_quadratic_errors",
+    "LinearPointwiseFull.ResidueBlocks.tendsto_sub_of_residues",
+    "LinearPointwiseFull.ResiduePhase.diag_time_one",
+    "LinearPointwiseFull.ResiduePhase.finite_identity",
+    "LinearPointwiseFull.ResiduePhase.phase_sample",
+    "LinearPointwiseFull.ResiduePhase.row_column_phase",
+    "LinearPointwiseFull.ResidueSquare.positive_upgraded_correlation",
+    "LinearPointwiseFull.ResidueSquare.square_identity",
     "LinearPointwiseFull.SelectedAllOutputs.conditionalLaw_outputGroups_of_copyLaw",
     "LinearPointwiseFull.SelectedAllOutputs.integral_outputGroups_eq_zero",
     "LinearPointwiseFull.SelectedAllOutputs.not_hasCenteredCorrelation_all_outputs",
@@ -15968,6 +16728,8 @@
     "LinearPointwiseFull.SelectedFullParameterLaws.single_group_full_law",
     "LinearPointwiseFull.SelectedFullParameterLaws.single_pair_full_law",
     "LinearPointwiseFull.SelectedFullParameterLaws.single_spatial_full_law",
+    "LinearPointwiseFull.SelectedIntegralConvergence.row_error_tendsto_zero",
+    "LinearPointwiseFull.SelectedIntegralConvergence.summable_row_error",
     "LinearPointwiseFull.SelectedIntegralConvergence.tendsto_integral_zero_of_event_estimates",
     "LinearPointwiseFull.SelectedLaw.CompactModel",
     "LinearPointwiseFull.SelectedLaw.abs_clipUnit_le_one",
@@ -16326,6 +17088,9 @@
     "LinearPointwiseFull.convergesAE_of_realInputs",
     "LinearPointwiseFull.convergesAE_of_remove_zero_slopes",
     "LinearPointwiseFull.convergesAE_pullback",
+    "LinearPointwiseFull.distalCharacteristic",
+    "LinearPointwiseFull.distalCharacteristicFactor",
+    "LinearPointwiseFull.distalFactor_maximal",
     "LinearPointwiseFull.ergodicBoundedRealPointwiseStatement_of_distinct",
     "LinearPointwiseFull.exists_bounded_representatives_convergesAE_iff",
     "LinearPointwiseFull.exists_distinct_slopes_grouping",
@@ -16396,13 +17161,16 @@
     "LinearPointwiseFull.realConvergesAE_of_kernel_barycentre",
     "LinearPointwiseFull.realInputs",
     "LinearPointwiseFull.realMultipleAverage",
+    "LinearPointwiseFull.relativeJoining_over_point",
     "LinearPointwiseFull.signed_bilinear_convergence",
     "LinearPointwiseFull.signed_single_convergence",
     "LinearPointwiseFull.tendsto_multipleAverage_empty",
     "LinearPointwiseFull.weakMixingLimit",
+    "LinearPointwiseFull.weakMixing_distal_condExp",
+    "LinearPointwiseFull.weakMixing_distal_observation",
     "LinearPointwiseFull.zeroSlopeFactor",
     "pointwise_convergence_two_commuting"
   ],
-  "module_count": 228,
-  "declaration_count": 1992
+  "module_count": 240,
+  "declaration_count": 2085
 }

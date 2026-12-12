@@ -4,14 +4,15 @@
 
 Zhuowen Guo, Zongrui Hu, Renhui Wan, Rongzhong Xiao and Shuhao Zhang
 
-[中文说明](README.zh-CN.md) · [Proofs](LinearPointwiseFull/MainTheorem.lean#L26-L34) · [Axiom lists](checks/full_certificate.log) · [Verification report](checks/verification_status.json) · [Source files](LinearPointwiseFull/)
+[中文说明](README.zh-CN.md) · [Proofs](LinearPointwiseFull/MainTheorem.lean) · [Axiom lists](checks/full_certificate.log) · [Verification report](checks/verification_status.json) · [Source files](LinearPointwiseFull/)
 
-**Lean 4.35.0 checked two conclusions of Theorem 1.1 for invertible transformations and essentially bounded functions.** The convergence proof uses 12 published statements as explicit axioms. Identifying the weak-mixing limit uses the same 12 plus Bergelson’s $L^2$ theorem. The [registry](EXTERNAL_INPUTS.json) gives their precise hypotheses and sources.
+**Lean 4.35.0 verifies the two bounded-input conclusions of Theorem 1.1 for invertible transformations and the characteristic factor formula (1.3) of Theorem 1.2.** These proofs are relative to [registered external axioms](EXTERNAL_INPUTS.json). Convergence uses 11 published statements. The weak-mixing limit and (1.3) each use 9.
 
 | Result in the paper | Statement in Lean | Proof in Lean |
 |---|---|---|
-| Theorem 1.1, almost-everywhere convergence | [`FullPointwiseStatement`](LinearPointwiseFull/MainStatement.lean#L75-L79) | [`mainTheorem`](LinearPointwiseFull/MainTheorem.lean#L26-L29) |
-| Formula (1.2), weak-mixing limit | [`WeakMixingLimitStatement`](LinearPointwiseFull/MainStatement.lean#L88-L95) | [`weakMixingLimit`](LinearPointwiseFull/MainTheorem.lean#L33-L34) |
+| Theorem 1.1, almost-everywhere convergence | [`FullPointwiseStatement`](LinearPointwiseFull/MainStatement.lean#L75-L79) | [`mainTheorem`](LinearPointwiseFull/MainTheorem.lean) |
+| Formula (1.2), weak-mixing limit | [`WeakMixingLimitStatement`](LinearPointwiseFull/MainStatement.lean#L88-L95) | [`weakMixingLimit`](LinearPointwiseFull/MainTheorem.lean) |
+| Theorem 1.2, formula (1.3) | [Characteristic factor and maximality](checks/FullCertificate.lean) | [`distalCharacteristicFactor`](LinearPointwiseFull/DistalCharacteristic.lean) |
 
 The paper also treats general $L^{p_i}$ inputs with $\sum_i 1/p_i\le 1$ and noninvertible transformations with nonnegative powers. These extensions lie outside the two Lean statements.
 
@@ -32,29 +33,26 @@ $$
 \qquad\text{for }\mu\text{-almost every }x.
 $$
 
-The additional axiom is [Bergelson's weak-mixing theorem](LinearPointwiseFull/ExternalPublished.lean#L134). From $L^2$ convergence, the [Lean proof](LinearPointwiseFull/WeakMixingIdentification.lean#L24-L55) extracts a subsequence converging almost everywhere to the product of integrals. The full sequence already converges by `mainTheorem`, so the two limits agree.
+## Theorem 1.2 and the two conclusions
 
-## Relation to Theorem 1.2
-
-The pointwise reduction to a distal factor enters the proof of convergence. For an ergodic standard system, consider a [distal factor](LinearPointwiseFull/DistalModel.lean#L119-L134) $\mathcal D$ over which the extension is relatively weakly mixing. For distinct nonzero powers and measurable real functions $|r_j|\le 1$, the [centered theorem](LinearPointwiseFull/CenteredPointwise.lean#L23-L39) gives
+On an ergodic standard Borel system, [the proof of (1.3)](LinearPointwiseFull/DistalCharacteristic.lean) chooses a single distal factor $\mathcal D$ before quantifying over all finite tuples of distinct nonzero powers and complex essentially bounded inputs. It proves
 
 $$
-\mathbb E(r_j\mid\mathcal D)=0\ \text{for some }j
-\quad\Longrightarrow\quad
-A_N(r_1,\ldots,r_d)\longrightarrow 0\quad\mu\text{-a.e.}
+ A_N(f_1,\ldots,f_d)-A_N(\mathbb E(f_1\mid\mathcal D),\ldots,\mathbb E(f_d\mid\mathcal D))
+ \longrightarrow 0\quad\mu\text{-a.e.}
 $$
 
-[Multilinearity](LinearPointwiseFull/CenteredPointwiseReduction.lean#L76-L100) gives (1.3) for these functions. The [proof of convergence](LinearPointwiseFull/CenteredPointwiseReduction.lean#L131-L144) uses this special case. The full statement of Theorem 1.2 is outside the two final checks.
+The same file proves maximality modulo null sets for real $L^2$ functions on distal factors. The [convergence proof](LinearPointwiseFull/MainTheorem.lean) applies Donoso–Sun on the factor. Under weak mixing [the conditional expectations equal the integrals](LinearPointwiseFull/WeakMixingDistal.lean), which gives (1.2) directly.
 
-Sections 4–7 of the paper use finite maxima and residue classes. The Lean argument uses [finite-rank projections](LinearPointwiseFull/LowRankProjection.lean) and a [suspension flow](LinearPointwiseFull/InitialSuspension.lean). The [proof guide](../MANUSCRIPT_MAPPING.md) identifies the corresponding modules.
+Both proofs use the finite maxima of Section 4, the sampling estimate of Section 6 and the residue decomposition of Section 7. Lean uses induction on conditional rank bounds, constructs selected limits using a suspension flow and integrates over the phase. The [proof guide](../MANUSCRIPT_MAPPING.md) identifies the remaining differences from the discrete argument.
 
 ## How to read the verification records
 
-1. [`MainStatement.lean`](LinearPointwiseFull/MainStatement.lean) fixes the propositions. Its comments describe the goals when they were defined. [`MainTheorem.lean`](LinearPointwiseFull/MainTheorem.lean#L26-L34) supplies the proofs.
-2. [`FullCertificate.lean`](checks/FullCertificate.lean#L11-L20) checks both proofs against those exact propositions and runs `#print axioms`. The [output](checks/full_certificate.log) lists every axiom used transitively. Besides the registered mathematical statements, the lists contain `propext`, `Classical.choice` and `Quot.sound`.
-3. The [full report](checks/verification_status.json) dated 12 December 2026 records `complete_relative_to_published_inputs`. This means Lean checked the deductions from the [declared mathematical axioms](LinearPointwiseFull/ExternalPublished.lean). Their proofs and the correspondence of each declaration with its cited source require separate verification. The [dependency table](audit/dependency_audit_20261212.md) shows which axioms each proof uses. See also the source notes on [distal extensions and joinings](checks/DISTAL_DISJOINTNESS_SOURCE_REVIEW.md) and [nonergodic distal systems](checks/DISTAL_CLOSURE_SOURCE_REVIEW.md).
+[FullCertificate.lean](checks/FullCertificate.lean) checks the [two original statements](LinearPointwiseFull/MainStatement.lean), (1.3) and maximality. [ProofRoute.lean](checks/ProofRoute.lean) follows references in compiled proof bodies. Its [output](checks/proof_route.log) records the steps used by both final proofs. Neither proof requires the Jackson approximation theorem or Bergelson’s weak-mixing $L^2$ theorem.
 
-The [auxiliary report](checks/auxiliary_status.json) covers 228 modules, 1,992 named public declarations and 1,993 axiom checks. Its `main_theorem_claimed: false` field describes the scope of that preliminary check. The two final results are recorded separately in the full report. The source check found no `sorry`, `admit`, `sorryAx`, `native_decide` or unregistered axiom.
+The [full report](checks/verification_status.json) records `complete_relative_to_published_inputs`. The [dependency table](audit/dependency_audit_20261212.md) and [axiom lists](checks/full_certificate.log) identify the external statements used. Their proofs and the correspondence with each cited source require separate review. See the source notes on [distal extensions and joinings](checks/DISTAL_DISJOINTNESS_SOURCE_REVIEW.md) and [nonergodic distal systems](checks/DISTAL_CLOSURE_SOURCE_REVIEW.md).
+
+The [auxiliary report](checks/auxiliary_status.json) covers 240 modules, 2,085 named public declarations and 2,086 axiom checks. The source check found no `sorry`, `admit`, `sorryAx`, `native_decide` or unregistered axiom. The only logical axioms used are `propext`, `Classical.choice` and `Quot.sound`.
 
 The pointwise theorem for two commuting transformations by Floris van Doorn, Polona Durcik, Joris Roos, Lenka Slavíková and Christoph Thiele is imported with its [Lean proof](https://github.com/roos-j/lean-twocommuting/blob/2c01a4079a79bf59dd7c32906d2544c63aef011e/TwoCommuting/Theorems.lean). Its [axiom list](checks/twocommuting_axioms.log) contains only the three logical axioms above.
 

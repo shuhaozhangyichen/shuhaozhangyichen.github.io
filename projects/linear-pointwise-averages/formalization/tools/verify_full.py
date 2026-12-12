@@ -95,7 +95,12 @@ def run_step(lake: str, name: str, args: list[str]) -> dict:
     print(f"Running {name}", flush=True)
     with (CHECKS / f"{name}.log").open("w", encoding="utf-8") as log:
         proc = subprocess.run(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
-    output = (CHECKS / f"{name}.log").read_text(encoding="utf-8")
+    path = CHECKS / f"{name}.log"
+    output = path.read_text(encoding="utf-8")
+    if name in {"project_build", "auxiliary_project_build"}:
+        # Lean's "Try this" diagnostics include trailing spaces on some lines.
+        output = re.sub(r"[ \t]+(?=\n)", "", output)
+        path.write_text(output, encoding="utf-8")
     return {"name": name, "command": ["lake", *args], "exit_code": proc.returncode,
             "log": f"checks/{name}.log", "output": output}
 
@@ -139,9 +144,15 @@ def main() -> int:
         "verification_mode": "foundational" if args.foundational else "relative_to_published_inputs",
         "main_theorem_formalized": False,
         "weak_mixing_limit_formalized": False,
+        "distal_characteristic_formalized": False,
+        "proof_route_checked": False,
         "public_release_allowed_by_this_check": False,
         "reasons": [],
         "steps": [],
+    }
+    report["check_sha256"] = {
+        name: hashlib.sha256((CHECKS / name).read_bytes()).hexdigest()
+        for name in ("FullCertificate.lean", "VerifiedModules.lean", "ProofRoute.lean")
     }
     approved: set[str] = set()
     registry_path = ROOT / "EXTERNAL_INPUTS.json"
@@ -234,22 +245,41 @@ def main() -> int:
             report["steps"].append({k: v for k, v in certificate.items() if k != "output"})
             report["certificate_axioms"] = axiom_report(certificate["output"], approved)
             names = report["certificate_axioms"]["theorems"]
-            required = {"LinearPointwiseFull.mainTheorem", "LinearPointwiseFull.weakMixingLimit"}
+            required = {"LinearPointwiseFull." + n for n in (
+                "mainTheorem", "weakMixingLimit", "distalCharacteristicFactor",
+                "distalCharacteristic", "distalFactor_maximal", "DiscreteMaximal.weighted_maximal",
+                "DiscreteMaximal.signMax_isGreatest", "DiscreteSampling.selected_event_cost",
+                "DiscreteResidues.extract_positive_residue", "ResidueSquare.square_identity",
+            )}
             if certificate["exit_code"] or not required.issubset(names):
-                report["reasons"].append("The exact main theorem and/or weak-mixing limit certificate is missing.")
+                report["reasons"].append("A required exact statement or a supporting axiom check failed.")
             if report["certificate_axioms"]["unexpected_axioms"]:
                 report["reasons"].append("The main certificate depends on unapproved axioms.")
+            legacy_inputs = {"LinearPointwiseFull.Published." + n for n in (
+                "jackson_lipschitz_polynomial", "bergelson_weak_mixing_linear_L2")}
+            for name in sorted(required):
+                if set(names.get(name, [])) != set(
+                        report["verified_modules"]["theorems"].get(name, [])):
+                    report["reasons"].append(f"Inconsistent independent axiom lists for {name}.")
+                if legacy_inputs.intersection(names.get(name, [])):
+                    report["reasons"].append(f"Unexpected legacy dependency in {name}.")
+            route = run_step(lake, "proof_route", ["env", "lean", "--run", "checks/ProofRoute.lean"])
+            report["steps"].append({k: v for k, v in route.items() if k != "output"})
+            report["proof_route_checked"] = route["exit_code"] == 0
+            if route["exit_code"]:
+                report["reasons"].append("The compiled proofs failed the proof route check.")
             if not report["reasons"]:
                 published_used = report["certificate_axioms"]["published_dependencies"]
                 status = "complete_relative_to_published_inputs" if published_used else "complete_foundational"
                 report.update(status=status, main_theorem_formalized=True,
-                              weak_mixing_limit_formalized=True,
+                              weak_mixing_limit_formalized=True, distal_characteristic_formalized=True,
                               public_release_allowed_by_this_check=True)
 
     (CHECKS / "verification_status.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({k: report[k] for k in ["status", "main_theorem_formalized",
-          "weak_mixing_limit_formalized", "public_release_allowed_by_this_check", "reasons"]},
+          "weak_mixing_limit_formalized", "distal_characteristic_formalized",
+          "proof_route_checked", "public_release_allowed_by_this_check", "reasons"]},
           indent=2, ensure_ascii=False))
     return 0 if report["status"].startswith("complete_") else 2
 

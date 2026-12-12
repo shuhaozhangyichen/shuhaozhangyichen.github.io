@@ -42,13 +42,15 @@ theorem centeredTesting_of_card
         CenteredTesting μ π T sys p := by
   induction N using Nat.strong_induction_on with
   | h N ih =>
-    intro J instJ instOrder sys hcard p hinj g hg hgb hcenter F
+    intro J instJ instOrder sys hcard p hinj g hg hgb hcenter F hF
     obtain ⟨ic, hic⟩ := hcenter
     by_cases hsmall : N ≤ 1
     · have hall : ∀ i j : J, i = j := Fintype.card_le_one_iff.mp (hcard ▸ hsmall)
       letI : Subsingleton J := ⟨hall⟩
+      have hzero : Fintype.card J - 1 = 0 := by omega
+      rw [hzero] at hF
       have hbase := rankTestFamily_one_input μ π hπ T S hT hfactor
-        (sys ic).slope (p ic) F
+        (sys ic).slope (p ic) F hF
         (memLp_boundedKernelAverage μ (sys ic).kernel (g ic) (hg ic) (hgb ic))
         ((sys ic).centered_bessel (g ic) (hg ic) (hgb ic) hic)
       apply hbase.congr
@@ -81,11 +83,14 @@ theorem centeredTesting_of_card
       have hsep : ∀ j : J', (sys' j).slope ≠ (sys i₀).slope := by
         intro j hj
         exact j.property (hinj hj)
+      have hsize : Fintype.card J' = Fintype.card J - 1 := by
+        simp [J', Fintype.card_subtype_compl (fun j : J => j = i₀)]
+      rw [← hsize] at hF
       have hstep := frozen_observation_step μ π T sys' p' hπ S hT hfactor hIH
         (sys i₀).slope (p i₀) hsep (kernelAverage (sys i₀).kernel (g i₀))
         (stronglyMeasurable_kernelAverage (sys i₀).kernel (hg i₀).stronglyMeasurable).measurable
         (norm_kernelAverage_le_one (sys i₀).kernel (g i₀) (hgb i₀))
-        g' (fun j => hg j.val) (fun j y => hgb j.val y) ic' hic F
+        g' (fun j => hg j.val) (fun j y => hgb j.val y) ic' hic F hF
       apply hstep.congr
       intro m
       unfold observedAverage systemAverage
@@ -140,7 +145,8 @@ theorem repeated_observation_rank_test
     Tendsto (fun m => (∑ n ∈ integerInterval m, ∫ x, F m n x *
       ∏ j, kernelAverage (sys j).kernel (g j)
         (integerIterate T ((sys j).slope * n + p j) x) ∂μ) / (m : ℝ)) atTop (𝓝 0) := by
-  let tests : RankTestFamily μ π := ⟨F, hF, hFb, R, hRank, hR.subpolynomialGrowth⟩
+  let tests : RankTestFamily μ π := ⟨F, hF, hFb, R, hRank⟩
   exact centeredTesting_finite μ π T hπ S hT hfactor sys p hinj g hg hgb hcenter tests
+    (rankGrowth_of_subpolynomial hR.subpolynomialGrowth _)
 
 end LinearPointwiseFull.RepeatedObservation

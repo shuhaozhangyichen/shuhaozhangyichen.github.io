@@ -2,10 +2,13 @@ Running lean_version
 Running project_build
 Running verified_module_axioms
 Running full_certificate
+Running proof_route
 {
   "status": "complete_relative_to_published_inputs",
   "main_theorem_formalized": true,
   "weak_mixing_limit_formalized": true,
+  "distal_characteristic_formalized": true,
+  "proof_route_checked": true,
   "public_release_allowed_by_this_check": true,
   "reasons": []
 }

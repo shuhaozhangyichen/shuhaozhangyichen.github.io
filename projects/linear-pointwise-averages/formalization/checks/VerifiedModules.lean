@@ -1,4 +1,8 @@
-import LinearPointwiseFull
+module
+
+public import LinearPointwiseFull
+
+public section
 
 #print axioms LinearPointwiseFull.measurePreserving_integerIterate
 #print axioms LinearPointwiseFull.ae_all_integer_translates_eq
@@ -1291,6 +1295,92 @@ import LinearPointwiseFull
 #print axioms LinearPointwiseFull.CopyProductLaw.factorAverage_proper_centered_subproduct_eq_zero
 #print axioms LinearPointwiseFull.CopyProductLaw.conditional_product_of_no_goodFamily
 
+-- LinearPointwiseFull.DiscreteCube
+#print axioms LinearPointwiseFull.DiscreteMaximal.integrable_weightedMax
+#print axioms LinearPointwiseFull.DiscreteMaximal.weightedMax_convex_combination
+#print axioms LinearPointwiseFull.DiscreteMaximal.integral_weightedMax_le_signMax
+#print axioms LinearPointwiseFull.DiscreteMaximal.signMax_isGreatest
+#print axioms LinearPointwiseFull.DiscreteMaximal.measurable_signMax
+#print axioms LinearPointwiseFull.DiscreteMaximal.norm_weightedMax_le_one
+#print axioms LinearPointwiseFull.DiscreteMaximal.abs_signMax_le_one
+#print axioms LinearPointwiseFull.DiscreteMaximal.signMax_nonneg
+
+-- LinearPointwiseFull.DiscreteEnvelope
+#print axioms LinearPointwiseFull.DiscreteEnvelope.rowCount
+#print axioms LinearPointwiseFull.DiscreteEnvelope.one_le_rowCount
+#print axioms LinearPointwiseFull.DiscreteEnvelope.rowCount_neZero
+#print axioms LinearPointwiseFull.DiscreteEnvelope.rowCount_subpolynomial
+#print axioms LinearPointwiseFull.DiscreteEnvelope.rowCount_growth
+#print axioms LinearPointwiseFull.DiscreteEnvelope.envelope
+#print axioms LinearPointwiseFull.DiscreteEnvelope.envelope_nonneg
+#print axioms LinearPointwiseFull.DiscreteEnvelope.pattern_le_envelope
+#print axioms LinearPointwiseFull.DiscreteEnvelope.measurable_envelope
+#print axioms LinearPointwiseFull.DiscreteEnvelope.integrable_pattern
+#print axioms LinearPointwiseFull.DiscreteEnvelope.integrable_envelope
+#print axioms LinearPointwiseFull.DiscreteEnvelope.integral_envelope_eq
+#print axioms LinearPointwiseFull.DiscreteEnvelope.integral_system_envelope_tendsto_zero
+#print axioms LinearPointwiseFull.DiscreteEnvelope.lintegral_system_envelope_tendsto_zero
+
+-- LinearPointwiseFull.DiscreteMaximal
+#print axioms LinearPointwiseFull.DiscreteMaximal.Cell
+#print axioms LinearPointwiseFull.DiscreteMaximal.signMatrix
+#print axioms LinearPointwiseFull.DiscreteMaximal.weightedMax
+#print axioms LinearPointwiseFull.DiscreteMaximal.signMax
+#print axioms LinearPointwiseFull.DiscreteMaximal.measurable_weightedMax
+#print axioms LinearPointwiseFull.DiscreteMaximal.linearize_signMax
+#print axioms LinearPointwiseFull.DiscreteMaximal.integral_signMax_tendsto_zero
+#print axioms LinearPointwiseFull.DiscreteMaximal.ordinary
+#print axioms LinearPointwiseFull.DiscreteMaximal.weighted_maximal
+
+-- LinearPointwiseFull.DiscretePattern
+#print axioms LinearPointwiseFull.DiscretePattern.original_output_pattern_event_bound
+#print axioms LinearPointwiseFull.DiscretePattern.actual_factored_event_bound
+
+-- LinearPointwiseFull.DiscreteResidues
+#print axioms LinearPointwiseFull.DiscreteResidues.avg
+#print axioms LinearPointwiseFull.DiscreteResidues.avg_residues
+#print axioms LinearPointwiseFull.DiscreteResidues.abs_sub_avg_residues_le
+#print axioms LinearPointwiseFull.DiscreteResidues.norm_avg_le
+#print axioms LinearPointwiseFull.DiscreteResidues.measurable_avg
+#print axioms LinearPointwiseFull.DiscreteResidues.integrable_avg
+#print axioms LinearPointwiseFull.DiscreteResidues.integral_avg
+#print axioms LinearPointwiseFull.DiscreteResidues.condition_avg
+#print axioms LinearPointwiseFull.DiscreteResidues.residue_integral_error
+#print axioms LinearPointwiseFull.DiscreteResidues.IsDiscreteLimit
+#print axioms LinearPointwiseFull.DiscreteResidues.sample
+#print axioms LinearPointwiseFull.DiscreteResidues.diag
+#print axioms LinearPointwiseFull.DiscreteResidues.diag_apply
+#print axioms LinearPointwiseFull.DiscreteResidues.secondSample
+#print axioms LinearPointwiseFull.DiscreteResidues.shifted
+#print axioms LinearPointwiseFull.DiscreteResidues.row_column
+#print axioms LinearPointwiseFull.DiscreteResidues.finite_identity
+#print axioms LinearPointwiseFull.DiscreteResidues.square_identity
+#print axioms LinearPointwiseFull.DiscreteResidues.exists_positive_residue
+#print axioms LinearPointwiseFull.DiscreteResidues.weight
+#print axioms LinearPointwiseFull.DiscreteResidues.measurable_weight
+#print axioms LinearPointwiseFull.DiscreteResidues.weight_mass
+#print axioms LinearPointwiseFull.DiscreteResidues.weighted_avg
+#print axioms LinearPointwiseFull.DiscreteResidues.extract_discrete_limit
+#print axioms LinearPointwiseFull.DiscreteResidues.IsDiscreteLimit.invariant
+#print axioms LinearPointwiseFull.DiscreteResidues.iterate_diag
+#print axioms LinearPointwiseFull.DiscreteResidues.extract_positive_residue
+
+-- LinearPointwiseFull.DiscreteSampling
+#print axioms LinearPointwiseFull.DiscreteSampling.sampleMax
+#print axioms LinearPointwiseFull.DiscreteSampling.excess
+#print axioms LinearPointwiseFull.DiscreteSampling.sum_excess_le_one
+#print axioms LinearPointwiseFull.DiscreteSampling.integral_excess_le
+#print axioms LinearPointwiseFull.DiscreteSampling.sample_event_cost
+#print axioms LinearPointwiseFull.DiscreteSampling.absAverage
+#print axioms LinearPointwiseFull.DiscreteSampling.measurable_absAverage
+#print axioms LinearPointwiseFull.DiscreteSampling.absAverage_unit
+#print axioms LinearPointwiseFull.DiscreteSampling.selected_event_cost
+
+-- LinearPointwiseFull.DistalCharacteristic
+#print axioms LinearPointwiseFull.distalCharacteristic
+#print axioms LinearPointwiseFull.distalCharacteristicFactor
+#print axioms LinearPointwiseFull.distalFactor_maximal
+
 -- LinearPointwiseFull.DistalClassicalInterfaces
 #print axioms LinearPointwiseFull.DistalClassicalInterfaces.RelativeDisjointnessPrinciple
 #print axioms LinearPointwiseFull.DistalClassicalInterfaces.DistalOverFactorPrinciple
@@ -1731,6 +1821,14 @@ import LinearPointwiseFull
 #print axioms LinearPointwiseFull.PairDomination.map_pair_le_smul_prod_of_integral
 #print axioms LinearPointwiseFull.PairDomination.selectedLaw_pair_le_power_smul_prod
 
+-- LinearPointwiseFull.PaperConclusion
+#print axioms LinearPointwiseFull.PaperConclusion.condExp_factorization
+#print axioms LinearPointwiseFull.PaperConclusion.ergodic_convergence
+#print axioms LinearPointwiseFull.PaperConclusion.product_limit
+#print axioms LinearPointwiseFull.PaperConclusion.weakMixing_orbit
+#print axioms LinearPointwiseFull.PaperConclusion.convergence_of_ergodic
+#print axioms LinearPointwiseFull.PaperConclusion.weakMixing_of_standard
+
 -- LinearPointwiseFull.ParameterProductFactor
 #print axioms LinearPointwiseFull.ParameterProductFactor.factorMap
 #print axioms LinearPointwiseFull.ParameterProductFactor.measurable_factorMap
@@ -1803,6 +1901,9 @@ import LinearPointwiseFull
 #print axioms LinearPointwiseFull.RankBessel.finiteSpan_finiteDimensional
 
 -- LinearPointwiseFull.RankTestFamily
+#print axioms LinearPointwiseFull.RepeatedObservation.RankGrowth
+#print axioms LinearPointwiseFull.RepeatedObservation.rankGrowth_of_subpolynomial
+#print axioms LinearPointwiseFull.RepeatedObservation.RankGrowth.square
 #print axioms LinearPointwiseFull.RepeatedObservation.RankTestFamily
 
 -- LinearPointwiseFull.RealSpectralFamily
@@ -1923,6 +2024,19 @@ import LinearPointwiseFull
 #print axioms LinearPointwiseFull.RelativeWeakMixingDescent.centered_rectangle_condExpL2_zero
 #print axioms LinearPointwiseFull.RelativeWeakMixingDescent.squareInvariantDescent_of_preserving_relativeSquare
 #print axioms LinearPointwiseFull.RelativeWeakMixingDescent.squareInvariantDescent_of_relativeCorrelationDecay
+
+-- LinearPointwiseFull.ResidueBlocks
+#print axioms LinearPointwiseFull.ResidueBlocks.tendsto_sub_of_residues
+
+-- LinearPointwiseFull.ResiduePhase
+#print axioms LinearPointwiseFull.ResiduePhase.diag_time_one
+#print axioms LinearPointwiseFull.ResiduePhase.phase_sample
+#print axioms LinearPointwiseFull.ResiduePhase.row_column_phase
+#print axioms LinearPointwiseFull.ResiduePhase.finite_identity
+
+-- LinearPointwiseFull.ResidueSquare
+#print axioms LinearPointwiseFull.ResidueSquare.square_identity
+#print axioms LinearPointwiseFull.ResidueSquare.positive_upgraded_correlation
 
 -- LinearPointwiseFull.SelectedAllOutputs
 #print axioms LinearPointwiseFull.SelectedAllOutputs.pi_map_curry
@@ -2101,6 +2215,8 @@ import LinearPointwiseFull
 #print axioms LinearPointwiseFull.SelectedFullParameterLaws.single_pair_full_law
 
 -- LinearPointwiseFull.SelectedIntegralConvergence
+#print axioms LinearPointwiseFull.SelectedIntegralConvergence.summable_row_error
+#print axioms LinearPointwiseFull.SelectedIntegralConvergence.row_error_tendsto_zero
 #print axioms LinearPointwiseFull.SelectedIntegralConvergence.tendsto_integral_zero_of_event_estimates
 
 -- LinearPointwiseFull.SelectedObservationConvergence
@@ -2329,6 +2445,11 @@ import LinearPointwiseFull
 #print axioms LinearPointwiseFull.TensorDensity.ae_eq_zero_of_rectangle_integrals
 #print axioms LinearPointwiseFull.TensorDensity.lp_eq_zero_of_inner_rectangles
 #print axioms LinearPointwiseFull.TensorDensity.base_measurable_of_centered_rectangle_condExp_zero
+
+-- LinearPointwiseFull.WeakMixingDistal
+#print axioms LinearPointwiseFull.relativeJoining_over_point
+#print axioms LinearPointwiseFull.weakMixing_distal_observation
+#print axioms LinearPointwiseFull.weakMixing_distal_condExp
 
 -- LinearPointwiseFull.WeightedProductMixing
 #print axioms LinearPointwiseFull.WeightedProductMixing.weightedTensor

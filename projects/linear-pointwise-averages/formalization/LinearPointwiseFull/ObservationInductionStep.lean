@@ -41,7 +41,8 @@ def CenteredTesting : Prop :=
     (∀ j y, ‖g j y‖ ≤ 1) →
     (∃ i, factorAverage (sys i).mass (sys i).factor (g i)
       =ᵐ[(sys i).mass.map (sys i).factor] 0) →
-    ∀ F : RankTestFamily μ π, Tendsto (systemAverage μ π T sys p g F) atTop (𝓝 0)
+    ∀ F : RankTestFamily μ π, RankGrowth (Fintype.card J - 1) F.budget →
+      Tendsto (systemAverage μ π T sys p g F) atTop (𝓝 0)
 
 variable [LinearOrder J]
 
@@ -50,14 +51,15 @@ terms of the telescoping identity. -/
 theorem sub_mean_average_tendsto_zero
     (hIH : CenteredTesting μ π T sys p)
     (g : ∀ j, (sys j).Y → ℝ) (hg : ∀ j, Measurable (g j))
-    (hgb : ∀ j y, ‖g j y‖ ≤ 1) (F : RankTestFamily μ π) :
+    (hgb : ∀ j y, ‖g j y‖ ≤ 1) (F : RankTestFamily μ π)
+    (hF : RankGrowth (Fintype.card J - 1) F.budget) :
     Tendsto (fun m => systemAverage μ π T sys p g F m -
       systemAverage μ π T sys p (meanInputs μ π T sys g) F m) atTop (𝓝 0) := by
   have hterm (i : J) : Tendsto
       (systemAverage μ π T sys p (telescopingInputs μ π T sys g i) F) atTop (𝓝 0) :=
     hIH _ (measurable_telescopingInputs μ π T sys g hg i)
       (norm_telescopingInputs_le_one μ π T sys g hgb i)
-      ⟨i, telescopingInputs_centered μ π T sys g hg hgb i⟩ F
+      ⟨i, telescopingInputs_centered μ π T sys g hg hgb i⟩ F hF
   have hs := (tendsto_finset_sum Finset.univ (fun i hi => hterm i)).const_mul 2
   have hs0 : Tendsto (fun m => 2 * ∑ i,
       systemAverage μ π T sys p (telescopingInputs μ π T sys g i) F m) atTop (𝓝 0) := by
@@ -78,7 +80,7 @@ theorem frozen_observation_step
     (hgb : ∀ j y, ‖g j y‖ ≤ 1)
     (i₀ : J) (hcenter : factorAverage (sys i₀).mass (sys i₀).factor (g i₀)
       =ᵐ[(sys i₀).mass.map (sys i₀).factor] 0)
-    (F : RankTestFamily μ π) :
+    (F : RankTestFamily μ π) (hF : RankGrowth (Fintype.card J) F.budget) :
     Tendsto (fun m => observedAverage μ (fun j => (sys j).kernel) T b₀
       (fun j => (sys j).slope) p₀ p f₀ g (F.test m) m) atTop (𝓝 0) := by
   obtain ⟨q, hq, c, hc, hcne⟩ := exists_differencing_parameters b₀
@@ -93,6 +95,11 @@ theorem frozen_observation_step
     norm_mul_le_one (hgb j _) (hgb j _)
   let Fd : ℤ → ℤ → RankTestFamily μ π := fun l l' =>
     F.difference μ π hπ T S hT hfactor b₀ q l l'
+  have hFd (l l' : ℤ) : RankGrowth (Fintype.card J - 1) (Fd l l').budget := by
+    have hcpos : 0 < Fintype.card J := Fintype.card_pos_iff.mpr ⟨i₀⟩
+    have hF' : RankGrowth (Fintype.card J - 1 + 1) F.budget := by
+      rwa [Nat.sub_add_cancel hcpos]
+    exact hF'.square
   let D : ℤ → ℤ → ℕ → ℝ := fun l l' => systemAverage μ π T sys p (G l l') (Fd l l')
   let M : ℤ → ℤ → ℕ → ℝ := fun l l' =>
     systemAverage μ π T sys p (meanInputs μ π T sys (G l l')) (Fd l l')
@@ -114,7 +121,7 @@ theorem frozen_observation_step
     have hdiff (l l' : Fin H) : Tendsto
         (fun m => D (l.val + 1) (l'.val + 1) m - M (l.val + 1) (l'.val + 1) m)
         atTop (𝓝 0) :=
-      sub_mean_average_tendsto_zero μ π T sys p hIH (G _ _) (hG _ _) (hGb _ _) (Fd _ _)
+      sub_mean_average_tendsto_zero μ π T sys p hIH (G _ _) (hG _ _) (hGb _ _) (Fd _ _) (hFd _ _)
     have hsum := tendsto_finset_sum Finset.univ (fun l hl =>
       tendsto_finset_sum Finset.univ (fun l' hl' => hdiff l l'))
     have hmain := hsum.div_const ((H : ℝ)^2)

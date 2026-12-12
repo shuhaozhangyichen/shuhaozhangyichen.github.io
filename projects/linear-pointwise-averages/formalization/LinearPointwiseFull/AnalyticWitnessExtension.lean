@@ -148,7 +148,10 @@ theorem exists_upgradedWitness_of_newSystem
     (fun n y => L (w.selected.subsequence (D.subsequence n))
       (w.system.geometry.spatial none y))
     (fun n => (hLm _).comp (w.system.geometry.spatial_measurable none))
-    (fun n y => hLone _ _) D.mass hold D.limit w.correlation
+    (fun n y => hLone _ _)
+    (fun n => M (w.selected.subsequence (D.subsequence n)))
+    ((hMinf.comp w.selected.strictMono.tendsto_atTop).comp D.strictMono.tendsto_atTop)
+    (fun n y => hML _ _) D.mass hold D.limit w.correlation
   refine ⟨⟨A, D', w.active, Function.update w.kind b true, hupgrade.1⟩, rfl, ?_⟩
   exact hupgrade.2
 

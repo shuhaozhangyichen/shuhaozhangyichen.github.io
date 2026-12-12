@@ -1,36 +1,39 @@
 module
 
-public import LinearPointwiseFull.CenteredPointwise
-public import LinearPointwiseFull.WeakMixingIdentification
+public import LinearPointwiseFull.DistalCharacteristic
+public import LinearPointwiseFull.PaperConclusion
+public import LinearPointwiseFull.WeakMixingDistal
 
 @[expose] public section
 
 /-!
-# The two exact manuscript targets
+# The two bounded-input conclusions of Theorem 1.1
 
-These declarations have the original locked target types on an arbitrary
-measurable probability space. The proved reductions handle the empty
-family, repeated and zero slopes, complex essentially bounded inputs,
-nonergodic measures, and nonstandard measurable spaces. The separate weak
-mixing limit identification uses the registered published L2 theorem.
-
-The complete transitive dependencies, including every registered external
-published input, are checked by `checks/FullCertificate.lean`.
+Both proofs pass through Theorem 1.2, with the same distal factor chosen
+before the functions. For general convergence apply Donoso–Sun on the
+factor. For weak mixing the conditional expectations are constant. The
+separate norm-limit proof in WeakMixingIdentification is unnecessary here.
 -/
 
 namespace LinearPointwiseFull
 
+open PaperConclusion
+
 variable {X : Type*} [MeasurableSpace X]
 
-/-- Full all-integer-length pointwise convergence for the exact target. -/
+/-- Convergence for arbitrary integer coefficients on any probability space. -/
 theorem mainTheorem : FullPointwiseStatement X := by
-  apply CenteredPointwiseReduction.fullPointwiseStatement_of_standard_centered
-  intro Y _ _ _ ν _ R hR F d a hd ha ha0
-  exact CenteredPointwise.centeredUnitZero ν R hR F hd a ha ha0
+  apply convergence_of_ergodic
+  intro Y _ _ _ ν _ R hR d hd a ha ha0 f hf
+  obtain ⟨F, hF⟩ := distalCharacteristicFactor ν R hR
+  exact ergodic_convergence ν R hR F hd a ha ha0 f hf (hF d hd a ha ha0 f hf)
 
-/-- The actual pointwise limit is the product of integrals in a weakly
-mixing system with distinct nonzero signed slopes. -/
-theorem weakMixingLimit : WeakMixingLimitStatement X :=
-  WeakMixingIdentification.weakMixingLimit_of_fullPointwise mainTheorem
+/-- Formula (1.2) via (1.3) and the triviality of the distal factor. -/
+theorem weakMixingLimit : WeakMixingLimitStatement X := by
+  apply weakMixing_of_standard
+  intro Y _ _ _ ν _ R hR hw d hd a ha ha0 f hf
+  obtain ⟨F, hF⟩ := distalCharacteristicFactor ν R hR
+  exact product_limit ν R hR F a f (hF d hd a ha ha0 f hf)
+    (fun j => weakMixing_distal_condExp ν R hR hw F (f j) (hf j))
 
 end LinearPointwiseFull

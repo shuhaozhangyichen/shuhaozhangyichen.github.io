@@ -2,6 +2,7 @@ module
 
 public import LinearPointwiseFull.SelectedWitnessCentering
 public import LinearPointwiseFull.ParameterProductTests
+public import LinearPointwiseFull.ResidueSquare
 
 @[expose] public section
 
@@ -104,6 +105,7 @@ theorem hasCenteredCorrelation_upgrade
     (hb : b ∈ active) (hkind : kind b = false) (hcard : 1 < active.card)
     (hminimal : ∀ s c, HasCenteredCorrelation G ρ s c → active.card ≤ s.card)
     (L : ℕ → Y → ℝ≥0) (hLm : ∀ n, Measurable (L n)) (hLone : ∀ n y, 1 ≤ L n y)
+    (K : ℕ → ℝ) (hK : Tendsto K atTop atTop) (hmin : ∀ n y, K n ≤ (L n y : ℝ))
     (σ : Measure (J → J → Y))
     (hρlimit : IsSlotLimit
       (fun n => selectedMeasure volume G.mass (lengthWeight (L n))
@@ -134,8 +136,8 @@ theorem hasCenteredCorrelation_upgrade
     measurable_chosenTest G.spatial G.spatial_measurable kind f hf F hF
   have hHb : ∀ j y, ‖H j y‖ ≤ 1 :=
     norm_chosenTest_le_one G.spatial kind f hfb F hFb
-  have hpositive := positive_upgraded_correlation G.mass G.flow a b (ha b) ρ hmarg hinv
-    L hLm hLone σ hρlimit hσlimit active hb G.parameter G.parameter_measurable
+  have hpositive := ResidueSquare.positive_upgraded_correlation G.mass G.flow a b (ha b) ρ hmarg hinv
+    L hLm hLone K hK hmin σ hρlimit hσlimit active hb G.parameter G.parameter_measurable
     φ hφ hφb H hH hHb hcorr
   constructor
   · refine ⟨⟨b, hb⟩, upgradedParameter b φ, f, outputTest active b kind f F,
@@ -166,6 +168,7 @@ theorem hasCenteredCorrelation_upgrade_of_correlation
     (hb : b ∈ active) (hkind : kind b = false) (hcard : 1 < active.card)
     (hminimal : ∀ s c, HasCenteredCorrelation G ρ s c → active.card ≤ s.card)
     (L : ℕ → Y → ℝ≥0) (hLm : ∀ n, Measurable (L n)) (hLone : ∀ n y, 1 ≤ L n y)
+    (K : ℕ → ℝ) (hK : Tendsto K atTop atTop) (hmin : ∀ n y, K n ≤ (L n y : ℝ))
     (σ : Measure (J → J → Y))
     (hρlimit : IsSlotLimit
       (fun n => selectedMeasure volume G.mass (lengthWeight (L n))
@@ -196,7 +199,7 @@ theorem hasCenteredCorrelation_upgrade_of_correlation
       (measurable_parameterArray G.parameter G.parameter_measurable)
       Q hQ hQb Φ hΦ hΦb hne
   exact hasCenteredCorrelation_upgrade G a ha b ρ hmarg hinv active kind hLaw hnew
-    hb hkind hcard hminimal L hLm hLone σ hρlimit hσlimit
+    hb hkind hcard hminimal L hLm hLone K hK hmin σ hρlimit hσlimit
     φ hφ hφb f hf hfb F hF hFb hcenter hnonzero
 
 end ActualGeometry

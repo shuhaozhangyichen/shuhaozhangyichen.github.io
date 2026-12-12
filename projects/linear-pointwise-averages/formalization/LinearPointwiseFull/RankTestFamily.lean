@@ -2,7 +2,7 @@ module
 
 public import LinearPointwiseFull.ObservationSystem
 
-/-! Bounded testing families of actual subpolynomial conditional L² rank. -/
+/-! Bounded tests of finite conditional rank and the depth-dependent growth condition of Section 4. -/
 
 @[expose] public section
 
@@ -19,6 +19,23 @@ namespace LinearPointwiseFull.RepeatedObservation
 variable {X Z : Type*} [MeasurableSpace X] [MeasurableSpace Z]
   [StandardBorelSpace X] [Nonempty X]
 
+/-- With s other observations, s successive differences square the row
+budget s times. Only the final budget has to be sublinear. -/
+def RankGrowth (s : ℕ) (R : ℕ → ℕ) : Prop :=
+  Tendsto (fun m => (R m : ℝ) ^ (2 ^ s : ℕ) / (m : ℝ)) atTop (𝓝 0)
+
+theorem rankGrowth_of_subpolynomial {R : ℕ → ℕ} (hR : SubpolynomialGrowth R) (s : ℕ) :
+    RankGrowth s R := by
+  have hp : SubpolynomialGrowth (fun m => R m ^ (2 ^ s : ℕ)) := by
+    induction s with
+    | zero => simpa using hR
+    | succ s ih => simpa only [pow_succ 2 s, pow_mul, pow_two] using ih.mul ih
+  simpa only [RankGrowth, Nat.cast_pow] using hp.sublinear
+
+theorem RankGrowth.square {R : ℕ → ℕ} {s : ℕ} (h : RankGrowth (s + 1) R) :
+    RankGrowth s (fun m => R m ^ 2) := by
+  simpa only [RankGrowth, pow_succ' 2 s, pow_mul, Nat.cast_pow] using h
+
 structure RankTestFamily (μ : Measure X) [IsProbabilityMeasure μ] (π : X → Z) where
   test : ℕ → ℤ → X → ℝ
   measurable : ∀ m n, Measurable (test m n)
@@ -26,7 +43,6 @@ structure RankTestFamily (μ : Measure X) [IsProbabilityMeasure μ] (π : X → 
   budget : ℕ → ℕ
   rank_le : ∀ m, ∀ᵐ z ∂μ.map π,
     conditionalTestRank μ π (integerInterval m) (test m) (measurable m) (bounded m) z ≤ budget m
-  growth : SubpolynomialGrowth budget
 
 variable (μ : Measure X) [IsProbabilityMeasure μ] (π : X → Z)
 
@@ -44,15 +60,12 @@ noncomputable def RankTestFamily.difference [StandardBorelSpace Z] [Nonempty Z]
   budget m := F.budget m ^ 2
   rank_le m := conditionalTestRank_differencedTest_le μ π hπ T S hT hfactor
     m (F.test m) (F.measurable m) (F.bounded m) (F.budget m) (F.rank_le m) b₀ q l l'
-  growth := by
-    simpa only [pow_two] using F.growth.mul F.growth
 
-/-- The previously proved one-input estimate extends to the exact rank
-profiles used recursively; their subpolynomial bound implies sublinearity. -/
+/-- At depth zero only sublinearity of the current rank is needed. -/
 theorem rankTestFamily_one_input
     (hπ : Measurable π) (T : X ≃ᵐ X) (S : Z ≃ᵐ Z)
     (hT : MeasurePreserving T μ μ) (hfactor : Function.Semiconj π T S)
-    (a p : ℤ) (F : RankTestFamily μ π)
+    (a p : ℤ) (F : RankTestFamily μ π) (hF : RankGrowth 0 F.budget)
     {u : X → ℝ} (hu : MemLp u 2 μ) (hclosure : hu.toLp u ∈ besselClosure μ π T a) :
     Tendsto (fun m => (∑ n ∈ integerInterval m,
       ∫ x, F.test m n x * u (integerIterate T (a * n + p) x) ∂μ) / (m : ℝ))
@@ -65,7 +78,7 @@ theorem rankTestFamily_one_input
     rw [Lp.toLp_compMeasurePreserving] at h
     exact h
   have h := besselClosure_pairingAverage_tendsto_zero μ π hπ T a hT
-    F.test F.measurable F.bounded F.budget F.rank_le F.growth.sublinear hpLp hshift
+    F.test F.measurable F.bounded F.budget F.rank_le (by simpa [RankGrowth] using hF) hpLp hshift
   apply h.congr
   intro m
   unfold pairingAverage

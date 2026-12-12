@@ -5,7 +5,6 @@
  LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base,
  LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor,
  LinearPointwiseFull.Published.host_assani_singular_joining,
- LinearPointwiseFull.Published.jackson_lipschitz_polynomial,
  LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2,
  LinearPointwiseFull.Published.kklr_distal_binary_joining,
  LinearPointwiseFull.Published.kklr_distal_finite_joining,
@@ -16,16 +15,46 @@
 'LinearPointwiseFull.weakMixingLimit' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- LinearPointwiseFull.Published.bergelson_weak_mixing_linear_L2,
- LinearPointwiseFull.Published.donoso_sun_distal_pointwise,
  LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base,
  LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor,
  LinearPointwiseFull.Published.host_assani_singular_joining,
- LinearPointwiseFull.Published.jackson_lipschitz_polynomial,
  LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2,
  LinearPointwiseFull.Published.kklr_distal_binary_joining,
  LinearPointwiseFull.Published.kklr_distal_finite_joining,
  LinearPointwiseFull.Published.kklr_distal_joining_observations,
  LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination,
- LinearPointwiseFull.Published.philipp_cyclic_koopman_representation,
- LinearPointwiseFull.Published.varadarajan_ergodic_decomposition]
+ LinearPointwiseFull.Published.philipp_cyclic_koopman_representation]
+'LinearPointwiseFull.distalCharacteristicFactor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base,
+ LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor,
+ LinearPointwiseFull.Published.host_assani_singular_joining,
+ LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2,
+ LinearPointwiseFull.Published.kklr_distal_binary_joining,
+ LinearPointwiseFull.Published.kklr_distal_finite_joining,
+ LinearPointwiseFull.Published.kklr_distal_joining_observations,
+ LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination,
+ LinearPointwiseFull.Published.philipp_cyclic_koopman_representation]
+'LinearPointwiseFull.distalCharacteristic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base,
+ LinearPointwiseFull.Published.host_assani_singular_joining,
+ LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2,
+ LinearPointwiseFull.Published.kklr_distal_binary_joining,
+ LinearPointwiseFull.Published.kklr_distal_finite_joining,
+ LinearPointwiseFull.Published.kklr_distal_joining_observations,
+ LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination,
+ LinearPointwiseFull.Published.philipp_cyclic_koopman_representation]
+'LinearPointwiseFull.distalFactor_maximal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base]
+'LinearPointwiseFull.DiscreteMaximal.weighted_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteMaximal.signMax_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteSampling.selected_event_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.extract_positive_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.ResidueSquare.square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]

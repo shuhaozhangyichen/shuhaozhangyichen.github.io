@@ -1,7 +1,7 @@
 module
 
 public import LinearPointwiseFull.SelectedIntegralConvergence
-public import LinearPointwiseFull.OutputPatternEstimate
+public import LinearPointwiseFull.DiscretePattern
 
 @[expose] public section
 
@@ -10,7 +10,7 @@ open scoped ENNReal BigOperators Topology
 
 namespace LinearPointwiseFull.SelectedObservationConvergence
 
-open AdmissibleGeometry RepeatedObservation SelectedExtension FiniteProjectionEnvelope
+open AdmissibleGeometry RepeatedObservation SelectedExtension DiscreteEnvelope
 open SelectedSampling SelectedBlocks OutputEventEstimate
 
 variable {X Z Y B ι C J Ω : Type*} [MeasurableSpace X] [MeasurableSpace Z]
@@ -69,7 +69,7 @@ theorem tendsto_integral_zero_of_factored_observations
   have hm : 0 < dyadicBlockLength (c a.1) h (a.2 + l) :=
     lt_of_lt_of_le Nat.zero_lt_one
       (hl.trans (dyadicBlockLength_lower (c a.1) h (hc a.1) hh a.2 l))
-  exact OutputPatternEstimate.actual_factored_event_bound μ π T G hπ laws i
+  exact DiscretePattern.actual_factored_event_bound μ π T G hπ laws i
     (E l a) (hE l a) hm u hum hub (pick l a) (v l a) (hv l a) (hvb l a)
     (f l) (halgebra l a)
 

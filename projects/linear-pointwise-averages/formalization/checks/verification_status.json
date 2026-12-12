@@ -1,9 +1,11 @@
 {
-  "checked_at_utc": "2026-12-12T04:10:35.084097+00:00",
+  "checked_at_utc": "2026-12-12T06:42:01.926652+00:00",
   "status": "complete_relative_to_published_inputs",
   "verification_mode": "relative_to_published_inputs",
   "main_theorem_formalized": true,
   "weak_mixing_limit_formalized": true,
+  "distal_characteristic_formalized": true,
+  "proof_route_checked": true,
   "public_release_allowed_by_this_check": true,
   "reasons": [],
   "steps": [
@@ -88,6 +90,13 @@
         "LinearPointwiseFull.CyclicSpectral",
         "LinearPointwiseFull.DifferencedRank",
         "LinearPointwiseFull.DifferencingSlopes",
+        "LinearPointwiseFull.DiscreteCube",
+        "LinearPointwiseFull.DiscreteEnvelope",
+        "LinearPointwiseFull.DiscreteMaximal",
+        "LinearPointwiseFull.DiscretePattern",
+        "LinearPointwiseFull.DiscreteResidues",
+        "LinearPointwiseFull.DiscreteSampling",
+        "LinearPointwiseFull.DistalCharacteristic",
         "LinearPointwiseFull.DistalClassicalInterfaces",
         "LinearPointwiseFull.DistalElementary",
         "LinearPointwiseFull.DistalFlowPowers",
@@ -153,6 +162,7 @@
         "LinearPointwiseFull.OutputEventEstimate",
         "LinearPointwiseFull.OutputPatternEstimate",
         "LinearPointwiseFull.PairDomination",
+        "LinearPointwiseFull.PaperConclusion",
         "LinearPointwiseFull.ParameterProductFactor",
         "LinearPointwiseFull.ParameterProductTests",
         "LinearPointwiseFull.ParameterizedEventEstimate",
@@ -190,6 +200,9 @@
         "LinearPointwiseFull.RelativeSquareWeakMixing",
         "LinearPointwiseFull.RelativeWeakMixingDescent",
         "LinearPointwiseFull.RepeatedObservationRank",
+        "LinearPointwiseFull.ResidueBlocks",
+        "LinearPointwiseFull.ResiduePhase",
+        "LinearPointwiseFull.ResidueSquare",
         "LinearPointwiseFull.SelectedAllOutputs",
         "LinearPointwiseFull.SelectedBlockIntegration",
         "LinearPointwiseFull.SelectedBlocks",
@@ -248,6 +261,7 @@
         "LinearPointwiseFull.SuspensionWitness",
         "LinearPointwiseFull.TensorDensity",
         "LinearPointwiseFull.TimeShiftAveraging",
+        "LinearPointwiseFull.WeakMixingDistal",
         "LinearPointwiseFull.WeakMixingIdentification",
         "LinearPointwiseFull.WeightedProductMixing",
         "LinearPointwiseFull.WitnessOutputReindex",
@@ -277,8 +291,25 @@
       ],
       "exit_code": 0,
       "log": "checks/full_certificate.log"
+    },
+    {
+      "name": "proof_route",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--run",
+        "checks/ProofRoute.lean"
+      ],
+      "exit_code": 0,
+      "log": "checks/proof_route.log"
     }
   ],
+  "check_sha256": {
+    "FullCertificate.lean": "79b522d9e4899cddf769f6c4538a24c7c8d1d5e97eb4789375cafff8eb9a993a",
+    "VerifiedModules.lean": "65094f192ad6dd003afc1ea9b38f70ba57bccdcce1fef71752f539c750d4fcc4",
+    "ProofRoute.lean": "08f4dbcd24c06eedd1afc5f711034bbd5855c9e81aec09d1d9813fc68a43dc57"
+  },
   "registered_published_inputs": {
     "LinearPointwiseFull.Published.host_assani_singular_joining": {
       "id": "HA2000",
@@ -383,13 +414,13 @@
     "LinearPointwiseFull/AnalyticWitnessContradiction.lean": "c5fc3fcb45bd8f26e564c2bd350a37fed94fcd21b494a3a640a77cba2be15abe",
     "LinearPointwiseFull/AnalyticWitnessDistal.lean": "f26d2bc554769bdabaf061f5a77c2a3e1b3abe1909c3cdd96bdefc9290f0f14d",
     "LinearPointwiseFull/AnalyticWitnessElimination.lean": "fed629627f71260bae04467942c060d7405fbc4984687d0e8ab57a63e221b5d7",
-    "LinearPointwiseFull/AnalyticWitnessExtension.lean": "7fe688ce871cea220b351178506f2915140bb46fbcc026f29fa9f4a6bc744c85",
+    "LinearPointwiseFull/AnalyticWitnessExtension.lean": "b783c7c29538f49c643a886867182e9be9e6cfa0ac00036497c601ebc35783bc",
     "LinearPointwiseFull/AnalyticWitnessLaws.lean": "ce037bb8498b8b0553509cbaf3e53f88fda08bc2cb299ce69265c91a0b77c8af",
     "LinearPointwiseFull/AverageAlgebra.lean": "e64cb87676d3f7d0698a952c2e8ee4096684a318c70ab8adde5be5da2aaec638",
     "LinearPointwiseFull/BaseCoordinateBoxDensity.lean": "9746854d9c083f8ee41d88cc08c8e3da5aad710629d1f20559a721f47ca45bca",
     "LinearPointwiseFull/BesselComponents.lean": "fb5310f0132c4a07f09af0c4cd4e1a26eb34faaf05056443b8dc2bb2a785559b",
     "LinearPointwiseFull/BilinearInput.lean": "3205b871a635fdd2b0c6d69ceb131da54a4c758eae47f8b2a021a4e99577ff21",
-    "LinearPointwiseFull/BoundedRankNormalization.lean": "efce64d72ffe2b65a5bc065f9e63ef8e0f2a94112546d6fb278da24e5962c5a6",
+    "LinearPointwiseFull/BoundedRankNormalization.lean": "4e4d00d0b4b06dc932b10d949f8553312a82b881cd36720882f9d302db7076bc",
     "LinearPointwiseFull/BoundedRepresentatives.lean": "d564aa796af17906cb28c007af76bdbb8232032a8199deef1c5f25575dbf0d0c",
     "LinearPointwiseFull/CanonicalSpatialCentering.lean": "b71cc6b75c2072dc0809b8db1d93a48c2c90812fa93e321c56bb36ca82c8be15",
     "LinearPointwiseFull/CenteredKernelInputs.lean": "40595d6094719577bacc01d9c22ae592321999454ba36aba107f816a77fa20d3",
@@ -438,6 +469,13 @@
     "LinearPointwiseFull/CyclicSpectral.lean": "743ab50180e43dfc1c54e2222c94a65886749d03468a54a4988e3873e12c0105",
     "LinearPointwiseFull/DifferencedRank.lean": "84d70a43076e8e188ed3c695725c090506184288cd36cc658d9024dd2e18f2b9",
     "LinearPointwiseFull/DifferencingSlopes.lean": "b95d6e46e2f6dddbaffcdea21d2f1f4ff92bd9ea0515c7b52d539eb4ccac7773",
+    "LinearPointwiseFull/DiscreteCube.lean": "36be5ea61c93299bbe8fad4eb995dcbf8e05cf95eddd4b06f7af1dfbb09c315a",
+    "LinearPointwiseFull/DiscreteEnvelope.lean": "8d5f352d433b02ca283d26300d986248faaef27de64c149f438eddfcd9b2726a",
+    "LinearPointwiseFull/DiscreteMaximal.lean": "551ab31c79df1663475778398a50399f5e3327472bcfd0cdc1fc9ab5e9fa800a",
+    "LinearPointwiseFull/DiscretePattern.lean": "18d3d6971a284554786c4a3ba0991fab4c9240165846f4a0e3b333b01e8b40ef",
+    "LinearPointwiseFull/DiscreteResidues.lean": "3a47352f2f6d12402f80ac7fdcbebb0753b06805c7d0fd594364240c134e7908",
+    "LinearPointwiseFull/DiscreteSampling.lean": "732ec814000835e420b84fa247e7f8ed990f4976bb25f3c18e8d1f0c7887d074",
+    "LinearPointwiseFull/DistalCharacteristic.lean": "66537400335c118eaed06ccb4de23d3a1bd27b43e5d251e9fce4232cf2fa0852",
     "LinearPointwiseFull/DistalClassicalInterfaces.lean": "39aa723a1d34b7e694dacf13e4313f7aaefc14c68c48fb4280aea0a21c0e8245",
     "LinearPointwiseFull/DistalElementary.lean": "c6dba9d8896661bec89e70102e66f0d2bff3e0783b8a7d5a9fff1ced4fcc9e99",
     "LinearPointwiseFull/DistalFlowPowers.lean": "866640ae8cff44fd49bd912ef64f22111f984f9072a0f9e716a745c4a947310c",
@@ -488,14 +526,14 @@
     "LinearPointwiseFull/KernelSquare.lean": "2e03ed2a1a703e4e4590cc6e77f56a0880df082d455bb506e78c5b62765f38c9",
     "LinearPointwiseFull/LowRankProjection.lean": "92bba481724ab61e35e2922e1a10f4deabf3120d328aa3407eff6dd842fc7cfc",
     "LinearPointwiseFull/MainStatement.lean": "9e624c4ac0eb937e1a4377a2311aa5a36068d75123b621a89c3c61d9a767d06b",
-    "LinearPointwiseFull/MainTheorem.lean": "600dcbbda8d32b24fd71c86ea06d88ee885c797326f740dc330cf07e92c506be",
+    "LinearPointwiseFull/MainTheorem.lean": "95cf02c688fefaa2955cb6be986855361bc3a745f4e27fa827e9e7a9c358ed1a",
     "LinearPointwiseFull/MeasurableSpectralProjection.lean": "e4c91daf1148700badc3fe15085e666a7626f0d7dc61232573abe30588fddd2e",
     "LinearPointwiseFull/MixingCorrelationAverage.lean": "b8734580d3ff020df7ec8f74734ef7da2de9ddc50a6708c60c445d78ef303253",
     "LinearPointwiseFull/NonconvergenceGrid.lean": "b04773e8c1938d8feb5a282007be3c0aa714185f4cf335835bbce29dc38ff29c",
     "LinearPointwiseFull/NonconvergenceIntegral.lean": "5e1bdf4e43a7e6750a283a480f63dee29c5e6516199b24ed8e75d61a23def717",
     "LinearPointwiseFull/NonconvergenceWitness.lean": "b5998649ccd733a08724065b263a90fdedcc4f0d51195cd891cdaa1938a684b1",
     "LinearPointwiseFull/ObservationAverages.lean": "f36559863dba4e0b3f9bd7f86cc0f1c18d6dd17b2c4f8d97f70db26ff6d49dc5",
-    "LinearPointwiseFull/ObservationInductionStep.lean": "d4bf9d082c75c614eaa043dec8b66d8283e0257a82b12872c5296dbfc13e3523",
+    "LinearPointwiseFull/ObservationInductionStep.lean": "4104467bfbe5001f5d5451bb6c10bda1c9eb630e058d23e0e0240b540142a477",
     "LinearPointwiseFull/ObservationSystem.lean": "42c9b4812ea6c9a53f4d710df6d9e9d49ecb8b809644fcb4f2dfe0e4491a8487",
     "LinearPointwiseFull/OrbitFactor.lean": "3e1c5541f068f91a50c5ea76e38e6a645d16d561ca9e61563e2af13a1a550197",
     "LinearPointwiseFull/OriginalOutputSampling.lean": "e0e1bebe7da881274aced4f30a388e9a85c7ca72b3deadc30d1ac1f5c25e4ad7",
@@ -503,6 +541,7 @@
     "LinearPointwiseFull/OutputEventEstimate.lean": "e7d07ff67bc59f1ffe4b66ef50746910cdb3799e93e2f012f2c69a4c6f953536",
     "LinearPointwiseFull/OutputPatternEstimate.lean": "08048d3f88b8f889ab080b98624db46dc17f90d1beafe4a8aaa99566059dfaf5",
     "LinearPointwiseFull/PairDomination.lean": "3fcc2e162e2e3a2b13fdda869d76cdff928383562d5d2b9880dc01bdfa04148c",
+    "LinearPointwiseFull/PaperConclusion.lean": "ab00acb7c6b5b035a3eb10f90c680035a2343b55ea6dd9c526e14f52c13a6ea4",
     "LinearPointwiseFull/ParameterProductFactor.lean": "178109b414470163ce980d3a581d47abc4f509673a66fb193fbc949d142b4e77",
     "LinearPointwiseFull/ParameterProductTests.lean": "c649e7e6d94242e2c852e451466ee25422e601d550e69634a6e60135bc36b7b4",
     "LinearPointwiseFull/ParameterizedEventEstimate.lean": "ec017a35d0259fec3d851c0e078919c6c93f5d622b749b29a48235465d8e437b",
@@ -520,7 +559,7 @@
     "LinearPointwiseFull/RadonNikodymTruncation.lean": "a49c30da11bd4994af614bc2b23fa8c16d72475ac6f243426be5d66dbd6839e0",
     "LinearPointwiseFull/RankBessel.lean": "ce51a928d8da99f81b0b6212e4618c3b29c39fd600ac99b901d04c77137053bb",
     "LinearPointwiseFull/RankDifferencing.lean": "6be1a5ef3a9cf1de543c097eeb1faeab8c053659391e594d5232a4d7fe4330e3",
-    "LinearPointwiseFull/RankTestFamily.lean": "9f03cdc828d1689196beabf329315e9b52a6d35db4981092b0329146c7f495a6",
+    "LinearPointwiseFull/RankTestFamily.lean": "ac4b8153ae734676a9d2a2525f63e844da3319f60905067799102eccc96e9104",
     "LinearPointwiseFull/RealPartBessel.lean": "21ee1d1bdb998ca17c2fc8d97604e13dde8c514b7f1cdf902aae47d979ac8300",
     "LinearPointwiseFull/RealReduction.lean": "d26732f1ea117b556ff110acc7d62b3e6dd8bb33215a42216eb16187d70675cc",
     "LinearPointwiseFull/RealSpectralFamily.lean": "3c18326485ce71b38bafa9acf0f9eb508ea855edeb7d038776d7238ef9e2b567",
@@ -539,7 +578,10 @@
     "LinearPointwiseFull/RelativeSquareMarginals.lean": "1f05b37ca57e9f6956d0ad124dd075783b5cb6c5e7a8869cd32e7f15bf69db1f",
     "LinearPointwiseFull/RelativeSquareWeakMixing.lean": "cf71db0b83f4e226701eaa1122c856e34a5c82a62c104016cb5416fb7426ad40",
     "LinearPointwiseFull/RelativeWeakMixingDescent.lean": "56cd7f25722daaefb2a1a2ac7b8298624ee7c48094c42f2bdb3fbfdb553d2866",
-    "LinearPointwiseFull/RepeatedObservationRank.lean": "28bfe708d2ad8738a247da147d9edec993c76dd385cf36af53f2a9158b6ba4c5",
+    "LinearPointwiseFull/RepeatedObservationRank.lean": "67bf524f9dd1386f935d28f29cac631c046eec6be23a0daf132def0868d10ef5",
+    "LinearPointwiseFull/ResidueBlocks.lean": "b4d3eb0266ab9acf8be18125f5f879142b6e564b036c7984778b33cbf9a7f6f4",
+    "LinearPointwiseFull/ResiduePhase.lean": "c38110d8ea1d64d24e29dc63b141271b843d2ebe2cbcbab4043938c18531329d",
+    "LinearPointwiseFull/ResidueSquare.lean": "308fce561b76669dc80f2c4169c3db3aba1568f707cdde61fd6a9574ee0b5c9a",
     "LinearPointwiseFull/SelectedAllOutputs.lean": "96c4c7f1fc59f4116d7583b0a518fed5045618e460ee736efec4d3f20097d33e",
     "LinearPointwiseFull/SelectedBlockIntegration.lean": "32e1676479028519034075d749a112f221b756fbd58f032a70080bb8baca730c",
     "LinearPointwiseFull/SelectedBlocks.lean": "538b40db4ea68c1b6c03a5b0a50ad417f081f65f96c632cb51895a1b37d3b03a",
@@ -563,12 +605,12 @@
     "LinearPointwiseFull/SelectedFlowBlocks.lean": "d9580d7ae7081233540456b623f19e9ba5cd6c978700460c1008e30fc6644400",
     "LinearPointwiseFull/SelectedFlowConvergence.lean": "e85f22542be1b678558ccc08e7705dc9934b6a79026b22c29db3850555e6dedf",
     "LinearPointwiseFull/SelectedFullParameterLaws.lean": "f549948b22e4f8e40ef15c4318953502da78d56c18f4ce560936f61ce9c38949",
-    "LinearPointwiseFull/SelectedIntegralConvergence.lean": "3868d8bd559cd7d6518259384266a7451e3b3453f42c645af1f322f465019a20",
+    "LinearPointwiseFull/SelectedIntegralConvergence.lean": "bdd288e14983edcf48ad79eb22175cbe93f92ae860471946593c24d40569c3f8",
     "LinearPointwiseFull/SelectedLaw.lean": "88183a1ddb2958c83cf2bc5aaf826f2156c00e6bb60e1d81d5d891668559ea36",
     "LinearPointwiseFull/SelectedLength.lean": "0ef5e7db501d23356ad0ff382cbcc9c97eafb43e4fd212f4e3db0ec2bfbed765",
     "LinearPointwiseFull/SelectedMarginals.lean": "70e6c165adce7b98f1ae3d0f161661cd18109619fab66a24ad51fa71c8cbd3f8",
     "LinearPointwiseFull/SelectedMeasures.lean": "507cfb1f666ee45e5ac08bbff0317eef3536cf713343326fb44d8fd189dfe895",
-    "LinearPointwiseFull/SelectedObservationConvergence.lean": "d530846ed418bc1f8903d101bd8525ee71698f8df035ca86c533e93b6e349ec6",
+    "LinearPointwiseFull/SelectedObservationConvergence.lean": "09dd9f0710e7075699f08e57724e4a2ea8d80caa8ab69f30a79d3ac63b19795c",
     "LinearPointwiseFull/SelectedOriginalCoordinateLaws.lean": "adada65e932971003f597b26c4b6cdc5989dc8c8ecdf7c13e77ae73e290709e0",
     "LinearPointwiseFull/SelectedOutputCentering.lean": "8297845fc2dc1ab25e240cb8db47ba2d68ec80b764194642aac63429eeb596c0",
     "LinearPointwiseFull/SelectedParameterLift.lean": "eba7416d5af9d0053c41878e0070524ee0205076d2641eac300034466c2fd0db",
@@ -581,7 +623,7 @@
     "LinearPointwiseFull/SelectedWitnessCentering.lean": "4977ee2258ed23bf5c5c2bcb8e68b1dc2d2e198b95874178062df3f32b6f8655",
     "LinearPointwiseFull/SelectedWitnessCoordinates.lean": "51f26269b097bf8c26eafc4b46bfc3caa2483201054dda3ce22cae97509f4178",
     "LinearPointwiseFull/SelectedWitnessTests.lean": "720bd6edd5dcb20983e1c228ff49f434bb1aa174ecc61d40309008b0dd97c564",
-    "LinearPointwiseFull/SelectedWitnessUpgrade.lean": "0f691fd503e733dc4f0e1f7c345d73a744e9d6eb05d4855626bf00529d04717f",
+    "LinearPointwiseFull/SelectedWitnessUpgrade.lean": "656dfe478569a5b84747f8891f4b58e3d66d5a8556966505fa15db8f0625baf8",
     "LinearPointwiseFull/SharedObservation.lean": "155f0b35268262accb08055d30b911b3f0887a5cd08e3d2918daa2fc17fba0c6",
     "LinearPointwiseFull/SignedPowers.lean": "66fb9db09c26794f9b98af9079e47f54f88dfa17199346f3713fee998242656c",
     "LinearPointwiseFull/SmallMarginalLaw.lean": "18418b2983e9e195fe14b9fac22aea0a9fc31277c341efa600f58a44cd327393",
@@ -598,10 +640,11 @@
     "LinearPointwiseFull/SuspensionWitness.lean": "e1879454d5f375a002e55767dc68a340cc10d7d5447985f25548f76ab5e83234",
     "LinearPointwiseFull/TensorDensity.lean": "77df68d42bf4ab140b28dc9bbe357b6ecd55c69a477f427563e75c3b9ea92b0a",
     "LinearPointwiseFull/TimeShiftAveraging.lean": "936550544a90c3f0b5fc87a94ec108eeb13efff68a037bba52a368be71f1529b",
+    "LinearPointwiseFull/WeakMixingDistal.lean": "4f61bfa7702a7eed38e5d67aec87a5c36325d20808e7e2be95022f8cc2bc5613",
     "LinearPointwiseFull/WeakMixingIdentification.lean": "8deb92702cbb718e4ae1c975677ce2d350d03be19e0e7939dfbe3cad09658a4a",
     "LinearPointwiseFull/WeightedProductMixing.lean": "49dc437508f7536fb0d23400668f499a93f52e39aa986d39d16f2d425a839872",
     "LinearPointwiseFull/WitnessOutputReindex.lean": "0e25dc19ce23cc5ddb2d5b460fbf5a492821b2d720f3285314c628f110b67a3d",
-    "LinearPointwiseFull.lean": "4d8fcacd479075576d79d27994942fac833519d98ecafb995b4df669a00bd82a"
+    "LinearPointwiseFull.lean": "fcf1bb8975bad0fdae6e313b70393a9d50c24bf856c5faa2e691987b9832e2f9"
   },
   "verified_modules": {
     "theorems": {
@@ -5330,7 +5373,6 @@
         "Quot.sound",
         "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.kklr_distal_finite_joining",
         "LinearPointwiseFull.Published.kklr_distal_joining_observations",
         "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
@@ -5399,7 +5441,6 @@
         "Quot.sound",
         "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.kklr_distal_finite_joining",
         "LinearPointwiseFull.Published.kklr_distal_joining_observations",
         "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
@@ -5621,7 +5662,6 @@
         "Quot.sound",
         "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2",
         "LinearPointwiseFull.Published.kklr_distal_binary_joining",
         "LinearPointwiseFull.Published.kklr_distal_finite_joining",
@@ -6501,6 +6541,382 @@
         "propext",
         "Classical.choice",
         "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteMaximal.integrable_weightedMax": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteMaximal.weightedMax_convex_combination": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteMaximal.integral_weightedMax_le_signMax": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteMaximal.signMax_isGreatest": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteMaximal.measurable_signMax": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteMaximal.norm_weightedMax_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteMaximal.abs_signMax_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteMaximal.signMax_nonneg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteEnvelope.rowCount": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteEnvelope.one_le_rowCount": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteEnvelope.rowCount_neZero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteEnvelope.rowCount_subpolynomial": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteEnvelope.rowCount_growth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteEnvelope.envelope": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteEnvelope.envelope_nonneg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteEnvelope.pattern_le_envelope": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteEnvelope.measurable_envelope": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteEnvelope.integrable_pattern": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteEnvelope.integrable_envelope": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteEnvelope.integral_envelope_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteEnvelope.integral_system_envelope_tendsto_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteEnvelope.lintegral_system_envelope_tendsto_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteMaximal.Cell": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteMaximal.signMatrix": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteMaximal.weightedMax": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteMaximal.signMax": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteMaximal.measurable_weightedMax": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteMaximal.linearize_signMax": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteMaximal.integral_signMax_tendsto_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteMaximal.ordinary": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteMaximal.weighted_maximal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscretePattern.original_output_pattern_event_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscretePattern.actual_factored_event_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.avg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.avg_residues": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.abs_sub_avg_residues_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.norm_avg_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.measurable_avg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.integrable_avg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.integral_avg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.condition_avg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.residue_integral_error": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.IsDiscreteLimit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.sample": [
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.diag": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.diag_apply": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.secondSample": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.shifted": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.row_column": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.finite_identity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.square_identity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.exists_positive_residue": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.weight": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.measurable_weight": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.weight_mass": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.weighted_avg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.extract_discrete_limit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.IsDiscreteLimit.invariant": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.iterate_diag": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.extract_positive_residue": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteSampling.sampleMax": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteSampling.excess": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteSampling.sum_excess_le_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteSampling.integral_excess_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteSampling.sample_event_cost": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteSampling.absAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteSampling.measurable_absAverage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteSampling.absAverage_unit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteSampling.selected_event_cost": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.distalCharacteristic": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
+        "LinearPointwiseFull.Published.host_assani_singular_joining",
+        "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2",
+        "LinearPointwiseFull.Published.kklr_distal_binary_joining",
+        "LinearPointwiseFull.Published.kklr_distal_finite_joining",
+        "LinearPointwiseFull.Published.kklr_distal_joining_observations",
+        "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
+      ],
+      "LinearPointwiseFull.distalCharacteristicFactor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
+        "LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor",
+        "LinearPointwiseFull.Published.host_assani_singular_joining",
+        "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2",
+        "LinearPointwiseFull.Published.kklr_distal_binary_joining",
+        "LinearPointwiseFull.Published.kklr_distal_finite_joining",
+        "LinearPointwiseFull.Published.kklr_distal_joining_observations",
+        "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
+      ],
+      "LinearPointwiseFull.distalFactor_maximal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base"
       ],
       "LinearPointwiseFull.DistalClassicalInterfaces.RelativeDisjointnessPrinciple": [
         "propext",
@@ -7878,7 +8294,6 @@
         "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
         "LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor",
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2",
         "LinearPointwiseFull.Published.kklr_distal_binary_joining",
         "LinearPointwiseFull.Published.kklr_distal_finite_joining",
@@ -7891,19 +8306,15 @@
         "propext",
         "Classical.choice",
         "Quot.sound",
-        "LinearPointwiseFull.Published.bergelson_weak_mixing_linear_L2",
-        "LinearPointwiseFull.Published.donoso_sun_distal_pointwise",
         "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
         "LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor",
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2",
         "LinearPointwiseFull.Published.kklr_distal_binary_joining",
         "LinearPointwiseFull.Published.kklr_distal_finite_joining",
         "LinearPointwiseFull.Published.kklr_distal_joining_observations",
         "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
-        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation",
-        "LinearPointwiseFull.Published.varadarajan_ergodic_decomposition"
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
       ],
       "LinearPointwiseFull.NonconvergenceGrid.exists_grid_code": [
         "propext",
@@ -8263,6 +8674,38 @@
         "Classical.choice",
         "Quot.sound"
       ],
+      "LinearPointwiseFull.PaperConclusion.condExp_factorization": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PaperConclusion.ergodic_convergence": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.donoso_sun_distal_pointwise"
+      ],
+      "LinearPointwiseFull.PaperConclusion.product_limit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PaperConclusion.weakMixing_orbit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.PaperConclusion.convergence_of_ergodic": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.varadarajan_ergodic_decomposition"
+      ],
+      "LinearPointwiseFull.PaperConclusion.weakMixing_of_standard": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "LinearPointwiseFull.ParameterProductFactor.measurable_factorMap": [
         "propext",
         "Classical.choice",
@@ -8499,6 +8942,21 @@
         "Quot.sound"
       ],
       "LinearPointwiseFull.RankBessel.finiteSpan_finiteDimensional": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.RankGrowth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.rankGrowth_of_subpolynomial": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.RepeatedObservation.RankGrowth.square": [
         "propext",
         "Classical.choice",
         "Quot.sound"
@@ -8949,6 +9407,41 @@
         "Classical.choice",
         "Quot.sound"
       ],
+      "LinearPointwiseFull.ResidueBlocks.tendsto_sub_of_residues": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ResiduePhase.diag_time_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ResiduePhase.phase_sample": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ResiduePhase.row_column_phase": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ResiduePhase.finite_identity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ResidueSquare.square_identity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ResidueSquare.positive_upgraded_correlation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "LinearPointwiseFull.SelectedAllOutputs.pi_map_curry": [
         "propext",
         "Classical.choice",
@@ -9057,15 +9550,13 @@
         "Classical.choice",
         "Quot.sound",
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
         "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
       ],
       "LinearPointwiseFull.SelectedCopyContradiction.not_goodFamily_selected_outputs": [
         "propext",
         "Classical.choice",
-        "Quot.sound",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
+        "Quot.sound"
       ],
       "LinearPointwiseFull.SelectedCopyData.coordinate": [
         "propext",
@@ -9172,7 +9663,6 @@
         "Classical.choice",
         "Quot.sound",
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.kklr_distal_finite_joining",
         "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
         "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
@@ -9195,8 +9685,7 @@
       "LinearPointwiseFull.SelectedCopyLaw.selected_output_copyLaw": [
         "propext",
         "Classical.choice",
-        "Quot.sound",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
+        "Quot.sound"
       ],
       "LinearPointwiseFull.SelectedCopyTheorem.selected_output_copyLaw": [
         "propext",
@@ -9204,7 +9693,6 @@
         "Quot.sound",
         "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.kklr_distal_finite_joining",
         "LinearPointwiseFull.Published.kklr_distal_joining_observations",
         "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
@@ -9543,8 +10031,7 @@
       "LinearPointwiseFull.SelectedFlowBlocks.integral_lengthBlockProduct_tendsto_zero": [
         "propext",
         "Classical.choice",
-        "Quot.sound",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
+        "Quot.sound"
       ],
       "LinearPointwiseFull.SelectedFlowConvergence.phaseIntegral_blockProduct": [
         "propext",
@@ -9554,8 +10041,7 @@
       "LinearPointwiseFull.SelectedFlowConvergence.integral_selectedFlowProduct_tendsto_zero": [
         "propext",
         "Classical.choice",
-        "Quot.sound",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
+        "Quot.sound"
       ],
       "LinearPointwiseFull.SelectedFlowConvergence.groupedTest": [
         "propext",
@@ -9605,8 +10091,7 @@
       "LinearPointwiseFull.SelectedFlowConvergence.integral_selectedLaw_outputProduct_eq_zero": [
         "propext",
         "Classical.choice",
-        "Quot.sound",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
+        "Quot.sound"
       ],
       "LinearPointwiseFull.SelectedFullParameterLaws.single_group_full_law": [
         "propext",
@@ -9644,6 +10129,16 @@
         "Quot.sound",
         "LinearPointwiseFull.Published.kklr_distal_finite_joining"
       ],
+      "LinearPointwiseFull.SelectedIntegralConvergence.summable_row_error": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.SelectedIntegralConvergence.row_error_tendsto_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "LinearPointwiseFull.SelectedIntegralConvergence.tendsto_integral_zero_of_event_estimates": [
         "propext",
         "Classical.choice",
@@ -9652,8 +10147,7 @@
       "LinearPointwiseFull.SelectedObservationConvergence.tendsto_integral_zero_of_factored_observations": [
         "propext",
         "Classical.choice",
-        "Quot.sound",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
+        "Quot.sound"
       ],
       "LinearPointwiseFull.SelectedOriginalCoordinateLaws.conditionalLaw_map_comp_of_measurePreserving": [
         "propext",
@@ -9678,8 +10172,7 @@
       "LinearPointwiseFull.SelectedOutputCentering.factorAverage_selectedLaw_outputProduct_eq_zero": [
         "propext",
         "Classical.choice",
-        "Quot.sound",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
+        "Quot.sound"
       ],
       "LinearPointwiseFull.SelectedParameterLift.parameterTimeStep_preserving": [
         "propext",
@@ -10559,6 +11052,23 @@
         "Classical.choice",
         "Quot.sound"
       ],
+      "LinearPointwiseFull.relativeJoining_over_point": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.weakMixing_distal_observation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base"
+      ],
+      "LinearPointwiseFull.weakMixing_distal_condExp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base"
+      ],
       "LinearPointwiseFull.WeightedProductMixing.weightedTensor": [
         "propext",
         "Classical.choice",
@@ -10759,7 +11269,6 @@
       "LinearPointwiseFull.AnalyticWitnessElimination.not_nonempty_witness": [
         "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.kklr_distal_finite_joining",
         "LinearPointwiseFull.Published.kklr_distal_joining_observations",
         "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
@@ -10788,7 +11297,6 @@
       "LinearPointwiseFull.AnalyticWitnessLaws.output_copy_law": [
         "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.kklr_distal_finite_joining",
         "LinearPointwiseFull.Published.kklr_distal_joining_observations",
         "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
@@ -10797,7 +11305,6 @@
       "LinearPointwiseFull.CenteredPointwise.centeredUnitZero": [
         "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2",
         "LinearPointwiseFull.Published.kklr_distal_binary_joining",
         "LinearPointwiseFull.Published.kklr_distal_finite_joining",
@@ -10840,6 +11347,30 @@
         "LinearPointwiseFull.Published.host_assani_singular_joining",
         "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
         "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
+      ],
+      "LinearPointwiseFull.distalCharacteristic": [
+        "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
+        "LinearPointwiseFull.Published.host_assani_singular_joining",
+        "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2",
+        "LinearPointwiseFull.Published.kklr_distal_binary_joining",
+        "LinearPointwiseFull.Published.kklr_distal_finite_joining",
+        "LinearPointwiseFull.Published.kklr_distal_joining_observations",
+        "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
+      ],
+      "LinearPointwiseFull.distalCharacteristicFactor": [
+        "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
+        "LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor",
+        "LinearPointwiseFull.Published.host_assani_singular_joining",
+        "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2",
+        "LinearPointwiseFull.Published.kklr_distal_binary_joining",
+        "LinearPointwiseFull.Published.kklr_distal_finite_joining",
+        "LinearPointwiseFull.Published.kklr_distal_joining_observations",
+        "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
+      ],
+      "LinearPointwiseFull.distalFactor_maximal": [
+        "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base"
       ],
       "LinearPointwiseFull.DistalJoiningClosure.finiteJoiningDistality": [
         "LinearPointwiseFull.Published.kklr_distal_finite_joining"
@@ -10945,7 +11476,6 @@
         "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
         "LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor",
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2",
         "LinearPointwiseFull.Published.kklr_distal_binary_joining",
         "LinearPointwiseFull.Published.kklr_distal_finite_joining",
@@ -10955,22 +11485,24 @@
         "LinearPointwiseFull.Published.varadarajan_ergodic_decomposition"
       ],
       "LinearPointwiseFull.weakMixingLimit": [
-        "LinearPointwiseFull.Published.bergelson_weak_mixing_linear_L2",
-        "LinearPointwiseFull.Published.donoso_sun_distal_pointwise",
         "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
         "LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor",
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2",
         "LinearPointwiseFull.Published.kklr_distal_binary_joining",
         "LinearPointwiseFull.Published.kklr_distal_finite_joining",
         "LinearPointwiseFull.Published.kklr_distal_joining_observations",
         "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
-        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation",
-        "LinearPointwiseFull.Published.varadarajan_ergodic_decomposition"
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
       ],
       "LinearPointwiseFull.OriginalOutputSampling.spectral_sampling_tendsto_zero": [
         "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
+      ],
+      "LinearPointwiseFull.PaperConclusion.ergodic_convergence": [
+        "LinearPointwiseFull.Published.donoso_sun_distal_pointwise"
+      ],
+      "LinearPointwiseFull.PaperConclusion.convergence_of_ergodic": [
+        "LinearPointwiseFull.Published.varadarajan_ergodic_decomposition"
       ],
       "LinearPointwiseFull.RelativeCenteredL2.centered_realMultipleAverage_L2": [
         "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2"
@@ -10998,40 +11530,22 @@
       ],
       "LinearPointwiseFull.SelectedCopyBessel.selected_output_copyLaw_of_small_slots": [
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
         "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
-      ],
-      "LinearPointwiseFull.SelectedCopyContradiction.not_goodFamily_selected_outputs": [
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
       ],
       "LinearPointwiseFull.SelectedCopyFromClassical.selected_output_copyLaw": [
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.kklr_distal_finite_joining",
         "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
         "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
-      ],
-      "LinearPointwiseFull.SelectedCopyLaw.selected_output_copyLaw": [
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
       ],
       "LinearPointwiseFull.SelectedCopyTheorem.selected_output_copyLaw": [
         "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.kklr_distal_finite_joining",
         "LinearPointwiseFull.Published.kklr_distal_joining_observations",
         "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
         "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
-      ],
-      "LinearPointwiseFull.SelectedFlowBlocks.integral_lengthBlockProduct_tendsto_zero": [
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
-      ],
-      "LinearPointwiseFull.SelectedFlowConvergence.integral_selectedFlowProduct_tendsto_zero": [
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
-      ],
-      "LinearPointwiseFull.SelectedFlowConvergence.integral_selectedLaw_outputProduct_eq_zero": [
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
       ],
       "LinearPointwiseFull.SelectedFullParameterLaws.single_group_full_law": [
         "LinearPointwiseFull.Published.kklr_distal_finite_joining"
@@ -11051,12 +11565,6 @@
       "LinearPointwiseFull.SelectedFullParameterLaws.single_pair_full_law": [
         "LinearPointwiseFull.Published.kklr_distal_finite_joining"
       ],
-      "LinearPointwiseFull.SelectedObservationConvergence.tendsto_integral_zero_of_factored_observations": [
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
-      ],
-      "LinearPointwiseFull.SelectedOutputCentering.factorAverage_selectedLaw_outputProduct_eq_zero": [
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial"
-      ],
       "LinearPointwiseFull.SelectedParameterLift.parameterTimeStep_distal": [
         "LinearPointwiseFull.Published.kklr_distal_finite_joining"
       ],
@@ -11065,6 +11573,12 @@
       ],
       "LinearPointwiseFull.SelectedSmallLaw.selected_small_output_copyLaw": [
         "LinearPointwiseFull.Published.kklr_distal_finite_joining"
+      ],
+      "LinearPointwiseFull.weakMixing_distal_observation": [
+        "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base"
+      ],
+      "LinearPointwiseFull.weakMixing_distal_condExp": [
+        "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base"
       ]
     },
     "unexpected_axioms": {}
@@ -11079,7 +11593,6 @@
         "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
         "LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor",
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2",
         "LinearPointwiseFull.Published.kklr_distal_binary_joining",
         "LinearPointwiseFull.Published.kklr_distal_finite_joining",
@@ -11092,19 +11605,73 @@
         "propext",
         "Classical.choice",
         "Quot.sound",
-        "LinearPointwiseFull.Published.bergelson_weak_mixing_linear_L2",
-        "LinearPointwiseFull.Published.donoso_sun_distal_pointwise",
         "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
         "LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor",
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2",
         "LinearPointwiseFull.Published.kklr_distal_binary_joining",
         "LinearPointwiseFull.Published.kklr_distal_finite_joining",
         "LinearPointwiseFull.Published.kklr_distal_joining_observations",
         "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
-        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation",
-        "LinearPointwiseFull.Published.varadarajan_ergodic_decomposition"
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
+      ],
+      "LinearPointwiseFull.distalCharacteristicFactor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
+        "LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor",
+        "LinearPointwiseFull.Published.host_assani_singular_joining",
+        "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2",
+        "LinearPointwiseFull.Published.kklr_distal_binary_joining",
+        "LinearPointwiseFull.Published.kklr_distal_finite_joining",
+        "LinearPointwiseFull.Published.kklr_distal_joining_observations",
+        "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
+      ],
+      "LinearPointwiseFull.distalCharacteristic": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
+        "LinearPointwiseFull.Published.host_assani_singular_joining",
+        "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2",
+        "LinearPointwiseFull.Published.kklr_distal_binary_joining",
+        "LinearPointwiseFull.Published.kklr_distal_finite_joining",
+        "LinearPointwiseFull.Published.kklr_distal_joining_observations",
+        "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
+      ],
+      "LinearPointwiseFull.distalFactor_maximal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base"
+      ],
+      "LinearPointwiseFull.DiscreteMaximal.weighted_maximal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteMaximal.signMax_isGreatest": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteSampling.selected_event_cost": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.DiscreteResidues.extract_positive_residue": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LinearPointwiseFull.ResidueSquare.square_identity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
       ]
     },
     "published_dependencies": {
@@ -11113,7 +11680,6 @@
         "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
         "LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor",
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2",
         "LinearPointwiseFull.Published.kklr_distal_binary_joining",
         "LinearPointwiseFull.Published.kklr_distal_finite_joining",
@@ -11123,19 +11689,39 @@
         "LinearPointwiseFull.Published.varadarajan_ergodic_decomposition"
       ],
       "LinearPointwiseFull.weakMixingLimit": [
-        "LinearPointwiseFull.Published.bergelson_weak_mixing_linear_L2",
-        "LinearPointwiseFull.Published.donoso_sun_distal_pointwise",
         "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
         "LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor",
         "LinearPointwiseFull.Published.host_assani_singular_joining",
-        "LinearPointwiseFull.Published.jackson_lipschitz_polynomial",
         "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2",
         "LinearPointwiseFull.Published.kklr_distal_binary_joining",
         "LinearPointwiseFull.Published.kklr_distal_finite_joining",
         "LinearPointwiseFull.Published.kklr_distal_joining_observations",
         "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
-        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation",
-        "LinearPointwiseFull.Published.varadarajan_ergodic_decomposition"
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
+      ],
+      "LinearPointwiseFull.distalCharacteristicFactor": [
+        "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
+        "LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor",
+        "LinearPointwiseFull.Published.host_assani_singular_joining",
+        "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2",
+        "LinearPointwiseFull.Published.kklr_distal_binary_joining",
+        "LinearPointwiseFull.Published.kklr_distal_finite_joining",
+        "LinearPointwiseFull.Published.kklr_distal_joining_observations",
+        "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
+      ],
+      "LinearPointwiseFull.distalCharacteristic": [
+        "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base",
+        "LinearPointwiseFull.Published.host_assani_singular_joining",
+        "LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2",
+        "LinearPointwiseFull.Published.kklr_distal_binary_joining",
+        "LinearPointwiseFull.Published.kklr_distal_finite_joining",
+        "LinearPointwiseFull.Published.kklr_distal_joining_observations",
+        "LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination",
+        "LinearPointwiseFull.Published.philipp_cyclic_koopman_representation"
+      ],
+      "LinearPointwiseFull.distalFactor_maximal": [
+        "LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base"
       ]
     },
     "unexpected_axioms": {}

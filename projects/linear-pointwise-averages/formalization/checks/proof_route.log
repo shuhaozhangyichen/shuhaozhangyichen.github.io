@@ -1,0 +1,46 @@
+LinearPointwiseFull.mainTheorem
+  uses LinearPointwiseFull.distalCharacteristicFactor
+  uses LinearPointwiseFull.distalCharacteristic
+  uses LinearPointwiseFull.CenteredPointwise.centeredUnitZero
+  uses LinearPointwiseFull.RankBessel.HilbertBesselBound.sum_sq_starProjection_le
+  uses LinearPointwiseFull.DiscreteMaximal.integral_signMax_tendsto_zero
+  uses LinearPointwiseFull.DiscreteMaximal.integral_weightedMax_le_signMax
+  uses LinearPointwiseFull.DiscreteSampling.selected_event_cost
+  uses LinearPointwiseFull.DiscreteEnvelope.integral_system_envelope_tendsto_zero
+  uses LinearPointwiseFull.SelectedIntegralConvergence.row_error_tendsto_zero
+  uses LinearPointwiseFull.ResidueSquare.square_identity
+  uses LinearPointwiseFull.ResidueBlocks.tendsto_sub_of_residues
+  uses LinearPointwiseFull.ResiduePhase.finite_identity
+  uses LinearPointwiseFull.DiscreteResidues.finite_identity
+  uses LinearPointwiseFull.DiscreteResidues.avg_residues
+  uses LinearPointwiseFull.PaperConclusion.ergodic_convergence
+  uses LinearPointwiseFull.Published.donoso_sun_distal_pointwise
+  excludes LinearPointwiseFull.LowRankProjection.spectral_meanSquare_tendsto_zero
+  excludes LinearPointwiseFull.SelectedWitnessTests.positive_upgraded_correlation
+  excludes LinearPointwiseFull.WeakMixingIdentification.weakMixingLimit_of_fullPointwise
+  excludes LinearPointwiseFull.Published.jackson_lipschitz_polynomial
+  excludes LinearPointwiseFull.Published.bergelson_weak_mixing_linear_L2
+  uses the initial suspension
+LinearPointwiseFull.weakMixingLimit
+  uses LinearPointwiseFull.distalCharacteristicFactor
+  uses LinearPointwiseFull.distalCharacteristic
+  uses LinearPointwiseFull.CenteredPointwise.centeredUnitZero
+  uses LinearPointwiseFull.RankBessel.HilbertBesselBound.sum_sq_starProjection_le
+  uses LinearPointwiseFull.DiscreteMaximal.integral_signMax_tendsto_zero
+  uses LinearPointwiseFull.DiscreteMaximal.integral_weightedMax_le_signMax
+  uses LinearPointwiseFull.DiscreteSampling.selected_event_cost
+  uses LinearPointwiseFull.DiscreteEnvelope.integral_system_envelope_tendsto_zero
+  uses LinearPointwiseFull.SelectedIntegralConvergence.row_error_tendsto_zero
+  uses LinearPointwiseFull.ResidueSquare.square_identity
+  uses LinearPointwiseFull.ResidueBlocks.tendsto_sub_of_residues
+  uses LinearPointwiseFull.ResiduePhase.finite_identity
+  uses LinearPointwiseFull.DiscreteResidues.finite_identity
+  uses LinearPointwiseFull.DiscreteResidues.avg_residues
+  uses LinearPointwiseFull.PaperConclusion.product_limit
+  uses LinearPointwiseFull.weakMixing_distal_condExp
+  excludes LinearPointwiseFull.LowRankProjection.spectral_meanSquare_tendsto_zero
+  excludes LinearPointwiseFull.SelectedWitnessTests.positive_upgraded_correlation
+  excludes LinearPointwiseFull.WeakMixingIdentification.weakMixingLimit_of_fullPointwise
+  excludes LinearPointwiseFull.Published.jackson_lipschitz_polynomial
+  excludes LinearPointwiseFull.Published.bergelson_weak_mixing_linear_L2
+  uses the initial suspension

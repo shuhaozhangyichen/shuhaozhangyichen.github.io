@@ -2064,7 +2064,6 @@
  Quot.sound,
  LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base,
  LinearPointwiseFull.Published.host_assani_singular_joining,
- LinearPointwiseFull.Published.jackson_lipschitz_polynomial,
  LinearPointwiseFull.Published.kklr_distal_finite_joining,
  LinearPointwiseFull.Published.kklr_distal_joining_observations,
  LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination,
@@ -2111,7 +2110,6 @@
  Quot.sound,
  LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base,
  LinearPointwiseFull.Published.host_assani_singular_joining,
- LinearPointwiseFull.Published.jackson_lipschitz_polynomial,
  LinearPointwiseFull.Published.kklr_distal_finite_joining,
  LinearPointwiseFull.Published.kklr_distal_joining_observations,
  LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination,
@@ -2235,7 +2233,6 @@
  Quot.sound,
  LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base,
  LinearPointwiseFull.Published.host_assani_singular_joining,
- LinearPointwiseFull.Published.jackson_lipschitz_polynomial,
  LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2,
  LinearPointwiseFull.Published.kklr_distal_binary_joining,
  LinearPointwiseFull.Published.kklr_distal_finite_joining,
@@ -2691,6 +2688,124 @@
 'LinearPointwiseFull.CopyProductLaw.conditional_product_of_no_goodFamily' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LinearPointwiseFull.DiscreteMaximal.integrable_weightedMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteMaximal.weightedMax_convex_combination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.DiscreteMaximal.integral_weightedMax_le_signMax' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.DiscreteMaximal.signMax_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteMaximal.measurable_signMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteMaximal.norm_weightedMax_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteMaximal.abs_signMax_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteMaximal.signMax_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteEnvelope.rowCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteEnvelope.one_le_rowCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteEnvelope.rowCount_neZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteEnvelope.rowCount_subpolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteEnvelope.rowCount_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteEnvelope.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteEnvelope.envelope_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteEnvelope.pattern_le_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteEnvelope.measurable_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteEnvelope.integrable_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteEnvelope.integrable_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteEnvelope.integral_envelope_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteEnvelope.integral_system_envelope_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.DiscreteEnvelope.lintegral_system_envelope_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.DiscreteMaximal.Cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteMaximal.signMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteMaximal.weightedMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteMaximal.signMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteMaximal.measurable_weightedMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteMaximal.linearize_signMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteMaximal.integral_signMax_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.DiscreteMaximal.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteMaximal.weighted_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscretePattern.original_output_pattern_event_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.DiscretePattern.actual_factored_event_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.avg_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.abs_sub_avg_residues_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.norm_avg_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.measurable_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.integrable_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.integral_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.condition_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.residue_integral_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.IsDiscreteLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.sample' depends on axioms: [Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.diag_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.secondSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.row_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.finite_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.exists_positive_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.measurable_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.weight_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.weighted_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.extract_discrete_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.IsDiscreteLimit.invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.iterate_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteResidues.extract_positive_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.DiscreteSampling.sampleMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteSampling.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteSampling.sum_excess_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteSampling.integral_excess_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteSampling.sample_event_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteSampling.absAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteSampling.measurable_absAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteSampling.absAverage_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.DiscreteSampling.selected_event_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.distalCharacteristic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base,
+ LinearPointwiseFull.Published.host_assani_singular_joining,
+ LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2,
+ LinearPointwiseFull.Published.kklr_distal_binary_joining,
+ LinearPointwiseFull.Published.kklr_distal_finite_joining,
+ LinearPointwiseFull.Published.kklr_distal_joining_observations,
+ LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination,
+ LinearPointwiseFull.Published.philipp_cyclic_koopman_representation]
+'LinearPointwiseFull.distalCharacteristicFactor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base,
+ LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor,
+ LinearPointwiseFull.Published.host_assani_singular_joining,
+ LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2,
+ LinearPointwiseFull.Published.kklr_distal_binary_joining,
+ LinearPointwiseFull.Published.kklr_distal_finite_joining,
+ LinearPointwiseFull.Published.kklr_distal_joining_observations,
+ LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination,
+ LinearPointwiseFull.Published.philipp_cyclic_koopman_representation]
+'LinearPointwiseFull.distalFactor_maximal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base]
 'LinearPointwiseFull.DistalClassicalInterfaces.RelativeDisjointnessPrinciple' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -3370,7 +3485,6 @@
  LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base,
  LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor,
  LinearPointwiseFull.Published.host_assani_singular_joining,
- LinearPointwiseFull.Published.jackson_lipschitz_polynomial,
  LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2,
  LinearPointwiseFull.Published.kklr_distal_binary_joining,
  LinearPointwiseFull.Published.kklr_distal_finite_joining,
@@ -3381,19 +3495,15 @@
 'LinearPointwiseFull.weakMixingLimit' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- LinearPointwiseFull.Published.bergelson_weak_mixing_linear_L2,
- LinearPointwiseFull.Published.donoso_sun_distal_pointwise,
  LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base,
  LinearPointwiseFull.Published.furstenberg_zimmer_distal_factor,
  LinearPointwiseFull.Published.host_assani_singular_joining,
- LinearPointwiseFull.Published.jackson_lipschitz_polynomial,
  LinearPointwiseFull.Published.kifer_relative_weak_mixing_centered_linear_L2,
  LinearPointwiseFull.Published.kklr_distal_binary_joining,
  LinearPointwiseFull.Published.kklr_distal_finite_joining,
  LinearPointwiseFull.Published.kklr_distal_joining_observations,
  LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination,
- LinearPointwiseFull.Published.philipp_cyclic_koopman_representation,
- LinearPointwiseFull.Published.varadarajan_ergodic_decomposition]
+ LinearPointwiseFull.Published.philipp_cyclic_koopman_representation]
 'LinearPointwiseFull.NonconvergenceGrid.exists_grid_code' depends on axioms: [propext, Quot.sound]
 'LinearPointwiseFull.NonconvergenceGrid.gridCode' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LinearPointwiseFull.NonconvergenceGrid.gridCode_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -3562,6 +3672,18 @@
 'LinearPointwiseFull.PairDomination.selectedLaw_pair_le_power_smul_prod' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LinearPointwiseFull.PaperConclusion.condExp_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.PaperConclusion.ergodic_convergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearPointwiseFull.Published.donoso_sun_distal_pointwise]
+'LinearPointwiseFull.PaperConclusion.product_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.PaperConclusion.weakMixing_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.PaperConclusion.convergence_of_ergodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearPointwiseFull.Published.varadarajan_ergodic_decomposition]
+'LinearPointwiseFull.PaperConclusion.weakMixing_of_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LinearPointwiseFull.ParameterProductFactor.factorMap' does not depend on any axioms
 'LinearPointwiseFull.ParameterProductFactor.measurable_factorMap' depends on axioms: [propext,
  Classical.choice,
@@ -3679,6 +3801,11 @@
  Classical.choice,
  Quot.sound]
 'LinearPointwiseFull.RankBessel.finiteSpan_finiteDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.RepeatedObservation.RankGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.RepeatedObservation.rankGrowth_of_subpolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.RepeatedObservation.RankGrowth.square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LinearPointwiseFull.RepeatedObservation.RankTestFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LinearPointwiseFull.RealSpectralFamily.transformedSpan_finiteDimensional' depends on axioms: [propext,
  Classical.choice,
@@ -3945,6 +4072,15 @@
 'LinearPointwiseFull.RelativeWeakMixingDescent.squareInvariantDescent_of_relativeCorrelationDecay' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LinearPointwiseFull.ResidueBlocks.tendsto_sub_of_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ResiduePhase.diag_time_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ResiduePhase.phase_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ResiduePhase.row_column_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ResiduePhase.finite_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ResidueSquare.square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.ResidueSquare.positive_upgraded_correlation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'LinearPointwiseFull.SelectedAllOutputs.pi_map_curry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LinearPointwiseFull.SelectedAllOutputs.conditionalLaw_outputGroups_of_copyLaw' depends on axioms: [propext,
  Classical.choice,
@@ -4002,13 +4138,11 @@
  Classical.choice,
  Quot.sound,
  LinearPointwiseFull.Published.host_assani_singular_joining,
- LinearPointwiseFull.Published.jackson_lipschitz_polynomial,
  LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination,
  LinearPointwiseFull.Published.philipp_cyclic_koopman_representation]
 'LinearPointwiseFull.SelectedCopyContradiction.not_goodFamily_selected_outputs' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- LinearPointwiseFull.Published.jackson_lipschitz_polynomial]
+ Quot.sound]
 'LinearPointwiseFull.SelectedCopyData.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LinearPointwiseFull.SelectedCopyData.label' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LinearPointwiseFull.SelectedCopyData.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -4043,7 +4177,6 @@
  Classical.choice,
  Quot.sound,
  LinearPointwiseFull.Published.host_assani_singular_joining,
- LinearPointwiseFull.Published.jackson_lipschitz_polynomial,
  LinearPointwiseFull.Published.kklr_distal_finite_joining,
  LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination,
  LinearPointwiseFull.Published.philipp_cyclic_koopman_representation]
@@ -4052,16 +4185,12 @@
 'LinearPointwiseFull.SelectedCopyLaw.outputCopyLaw_of_small_and_step' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'LinearPointwiseFull.SelectedCopyLaw.selected_output_copyLaw' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- LinearPointwiseFull.Published.jackson_lipschitz_polynomial]
+'LinearPointwiseFull.SelectedCopyLaw.selected_output_copyLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LinearPointwiseFull.SelectedCopyTheorem.selected_output_copyLaw' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
  LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base,
  LinearPointwiseFull.Published.host_assani_singular_joining,
- LinearPointwiseFull.Published.jackson_lipschitz_polynomial,
  LinearPointwiseFull.Published.kklr_distal_finite_joining,
  LinearPointwiseFull.Published.kklr_distal_joining_observations,
  LinearPointwiseFull.Published.philipp_bilateral_bessel_of_spectral_domination,
@@ -4221,15 +4350,13 @@
  Quot.sound]
 'LinearPointwiseFull.SelectedFlowBlocks.integral_lengthBlockProduct_tendsto_zero' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- LinearPointwiseFull.Published.jackson_lipschitz_polynomial]
+ Quot.sound]
 'LinearPointwiseFull.SelectedFlowConvergence.phaseIntegral_blockProduct' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'LinearPointwiseFull.SelectedFlowConvergence.integral_selectedFlowProduct_tendsto_zero' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- LinearPointwiseFull.Published.jackson_lipschitz_polynomial]
+ Quot.sound]
 'LinearPointwiseFull.SelectedFlowConvergence.groupedTest' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LinearPointwiseFull.SelectedFlowConvergence.measurable_groupedTest' depends on axioms: [propext,
  Classical.choice,
@@ -4255,8 +4382,7 @@
  Quot.sound]
 'LinearPointwiseFull.SelectedFlowConvergence.integral_selectedLaw_outputProduct_eq_zero' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- LinearPointwiseFull.Published.jackson_lipschitz_polynomial]
+ Quot.sound]
 'LinearPointwiseFull.SelectedFullParameterLaws.single_group_full_law' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
@@ -4281,13 +4407,18 @@
  Classical.choice,
  Quot.sound,
  LinearPointwiseFull.Published.kklr_distal_finite_joining]
+'LinearPointwiseFull.SelectedIntegralConvergence.summable_row_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LinearPointwiseFull.SelectedIntegralConvergence.row_error_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'LinearPointwiseFull.SelectedIntegralConvergence.tendsto_integral_zero_of_event_estimates' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'LinearPointwiseFull.SelectedObservationConvergence.tendsto_integral_zero_of_factored_observations' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- LinearPointwiseFull.Published.jackson_lipschitz_polynomial]
+ Quot.sound]
 'LinearPointwiseFull.SelectedOriginalCoordinateLaws.conditionalLaw_map_comp_of_measurePreserving' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -4302,8 +4433,7 @@
  Quot.sound]
 'LinearPointwiseFull.SelectedOutputCentering.factorAverage_selectedLaw_outputProduct_eq_zero' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- LinearPointwiseFull.Published.jackson_lipschitz_polynomial]
+ Quot.sound]
 'LinearPointwiseFull.SelectedParameterLift.parameterTimeStep_preserving' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -4706,6 +4836,15 @@
 'LinearPointwiseFull.TensorDensity.base_measurable_of_centered_rectangle_condExp_zero' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LinearPointwiseFull.relativeJoining_over_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearPointwiseFull.weakMixing_distal_observation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base]
+'LinearPointwiseFull.weakMixing_distal_condExp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearPointwiseFull.Published.frantzikinakis_distal_factor_below_rwm_base]
 'LinearPointwiseFull.WeightedProductMixing.weightedTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LinearPointwiseFull.WeightedProductMixing.measurable_weightedTensor' depends on axioms: [propext,
  Classical.choice,

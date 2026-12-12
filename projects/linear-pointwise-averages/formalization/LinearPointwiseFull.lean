@@ -122,6 +122,13 @@ public import LinearPointwiseFull.CopyPairConditioning
 public import LinearPointwiseFull.CopyPairDynamics
 public import LinearPointwiseFull.CopyPairInput
 public import LinearPointwiseFull.CopyProductLaw
+public import LinearPointwiseFull.DiscreteCube
+public import LinearPointwiseFull.DiscreteEnvelope
+public import LinearPointwiseFull.DiscreteMaximal
+public import LinearPointwiseFull.DiscretePattern
+public import LinearPointwiseFull.DiscreteResidues
+public import LinearPointwiseFull.DiscreteSampling
+public import LinearPointwiseFull.DistalCharacteristic
 public import LinearPointwiseFull.DistalClassicalInterfaces
 public import LinearPointwiseFull.DistalElementary
 public import LinearPointwiseFull.DistalFlowPowers
@@ -167,6 +174,7 @@ public import LinearPointwiseFull.OriginalSystemConsequences
 public import LinearPointwiseFull.OutputEventEstimate
 public import LinearPointwiseFull.OutputPatternEstimate
 public import LinearPointwiseFull.PairDomination
+public import LinearPointwiseFull.PaperConclusion
 public import LinearPointwiseFull.ParameterProductFactor
 public import LinearPointwiseFull.ParameterProductTests
 public import LinearPointwiseFull.ParameterizedEventEstimate
@@ -190,6 +198,9 @@ public import LinearPointwiseFull.RelativeMixingPowers
 public import LinearPointwiseFull.RelativeSquareMarginals
 public import LinearPointwiseFull.RelativeSquareWeakMixing
 public import LinearPointwiseFull.RelativeWeakMixingDescent
+public import LinearPointwiseFull.ResidueBlocks
+public import LinearPointwiseFull.ResiduePhase
+public import LinearPointwiseFull.ResidueSquare
 public import LinearPointwiseFull.SelectedAllOutputs
 public import LinearPointwiseFull.SelectedBlockIntegration
 public import LinearPointwiseFull.SelectedBlocks
@@ -232,6 +243,7 @@ public import LinearPointwiseFull.SuspensionFactor
 public import LinearPointwiseFull.SuspensionFlow
 public import LinearPointwiseFull.SuspensionWitness
 public import LinearPointwiseFull.TensorDensity
+public import LinearPointwiseFull.WeakMixingDistal
 public import LinearPointwiseFull.WeightedProductMixing
 public import LinearPointwiseFull.WitnessOutputReindex
 -- END GENERATED AUXILIARY IMPORTS
@@ -239,8 +251,8 @@ public import LinearPointwiseFull.WitnessOutputReindex
 public section
 
 /-!
-The imported modules are the currently checked part of an unfinished project.
-Neither `mainTheorem` nor `weakMixingLimit` has been proved or declared here.
-Run `python3 tools/verify_full.py`; the full certificate check must fail until
-both exact targets have genuine proofs with audited axiom dependencies.
+The aggregate import includes the two bounded-input conclusions of
+Theorem 1.1 and the characteristic factor formula of Theorem 1.2.
+Run `python3 tools/verify_full.py` for the exact types and transitive
+axiom dependencies, including the registered external inputs.
 -/

@@ -4,14 +4,15 @@
 
 Zhuowen Guo, Zongrui Hu, Renhui Wan, Rongzhong Xiao, Shuhao Zhang
 
-[English](README.md) · [证明入口](LinearPointwiseFull/MainTheorem.lean#L26-L34) · [公理依赖清单](checks/full_certificate.log) · [最终验证报告](checks/verification_status.json) · [源代码](LinearPointwiseFull/)
+[English](README.md) · [证明入口](LinearPointwiseFull/MainTheorem.lean) · [公理依赖清单](checks/full_certificate.log) · [最终验证报告](checks/verification_status.json) · [源代码](LinearPointwiseFull/)
 
-**Lean 4.35.0 验证了定理 1.1 在变换可逆、函数本质有界时的两项结论。** 证明将已发表的数学结果按所用形式登记为外部公理。点态收敛依赖其中 12 项，弱混合极限公式还用到 Bergelson 的 $L^2$ 定理，共 13 项。各项的假设、结论和文献出处见[外部公理登记表](EXTERNAL_INPUTS.json)。
+**Lean 4.35.0 已核验定理 1.1 在可逆变换和本质有界输入下的两个结论，以及定理 1.2 的公式 (1.3)。** 三项结果都相对于[已登记的外部公理](EXTERNAL_INPUTS.json)成立。主定理用到其中 11 项，弱混合极限和公式 (1.3) 各用到 9 项。
 
 | 论文中的结论 | Lean 中的命题 | Lean 中的证明 |
 |---|---|---|
-| 定理 1.1 的几乎处处收敛 | [`FullPointwiseStatement`](LinearPointwiseFull/MainStatement.lean#L75-L79) | [`mainTheorem`](LinearPointwiseFull/MainTheorem.lean#L26-L29) |
-| 公式 (1.2) 的弱混合极限 | [`WeakMixingLimitStatement`](LinearPointwiseFull/MainStatement.lean#L88-L95) | [`weakMixingLimit`](LinearPointwiseFull/MainTheorem.lean#L33-L34) |
+| 定理 1.1 的几乎处处收敛 | [`FullPointwiseStatement`](LinearPointwiseFull/MainStatement.lean#L75-L79) | [`mainTheorem`](LinearPointwiseFull/MainTheorem.lean) |
+| 公式 (1.2) 的弱混合极限 | [`WeakMixingLimitStatement`](LinearPointwiseFull/MainStatement.lean#L88-L95) | [`weakMixingLimit`](LinearPointwiseFull/MainTheorem.lean) |
+| 定理 1.2 的公式 (1.3) | [远因子及其极大性](checks/FullCertificate.lean) | [`distalCharacteristicFactor`](LinearPointwiseFull/DistalCharacteristic.lean) |
 
 论文还证明了满足 $\sum_i 1/p_i\le 1$ 的一般 $L^{p_i}$ 情形，以及各指数均非负时的不可逆情形。这两项推广尚未纳入 Lean 验证。
 
@@ -32,29 +33,26 @@ $$
 \qquad\mu\text{-a.e.}
 $$
 
-额外使用的第 13 项是 [Bergelson 的弱混合收敛定理](LinearPointwiseFull/ExternalPublished.lean#L134)。[极限识别的证明](LinearPointwiseFull/WeakMixingIdentification.lean#L24-L55)由 $L^2$ 收敛提取一个几乎处处收敛到积分乘积的子列。`mainTheorem` 已给出全序列几乎处处收敛，故两者极限相同。
+## 定理 1.2 与主证明
 
-## 与定理 1.2 的关系
-
-定理 1.2 中向远因子的归约出现在点态收敛的证明中。在标准遍历系统上，设 $\mathcal D$ 为[远因子](LinearPointwiseFull/DistalModel.lean#L119-L134)，且原系统在该因子上相对弱混合。若整数 $a_j$ 两两不同、均非零，实值可测函数满足 $|r_j|\le 1$，则 [`centeredUnitZero`](LinearPointwiseFull/CenteredPointwise.lean#L23-L39) 给出
+在标准 Borel 遍历系统上，[公式 (1.3) 的证明](LinearPointwiseFull/DistalCharacteristic.lean)先选定一个远因子 $\mathcal D$，再对任意有限组互异非零指数和复值本质有界函数证明
 
 $$
-\exists j,\ \mathbb E(r_j\mid\mathcal D)=0
-\quad\Longrightarrow\quad
-A_N(r_1,\ldots,r_d)\longrightarrow 0\quad\mu\text{-a.e.}
+ A_N(f_1,\ldots,f_d)-A_N(\mathbb E(f_1\mid\mathcal D),\ldots,\mathbb E(f_d\mid\mathcal D))
+ \longrightarrow 0\quad\mu\text{-a.e.}
 $$
 
-再由[多线性展开](LinearPointwiseFull/CenteredPointwiseReduction.lean#L76-L100)得到公式 (1.3) 在上述条件下的结论，具体应用见[条件期望归约](LinearPointwiseFull/CenteredPointwiseReduction.lean#L131-L144)。最终检查的两个命题均来自定理 1.1，未单独对定理 1.2 的完整表述出具验证结果。
+同文件中的 `distalFactor_maximal` 从实值 $L^2$ 函数的模零可测性说明该因子的极大性。[主证明](LinearPointwiseFull/MainTheorem.lean)对远因子应用 Donoso–Sun 定理得到收敛。弱混合时，[远因子上的条件期望等于积分](LinearPointwiseFull/WeakMixingDistal.lean)，直接得到 (1.2)。
 
-正文第 4–7 节采用有限族加权平均的最大值估计和剩余类分解。Lean 证明采用[有限秩投影](LinearPointwiseFull/LowRankProjection.lean)和[悬挂流](LinearPointwiseFull/InitialSuspension.lean)。各论证与源文件的对应关系见[证明索引](../MANUSCRIPT_MAPPING.md)。
+两个证明都使用第 4 节的有限最大值估计、第 6 节的抽样误差界和第 7 节的剩余类分解。Lean 用条件秩归纳，仍以悬挂流构造选长极限，并按相位积分。[证明索引](../MANUSCRIPT_MAPPING.md)说明与正文纯离散证明的差别。
 
 ## 如何核对验证结果
 
-1. [`MainStatement.lean`](LinearPointwiseFull/MainStatement.lean) 固定了两个命题的精确定义，其中的注释记录了提出目标时的状态。两个命题的证明见 [`MainTheorem.lean` 第 26–34 行](LinearPointwiseFull/MainTheorem.lean#L26-L34)。
-2. [`FullCertificate.lean`](checks/FullCertificate.lean#L11-L20) 核对两个证明的类型与原命题是否一致，再用 `#print axioms` 列出所有直接或间接依赖的公理。由[实际输出](checks/full_certificate.log)可见，除已登记的数学公理外，仅有 `propext`、`Classical.choice` 和 `Quot.sound`。
-3. 2026 年 12 月 12 日的[最终报告](checks/verification_status.json)记录的状态为 `complete_relative_to_published_inputs`。Lean 检查了从[外部公理](LinearPointwiseFull/ExternalPublished.lean)到两个结论的推导。外部定理本身的证明，以及登记的命题与原文是否相符，需另行核实。[依赖对照表](audit/dependency_audit_20261212.md)逐项列出两个结论所用的数学公理。另附[远扩张和连接](checks/DISTAL_DISJOINTNESS_SOURCE_REVIEW.md)以及[非遍历远系统](checks/DISTAL_CLOSURE_SOURCE_REVIEW.md)的文献核对记录。
+[验收文件](checks/FullCertificate.lean)核对[两个原始命题](LinearPointwiseFull/MainStatement.lean)、公式 (1.3) 和极大性。[证明项检查](checks/ProofRoute.lean)沿编译后的证明引用追踪实际调用，结果见[调用记录](checks/proof_route.log)。两条主证明均已去掉 Jackson 逼近定理及 Bergelson 弱混合 $L^2$ 定理的依赖。
 
-[辅助检查报告](checks/auxiliary_status.json)覆盖 228 个模块、1,992 个公开具名声明和 1,993 项公理依赖检查。其中的 `main_theorem_claimed: false` 只说明该步骤负责辅助检查。两个目标的验证结果记录在上面的最终报告中。源码检查未发现 `sorry`、`admit`、`sorryAx`、`native_decide` 或未经登记的公理。
+[最终报告](checks/verification_status.json)的状态为 `complete_relative_to_published_inputs`。[依赖对照表](audit/dependency_audit_20261212.md)和[公理输出](checks/full_certificate.log)列出各个结论使用的公理。外部命题本身的证明及其与文献的对应仍需另行核实，参见[远扩张和连接](checks/DISTAL_DISJOINTNESS_SOURCE_REVIEW.md)与[非遍历远系统](checks/DISTAL_CLOSURE_SOURCE_REVIEW.md)的文献核对记录。
+
+[辅助检查报告](checks/auxiliary_status.json)覆盖 240 个模块、2,085 个公开具名声明和 2,086 项公理依赖检查。源码检查未发现 `sorry`、`admit`、`sorryAx`、`native_decide` 或未经登记的公理。除已登记的数学公理外，依赖限于 `propext`、`Classical.choice` 和 `Quot.sound`。
 
 Floris van Doorn、Polona Durcik、Joris Roos、Lenka Slavíková 和 Christoph Thiele 关于两个交换变换的点态定理已有 [Lean 证明](https://github.com/roos-j/lean-twocommuting/blob/2c01a4079a79bf59dd7c32906d2544c63aef011e/TwoCommuting/Theorems.lean)。本工程直接导入该证明，其[公理清单](checks/twocommuting_axioms.log)只含上述三项逻辑公理。
 

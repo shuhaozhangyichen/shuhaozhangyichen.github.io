@@ -115,8 +115,9 @@ theorem repeated_observation_rank_test_bounded_tests
     budget := R
     rank_le := fun m => (hRank m).mono fun z hz =>
       (conditionalTestRank_normalized_le μ π (integerInterval m) (F m) (hF m) B hB (hFb m) z).trans hz
-    growth := hR }
-  have h := (centeredTesting_finite μ π T hπ S hT hfactor sys p hinj g hg hgb hcenter tests).const_mul B
+    }
+  have h := (centeredTesting_finite μ π T hπ S hT hfactor sys p hinj g hg hgb hcenter tests
+    (rankGrowth_of_subpolynomial hR _)).const_mul B
   have hzero : Tendsto (fun m => B * systemAverage μ π T sys p g tests m) atTop (𝓝 0) := by
     simpa only [mul_zero] using h
   apply hzero.congr
