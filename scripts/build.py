@@ -98,7 +98,7 @@ def profile_schema(lang):
     return {
         '@context': 'https://schema.org', '@type': 'ProfilePage',
         '@id': absolute('home', lang) + '#profile', 'url': absolute('home', lang),
-        'name': 'Shuhao Zhang (张书豪)', 'dateModified': DATA['updated'],
+        'name': 'Shuhao Zhang (张书豪)',
         'inLanguage': 'zh-Hans' if lang == 'zh' else 'en',
         'mainEntity': {
             '@type': 'Person', '@id': BASE + '/#person', 'name': 'Shuhao Zhang',
