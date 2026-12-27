@@ -108,6 +108,18 @@ sup { font-size: .72em; line-height: 0; }
 .authors a { color: inherit; }
 .authors strong { font-weight: 400; }
 .publication { color: var(--muted); font-size: .86rem; margin: .2rem 0 0; }
+.paper-abstract {
+  max-width: 55rem;
+  margin: .5rem 0 0;
+  font-size: .94rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.paper-abstract strong { font-style: italic; font-weight: 400; }
+.paper-abstract sub { font-size: .76em; line-height: 0; }
+.paper-abstract + .publication { margin-top: .45rem; }
+:lang(zh-Hans) .paper-abstract { line-height: 1.75; }
+:lang(zh-Hans) .paper-abstract strong { font-style: normal; font-weight: 600; margin-right: .25em; }
 .publication .journal { font-style: italic; }
 .publication strong { font-weight: 400; }
 .paper-links { display: flex; flex-direction: column; align-items: flex-end; gap: .1rem; font-size: .88rem; }

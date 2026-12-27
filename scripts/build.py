@@ -165,8 +165,13 @@ def paper_links(paper, lang):
 
 
 def paper_note(paper, lang):
-    note = paper.get('summary', {}).get(lang) or paper.get('formalization_note', {}).get(lang)
-    return f'<p class="publication">{escape(note)}</p>' if note else ''
+    abstract = paper.get('abstract_html', {}).get(lang)
+    note = paper.get('formalization_note', {}).get(lang)
+    label = '摘要' if lang == 'zh' else 'Abstract.'
+    body = f'<p class="paper-abstract"><strong>{label}</strong> {abstract}</p>' if abstract else ''
+    if note:
+        body += f'<p class="publication">{escape(note)}</p>'
+    return body
 
 
 def paper_row(paper, index, lang):
@@ -191,7 +196,7 @@ def home(lang):
         name = '张书豪 <span class="name-secondary" lang="en">Shuhao Zhang</span>'
     recent = []
     for paper in [p for p in VISIBLE_PAPERS if p['status'] == 'preprint'][:3]:
-        publication = f'<p class="publication">{paper["publication_html"][lang]}</p>' if paper.get('summary') else ''
+        publication = f'<p class="publication">{paper["publication_html"][lang]}</p>'
         recent.append(f'''<li><h3 class="paper-title">{extlink(paper['title_url'], paper['title_html'])}</h3><p class="authors">{paper['authors_html']}</p>{publication}{paper_note(paper, lang)}<div class="paper-links">{paper_links(paper, lang)}</div></li>''')
     return f'''<div class="home-content" id="home">
 <h1 class="home-heading">{name}</h1>

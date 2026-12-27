@@ -87,7 +87,11 @@
           "label": "PDF",
           "aria_label": "PDF: arXiv 2601.14418"
         }
-      ]
+      ],
+      "abstract_html": {
+        "en": "Let <i>S</i> ⊂ ℕ<sup><i>d</i></sup> have positive upper density or positive upper Banach density. We construct a set of Hausdorff dimension <i>d</i>/2 whose points have nonrepeating continued fraction digit vectors tending to infinity in every coordinate. The vectors in <i>S</i> that occur at a common position in every expansion retain the corresponding density of <i>S</i>. In particular, they contain translated and dilated copies of every finite configuration in ℕ<sup><i>d</i></sup>.",
+        "zh": "设 <i>S</i> ⊂ ℕ<sup><i>d</i></sup> 具有正上密度或正上 Banach 密度。我们构造了一个 Hausdorff 维数为 <i>d</i>/2 的点集，其中每个点的连分数部分商向量互不重复，且各坐标均趋于无穷。从 <i>S</i> 中选出在所有点的展开中均出现在同一位置的向量，所得集合仍保持 <i>S</i> 相应的密度。特别地，该集合包含 ℕ<sup><i>d</i></sup> 中任意有限构型的平移伸缩副本。"
+      }
     },
     {
       "title_html": "Pointwise convergence of linear multiple ergodic averages for one transformation",
@@ -121,7 +125,11 @@
           }
         }
       ],
-      "selected": true
+      "selected": true,
+      "abstract_html": {
+        "en": "For an invertible probability-preserving transformation <i>T</i> and arbitrary integers <i>a</i><sub>1</sub>, …, <i>a</i><sub><i>d</i></sub>, we prove almost everywhere convergence of the averages of ∏<sub><i>i</i></sub> <i>f</i><sub><i>i</i></sub>(<i>T</i><sup><i>a</i><sub><i>i</i></sub><i>n</i></sup><i>x</i>) over 1 ≤ <i>n</i> ≤ <i>N</i> whenever <i>f</i><sub><i>i</i></sub> ∈ <i>L</i><sup><i>p</i><sub><i>i</i></sub></sup> and ∑<sub><i>i</i></sub> 1/<i>p</i><sub><i>i</i></sub> ≤ 1. For distinct nonzero coefficients and an ergodic system on a standard probability space, the maximal distal factor is pointwise characteristic for bounded functions.",
+        "zh": "设 <i>T</i> 是概率空间上的可逆保测变换，<i>a</i><sub>1</sub>，…，<i>a</i><sub><i>d</i></sub> 为任意整数。我们证明，若 <i>f</i><sub><i>i</i></sub> ∈ <i>L</i><sup><i>p</i><sub><i>i</i></sub></sup> 且 ∑<sub><i>i</i></sub> 1/<i>p</i><sub><i>i</i></sub> ≤ 1，则乘积 ∏<sub><i>i</i></sub> <i>f</i><sub><i>i</i></sub>(<i>T</i><sup><i>a</i><sub><i>i</i></sub><i>n</i></sup><i>x</i>) 关于 <i>n</i> 的算术平均几乎处处收敛。当各系数互异且非零，系统为标准概率空间上的遍历系统时，最大远端因子是有界函数情形下的逐点特征因子。"
+      }
     },
     {
       "title_html": "Difference-Set Recurrence Along Hardy-Field Sequences",
@@ -146,7 +154,11 @@
         }
       ],
       "home_link_label": "PDF",
-      "selected": true
+      "selected": true,
+      "abstract_html": {
+        "en": "For functions of polynomial growth in a common Hardy field, we characterize when their values simultaneously approach the difference set <i>E</i> − <i>E</i> within any prescribed tolerance on a set of times of positive upper density, for every <i>E</i> ⊂ ℕ of positive upper density. The criterion involves joint intersectivity and an obstruction from irrational constant terms. We also characterize when the return sets contain arbitrarily long intervals and answer two questions of Bergelson, Moreira and Richter in the negative.",
+        "zh": "给定同一 Hardy 域中有限个具有多项式增长的函数，考虑它们的值同时落在差集 <i>E</i> − <i>E</i> 的 ε 邻域内的整数时刻。我们刻画了何时对每个具有正上密度的 <i>E</i> ⊂ ℕ 和每个 ε &gt; 0，这些时刻都构成正上密度集。判据涉及整系数多项式的联合相交性以及无理常数项造成的障碍。我们还刻画了这些时刻集何时包含任意长的整数区间，并否定地回答了 Bergelson、Moreira 和 Richter 提出的两个问题。"
+      }
     },
     {
       "title_html": "Orbit closures under pairwise coprime multiplications",
@@ -156,10 +168,6 @@
       "publication_html": {
         "en": "Preprint, <time datetime=\"2026-11-02\">2 Nov 2026</time>",
         "zh": "预印本，<time datetime=\"2026-11-02\">2026 年 11 月 2 日</time>"
-      },
-      "summary": {
-        "en": "On the d-dimensional torus, d + 1 pairwise coprime integer multipliers greater than one suffice for every totally irrational point to have a dense orbit. With d or fewer such multipliers, we construct a totally irrational point whose orbit closure is nowhere dense.",
-        "zh": "在 d 维环面上，任取 d + 1 个大于 1 且两两互素的整数作为乘子，每个完全无理点的轨道都稠密。若这样的乘子至多有 d 个，我们构造出一个完全无理点，其轨道闭包无处稠密。"
       },
       "status": "preprint",
       "links": [
@@ -185,7 +193,11 @@
         }
       ],
       "home_link_label": "PDF",
-      "selected": true
+      "selected": true,
+      "abstract_html": {
+        "en": "Let <i>a</i><sub>1</sub>, …, <i>a</i><sub><i>r</i></sub> ≥ 2 be pairwise coprime integers. We prove that every totally irrational point of 𝕋<sup><i>d</i></sup> has a dense orbit under these multiplications if and only if <i>r</i> &gt; <i>d</i>. For <i>r</i> ≤ <i>d</i>, we construct totally irrational points with nowhere dense orbit closures. For <i>r</i> &gt; <i>d</i>, every proper closed invariant set for the associated group action on the solenoid is a finite union of rational subgroups translated by torsion points.",
+        "zh": "设 <i>a</i><sub>1</sub>，…，<i>a</i><sub><i>r</i></sub> 是两两互素且均不小于 2 的整数。我们证明，<i>d</i> 维环面上每个完全无理点在这些数生成的乘法半群作用下都有稠密轨道，当且仅当 <i>r</i> &gt; <i>d</i>。当 <i>r</i> ≤ <i>d</i> 时，我们构造了轨道闭包无处稠密的完全无理点。当 <i>r</i> &gt; <i>d</i> 时，对相应螺线群（solenoid）上的群作用，每个真闭不变集都可以表示为有限个有理子群经扭点平移后所得集合的并。"
+      }
     },
     {
       "title_html": "Uniformly positive entropy and mixing in minimal systems",
@@ -209,7 +221,11 @@
           "aria_label": "PDF: arXiv 2611.24665"
         }
       ],
-      "selected": true
+      "selected": true,
+      "abstract_html": {
+        "en": "We prove that a minimal system with uniformly positive entropy of order two is topologically mixing. For any infinite set of times <i>A</i>, mixing along <i>A</i> in a minimal system is equivalent to the distance between <i>T</i><sup><i>n</i></sup><i>U</i> and <i>T</i><sup><i>n</i></sup><i>V</i> tending to zero along <i>A</i> for every pair of nonempty open sets <i>U</i> and <i>V</i>. Equivalently, every standard binary open cover has unbounded complexity along each infinite subset of <i>A</i>.",
+        "zh": "我们证明，具有二阶一致正熵的极小系统必为拓扑混合系统。对任意无限时间集 <i>A</i>，极小系统沿 <i>A</i> 混合，当且仅当对任意两个非空开集 <i>U</i>、<i>V</i>，<i>T</i><sup><i>n</i></sup><i>U</i> 与 <i>T</i><sup><i>n</i></sup><i>V</i> 之间的距离沿 <i>A</i> 趋于零。这也等价于每个标准二元开覆盖沿 <i>A</i> 的任意无限子集的复杂度都无界。"
+      }
     },
     {
       "title_html": "Pointwise convergence of bilinear ergodic averages for commuting transformations",
@@ -377,7 +393,11 @@
           "aria_label": "PDF: arXiv 2501.15622"
         }
       ],
-      "selected": true
+      "selected": true,
+      "abstract_html": {
+        "en": "Suppose that a minimal system is incontractible, or that it satisfies the local Bronstein condition and admits an invariant probability measure. We show that the fibers over a dense <i>G</i><sub>δ</sub> set of full measure in the maximal equicontinuous factor are IT-sets. This settles the second conjecture of Huang, Lian, Shao and Ye and proves their first conjecture for virtually nilpotent groups. For amenable group actions satisfying the local Bronstein condition, we also show that every weakly mean-sensitive set in a minimal system is an IT-set.",
+        "zh": "设极小系统的每个有限次笛卡尔积中极小点都稠密，或该系统满足局部 Bronstein 条件且具有不变概率测度。我们证明，最大等度连续因子上存在一个满测度的稠密 <i>G</i><sub>δ</sub> 集，其上每条纤维都是 IT 集。由此解决了 Huang、Lian、Shao 和 Ye 的第二个猜想，并证明当作用群含有有限指数的幂零子群时，第一个猜想也成立。对于满足局部 Bronstein 条件的可和群极小作用，我们还证明了每个弱平均敏感集都是 IT 集。"
+      }
     },
     {
       "title_html": "Independence, sequence entropy and mean sensitivity for invariant measures",
@@ -401,7 +421,11 @@
           "aria_label": "PDF: arXiv 2501.08069"
         }
       ],
-      "selected": true
+      "selected": true,
+      "abstract_html": {
+        "en": "For actions of countably infinite discrete groups, we prove that every sequence entropy tuple of an invariant probability measure is an IT-tuple. If the group is amenable and the measure is ergodic, then for any tempered Følner sequence the sequence entropy tuples coincide with both the mean-sensitive tuples and the tuples that are sensitive in the mean along that sequence.",
+        "zh": "对可数无限离散群作用，我们证明，任意不变概率测度的序列熵元组都是 IT 元组。若作用群可和且测度遍历，则对任意给定的 tempered Følner 序列，该测度的序列熵元组、沿此序列的平均敏感元组与沿此序列在平均意义下敏感的元组三者一致。"
+      }
     }
   ],
   "talks": [

@@ -14,7 +14,7 @@ python3 scripts/build.py
 
 The generator uses only the Python standard library. Commit both the source data and the generated HTML, sitemap, and robots file. GitHub Pages serves the committed files directly from `main`; it does not run the generator.
 
-Keep the paper array in the intended order: published papers first, followed by preprints. Set `selected: true` only for preprints that should appear in the selected list. Unselected preprints remain in the source data and are not rendered. The first three selected preprints appear on both home pages. Use the optional bilingual `summary` field for a short description. All author orders, publication details, and external links are stored in the data file. Update `updated` only when the site changes. The shared design is in `styles.css`.
+Keep the paper array in the intended order: published papers first, followed by preprints. Set `selected: true` only for preprints that should appear in the selected list. Unselected preprints remain in the source data and are not rendered. The first three selected preprints appear on both home pages. Supply English and Chinese abstracts in `abstract_html.en` and `abstract_html.zh` for every displayed paper. Use inline HTML for mathematical notation. The optional `formalization_note` follows the abstract. All author orders, publication details, and external links are stored in the data file. Update `updated` only when the site changes. The shared design is in `styles.css`.
 
 ## Preview
 
