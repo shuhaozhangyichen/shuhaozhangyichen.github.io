@@ -182,13 +182,23 @@
           }
         },
         {
-          "href": "https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/blob/main/papers/multiplication_orbits.tex",
-          "label": "TeX · GitHub",
-          "aria_label": "TeX source on GitHub — Orbit closures under pairwise coprime multiplications",
+          "href": "https://github.com/shuhaozhangyichen/multiplication_orbits/blob/main/multiplication_orbits.tex",
+          "label": "TeX",
+          "aria_label": "LaTeX source for Orbit closures under pairwise coprime multiplications",
           "zh": {
-            "href": "https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/blob/main/papers/multiplication_orbits.tex",
-            "label": "TeX · GitHub",
-            "aria_label": "在 GitHub 查看 TeX 源文件"
+            "href": "https://github.com/shuhaozhangyichen/multiplication_orbits/blob/main/multiplication_orbits.tex",
+            "label": "TeX",
+            "aria_label": "查看论文的 TeX 源文件"
+          }
+        },
+        {
+          "href": "https://github.com/shuhaozhangyichen/multiplication_orbits",
+          "label": "GitHub",
+          "aria_label": "GitHub repository for Orbit closures under pairwise coprime multiplications",
+          "zh": {
+            "href": "https://github.com/shuhaozhangyichen/multiplication_orbits",
+            "label": "GitHub",
+            "aria_label": "论文的 GitHub 仓库"
           }
         }
       ],
