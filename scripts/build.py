@@ -164,8 +164,8 @@ def paper_links(paper, lang):
     return ''.join(links)
 
 
-def paper_formalization_note(paper, lang):
-    note = paper.get('formalization_note', {}).get(lang)
+def paper_note(paper, lang):
+    note = paper.get('summary', {}).get(lang) or paper.get('formalization_note', {}).get(lang)
     return f'<p class="publication">{escape(note)}</p>' if note else ''
 
 
@@ -173,7 +173,7 @@ def paper_row(paper, index, lang):
     return f'''<li class="paper" id="paper-{index}" value="{index}">
   <span class="paper-number" aria-hidden="true">{index}.</span>
   <div class="paper-body"><h3 class="paper-title">{extlink(paper['title_url'], paper['title_html'])}</h3>
-  <p class="authors">{paper['authors_html']}</p><p class="publication">{paper['publication_html'][lang]}</p>{paper_formalization_note(paper, lang)}</div>
+  <p class="authors">{paper['authors_html']}</p><p class="publication">{paper['publication_html'][lang]}</p>{paper_note(paper, lang)}</div>
   <div class="paper-links">{paper_links(paper, lang)}</div>
 </li>'''
 
@@ -190,8 +190,9 @@ def home(lang):
         biography = f'<p>{escape(first)}。</p><p>我的研究{escape(second)}</p>'
         name = '张书豪 <span class="name-secondary" lang="en">Shuhao Zhang</span>'
     recent = []
-    for paper in [p for p in VISIBLE_PAPERS if p['status'] == 'preprint'][:2]:
-        recent.append(f'''<li><h3 class="paper-title">{extlink(paper['title_url'], paper['title_html'])}</h3><p class="authors">{paper['authors_html']}</p>{paper_formalization_note(paper, lang)}<div class="paper-links">{paper_links(paper, lang)}</div></li>''')
+    for paper in [p for p in VISIBLE_PAPERS if p['status'] == 'preprint'][:3]:
+        publication = f'<p class="publication">{paper["publication_html"][lang]}</p>' if paper.get('summary') else ''
+        recent.append(f'''<li><h3 class="paper-title">{extlink(paper['title_url'], paper['title_html'])}</h3><p class="authors">{paper['authors_html']}</p>{publication}{paper_note(paper, lang)}<div class="paper-links">{paper_links(paper, lang)}</div></li>''')
     return f'''<div class="home-content" id="home">
 <h1 class="home-heading">{name}</h1>
 <p class="contact-line"><a href="mailto:{DATA['email']}">{DATA['email']}</a> · {'中国科学技术大学数学科学学院' if lang == 'zh' else 'School of Mathematical Sciences, USTC'}</p>

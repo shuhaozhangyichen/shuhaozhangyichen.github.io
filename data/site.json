@@ -1,6 +1,6 @@
 {
   "base_url": "https://shuhaozhangyichen.github.io",
-  "updated": "2026-12-12",
+  "updated": "2026-12-27",
   "name": {
     "en": "Shuhao Zhang",
     "zh": "张书豪"
@@ -111,11 +111,11 @@
           "aria_label": "PDF: linear multiple ergodic averages"
         },
         {
-          "href": "https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/blob/main/projects/linear-pointwise-averages/formalization/README.md",
+          "href": "https://github.com/shuhaozhangyichen/linear-pointwise-averages-lean",
           "label": "Lean",
           "aria_label": "Lean verification scope, proofs and axiom lists",
           "zh": {
-            "href": "https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/blob/main/projects/linear-pointwise-averages/formalization/README.zh-CN.md",
+            "href": "https://github.com/shuhaozhangyichen/linear-pointwise-averages-lean/blob/main/README.zh-CN.md",
             "label": "Lean",
             "aria_label": "Lean 验证范围、证明与公理清单"
           }
@@ -143,6 +143,45 @@
           "href": "/papers/difference-set-recurrence-hardy-fields.pdf",
           "label": "PDF",
           "aria_label": "Latest PDF: Difference-Set Recurrence Along Hardy-Field Sequences"
+        }
+      ],
+      "home_link_label": "PDF",
+      "selected": true
+    },
+    {
+      "title_html": "Orbit closures under pairwise coprime multiplications",
+      "title": "Orbit closures under pairwise coprime multiplications",
+      "title_url": "/papers/multiplication_orbits.html",
+      "authors_html": "Zhuowen Guo, Zongrui Hu, <strong>Shuhao Zhang</strong>, Xiaomin Zhou",
+      "publication_html": {
+        "en": "Preprint, <time datetime=\"2026-11-02\">2 Nov 2026</time>",
+        "zh": "预印本，<time datetime=\"2026-11-02\">2026 年 11 月 2 日</time>"
+      },
+      "summary": {
+        "en": "On the d-dimensional torus, d + 1 pairwise coprime integer multipliers greater than one suffice for every totally irrational point to have a dense orbit. With d or fewer such multipliers, we construct a totally irrational point whose orbit closure is nowhere dense.",
+        "zh": "在 d 维环面上，任取 d + 1 个大于 1 且两两互素的整数作为乘子，每个完全无理点的轨道都稠密。若这样的乘子至多有 d 个，我们构造出一个完全无理点，其轨道闭包无处稠密。"
+      },
+      "status": "preprint",
+      "links": [
+        {
+          "href": "/papers/multiplication_orbits.pdf",
+          "label": "PDF",
+          "aria_label": "PDF (36 pages) — Orbit closures under pairwise coprime multiplications",
+          "zh": {
+            "href": "/papers/multiplication_orbits.pdf",
+            "label": "PDF",
+            "aria_label": "论文全文（PDF，36 页）"
+          }
+        },
+        {
+          "href": "https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/blob/main/papers/multiplication_orbits.tex",
+          "label": "TeX · GitHub",
+          "aria_label": "TeX source on GitHub — Orbit closures under pairwise coprime multiplications",
+          "zh": {
+            "href": "https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/blob/main/papers/multiplication_orbits.tex",
+            "label": "TeX · GitHub",
+            "aria_label": "在 GitHub 查看 TeX 源文件"
+          }
         }
       ],
       "home_link_label": "PDF",

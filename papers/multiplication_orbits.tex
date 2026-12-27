@@ -1,0 +1,2021 @@
+% !TeX program = pdflatex
+\documentclass[reqno,11pt]{amsart}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage[colorlinks=true]{hyperref}
+\hypersetup{urlcolor=red,citecolor=blue,
+pdftitle={Orbit closures under pairwise coprime multiplications},
+pdfauthor={Zhuowen Guo, Zongrui Hu, Shuhao Zhang and Xiaomin Zhou}}
+\makeatletter
+\@namedef{subjclassname@2020}{\textup{2020} Mathematics Subject Classification}
+\makeatother
+
+\topmargin=0pt
+\oddsidemargin=0pt
+\evensidemargin=0pt
+\textwidth=15cm
+\textheight=22cm
+\raggedbottom
+\overfullrule=0pt
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+
+\def\N{\mathbb N}
+\def\Z{\mathbb Z}
+\def\Q{\mathbb Q}
+\def\R{\mathbb R}
+\def\T{\mathbb T}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Env}{Env}
+\DeclareMathOperator{\spanQ}{span_{\Q}}
+\parskip 1.0ex
+\numberwithin{equation}{section}
+
+\begin{document}
+\title[Orbit closures under coprime multiplications]{Orbit closures under pairwise coprime multiplications}
+
+\author[Z. Guo]{Zhuowen Guo}
+\author[Z. Hu]{Zongrui Hu}
+\author[S. Zhang]{Shuhao Zhang}
+\author[X. Zhou]{Xiaomin Zhou}
+
+\address[Z. Guo, Z. Hu, and S. Zhang]{School of Mathematical Sciences, University of Science and Technology of China, Hefei, Anhui 230026, P.R. China}
+
+\email[Z. Guo]{guozw0920@mail.ustc.edu.cn}
+\email[Z. Hu]{zongrui@mail.ustc.edu.cn}
+\email[S. Zhang]{yichen12@mail.ustc.edu.cn}
+
+
+\address[X. Zhou]{School of Mathematics and Statistics, Huazhong University of Science and Technology, Wuhan, Hubei 430074, China}
+\email[X. Zhou]{zxm12@mail.ustc.edu.cn}
+
+\subjclass[2020]{Primary: 37B05; Secondary: 37A44, 11J71}
+\keywords{Scalar multiplication, orbit closure, solenoid, rational subgroup}
+\date{2 Nov 2026}
+
+\begin{abstract}
+Let $a_1,\ldots,a_r\ge2$ be pairwise coprime integers. We prove that every totally irrational point of $\T^d$ has a dense orbit under these multiplications if and only if $r>d$. For $r\le d$, we construct totally irrational points with nowhere dense orbit closures. For $r>d$, every proper closed invariant set for the associated group action on the solenoid is a finite union of rational subgroups translated by torsion points.
+\end{abstract}
+
+\maketitle
+\section{Introduction}
+\subsection{Orbit density on tori}
+Let $\T=\R/\Z$. For an integer $a\ge2$, let $T_a:\T^d\to\T^d$ be given by $T_ax=ax$. A set $Y\subseteq\T^d$ is invariant under $T_a$ if $T_aY\subseteq Y$. Two integers $a,b\ge2$ are multiplicatively independent if $a^mb^n=1$, with $m,n\in\Z$, implies $m=n=0$.
+
+Furstenberg \cite[Part IV]{Furstenberg} proved that every infinite closed subset of $\T$ invariant under two multiplicatively independent multiplications is the whole circle. In particular, for every $x\in\T\setminus(\Q/\Z)$,
+$$
+\overline{\{a^mb^nx:m,n\ge0\}}=\T.
+$$
+Boshernitzan \cite{Boshernitzan} gave an elementary proof. Bourgain, Lindenstrauss, Michel and Venkatesh \cite{BLMV} obtained effective versions, including density estimates under Diophantine assumptions.
+
+Further variants in dimension one were obtained by Kra \cite{Kra},
+who studied sums of elements of multiplicative semigroups, and by
+Katz \cite{Katz}, who proved density results for products formed
+from more general integer sequences.
+
+
+In higher dimensions, rational relations give an obstruction to density. A point $x\in\T^d$ is called totally irrational if
+$$
+mx\notin\Q/\Z\qquad\text{for every }0\ne m\in\Z^d,
+$$
+where $m$ is a row vector. Equivalently, for a lift $\widetilde x\in\R^d$, the numbers $1,\widetilde x_1,\ldots,\widetilde x_d$ are linearly independent over $\Q$. This condition is necessary for a dense orbit: if $mx$ has finite order $q$ for some $0\ne m\in\Z^d$, then $m(Dx)\in q^{-1}\Z/\Z$ for every integer $D$.
+
+Total irrationality is not sufficient in every dimension. For any prescribed $r\ge2$ generators whose multiplicative semigroup contains two multiplicatively independent integers, Maucourant \cite[Theorem 2]{Maucourant} constructed a totally irrational point of $\T^{2r}$ with a non-dense orbit. His result does not require the generators to be pairwise coprime.
+
+For three pairwise coprime generators on $\T^2$, a density result was announced by Lindenstrauss and Wang \cite[p. 1308]{LW} and stated in \cite[Theorem 2]{LindenstraussOWR}. Yu \cite[Theorem 1.7]{Yu} gave a different proof for $\times2,\times3,\times5$; see also \cite[Remark 1.8]{Yu}. Our first result determines exactly when total irrationality guarantees density for pairwise coprime generators.
+
+\begin{thm}\label{thm:main}
+Let $d,r\ge1$, and let $a_1,\ldots,a_r\ge2$ be pairwise coprime integers. Then the following statements hold:
+\begin{enumerate}[(i)]
+\item If $r>d$, then for every totally irrational $x\in\T^d$ and every integer $N\ge0$,
+$$
+\overline{\{a_1^{n_1}\cdots a_r^{n_r}x:
+n_i\ge N\text{ for every }i\}}=\T^d.
+$$
+\item If $r\le d$, there exists a totally irrational $x\in\T^d$ whose orbit under $T_{a_1},\ldots,T_{a_r}$ has nowhere dense closure.
+\end{enumerate}
+\end{thm}
+
+For pairwise coprime generators, the counterexamples therefore occur already in dimension $r$, whereas Maucourant's construction uses dimension $2r$. In particular, Theorem~\ref{thm:main}~\textup{(ii)} gives a negative answer to the two-generator question on $\T^2$ due to Furstenberg and recorded in \cite[Question 1]{LindenstraussOWR}; see also \cite[Remark 1.10]{Yu}. It also answers the three-generator question on $\T^3$ in \cite[p. 1127]{LindenstraussOWR}, and the questions about $\times2,\times3,\times5$ in dimensions three, four and five in \cite[Remark 1.11]{Yu}.
+
+The arithmetic assumption on the generators matters. Abramoff, Berend and Kolesnik \cite[Theorem 3.15]{ABK} considered finitely generated multiplicative semigroups containing two multiplicatively independent integers whose generators have a nontrivial common divisor. In every dimension $d\ge2$, they constructed a totally irrational point for which the accumulation set of the orbit is the union of the coordinate circles. Thus multiplicative independence alone cannot replace pairwise coprimality in Theorem~\ref{thm:main}~\textup{(i)}.
+
+\subsection{Closed invariant sets on solenoids}
+We also study the structure of closed invariant sets. Berend \cite{Berend83,Berend84} characterized commutative semigroups of endomorphisms on tori and finite-dimensional connected compact abelian groups for which every infinite closed invariant set is the whole group. Scalar multiplications on $\T^d$ preserve every rational subtorus, so this conclusion is unavailable when $d>1$.
+
+There are nevertheless restrictions on their closed invariant sets. Berend \cite[Theorem 2.1]{BerendMinimal} showed, in particular, that every nonempty minimal closed set invariant under two multiplicatively independent scalar multiplications is a finite orbit of rational points. Meiri and Peres \cite{MP} proved that every nonempty closed set invariant under two relatively prime scalar multiplications has integer Hausdorff dimension.
+
+
+A related question concerns the intersections of sets invariant
+under different multiplications, as formulated by Furstenberg
+\cite{FurstenbergCantor}. For multiplicatively independent integers
+$p,q\ge2$, Feng, Huang and Rao \cite{FHR} proved strict dimension
+drop for intersections of Cantor-$p$ and Cantor-$q$ sets.
+Shmerkin \cite{Shmerkin} and Wu \cite{Wu} subsequently proved
+the sharp dimension bound for intersections of general closed
+$\times p$- and $\times q$-invariant sets. These are
+dimension-theoretic results, whereas our concern is the structure
+of the closed invariant sets themselves.
+
+
+Frantzikinakis, Host and Kra \cite[Proposition 4]{FHK} gave a direct proof that such a nonempty closed set contains a rational point with denominators coprime to the generators. Their statement only requires multiplicative independence and also allows fixed coordinate powers $s^{\ell_1},\ldots,s^{\ell_d}$ of each semigroup element $s$, where $\ell_j\ge1$. This conclusion also follows from Berend's minimal-set theorem. The proof in \cite{FHK} is an elementary coordinate induction used in applications to Bohr recurrence.
+
+A related structure problem concerns diagonal self-joinings of toral automorphisms. Suppose that a faithful $\Z^s$-Cartan action on $\T^n$ contains a totally irreducible automorphism and $s\ge3$. Lindenstrauss and Wang \cite[Theorem 1.5(1)]{LW} proved that every infinite proper closed set in $(\T^n)^2$ which is invariant and topologically transitive under the diagonal action is a finite disjoint union of parallel translates of an $n$-dimensional invariant subtorus. The irreducibility condition is imposed on the action on $\T^n$; its diagonal self-joining is already reducible. Our scalar actions have a different structure, and we consider arbitrary proper closed invariant sets in every dimension.
+
+To state our structure theorem, we pass to a solenoid on which the multiplications are invertible. Fix pairwise coprime integers $a_1,\ldots,a_r\ge2$, and put
+$$
+B=a_1\cdots a_r,\qquad S=\{p\text{ prime}:p\mid B\},\qquad R_S=\Z[B^{-1}],
+$$
+and define
+$$
+X_{S,d}=\left(\R^d\times\prod_{p\in S}\Q_p^d\right)/\Delta R_S^d.
+$$
+Here $\Q_p$ is the field of $p$-adic numbers, and $\Delta$ denotes the diagonal embedding. This is the standard solenoid dual to the discrete group $R_S^d$; see \cite[Chapter II, \S1]{Berend84}. It is isomorphic to $\varprojlim(\T^d,\times B)$, so it is the natural extension of $\times B$ on $\T^d$; see Lemma~\ref{lem:torus-coordinates}. Each $a_i$ acts on $X_{S,d}$ by an automorphism. We refer to \cite{Schmidt} for general background on algebraic dynamical systems.
+
+For $L\ge1$, let
+$$
+\Gamma_L=\left\{\prod_{i=1}^r a_i^{Ln_i}:n_i\in\Z\right\}.
+$$
+A set $Y\subseteq X_{S,d}$ is $\Gamma_L$-invariant if $gY=Y$ for every $g\in\Gamma_L$. Let $E\le\Q^d$ be a rational subspace, and let $E^\perp$ be the space of rational rows annihilating $E$. The associated rational subgroup is
+$$
+H_E^S=\{z\in X_{S,d}:mz=0\text{ for every }m\in E^\perp\cap\Z^d\}.
+$$
+The row equation takes values in $X_{S,1}$. For an abelian group $X$, write $\Tor(X)$ for its subgroup of torsion points. A set $\tau+H_E^S$ with $\tau\in\Tor(X_{S,d})$ is called a rational torsion coset.
+
+\begin{thm}\label{thm:structure}
+Suppose $r>d$ and $L\ge1$. Every proper closed $\Gamma_L$-invariant subset of $X_{S,d}$ is a finite union of rational torsion cosets $\tau+H_E^S$ with $E\ne\Q^d$. The empty union is allowed.
+\end{thm}
+
+The following consequence gives the corresponding criterion for a dense group orbit. Its proof is included in Section~\ref{sec:structure}.
+
+\begin{cor}\label{cor:group-density}
+Suppose $r>d$ and $L\ge1$. For every $z\in X_{S,d}$, the orbit $\Gamma_Lz$ is dense in $X_{S,d}$ if and only if $mz\notin\Tor(X_{S,1})$ for every $0\ne m\in\Z^d$.
+\end{cor}
+
+The corresponding problem for invariant measures on the circle has a parallel history. Lyons \cite{Lyons} proved that a non-atomic probability measure invariant under two relatively prime multiplications is Lebesgue measure if one multiplication is exact. Rudolph \cite[Theorem 4.9]{Rudolph} proved the Lebesgue conclusion under joint ergodicity and positive entropy for one multiplication. Johnson \cite{Johnson} extended this conclusion to nonlacunary multiplicative semigroups, that is, semigroups containing two multiplicatively independent integers. This is usually called the Rudolph--Johnson theorem.
+
+Host \cite{Host} related this problem to normality in other bases and obtained another proof and extensions of Rudolph's result. Parry \cite{Parry} gave another proof of Rudolph's theorem. Hochman and Shmerkin \cite[\S10.5]{HS} obtained a proof of the Rudolph--Johnson theorem using entropy and dimension growth under convolution. For higher rank actions, Katok and Spatzier \cite{KS,KSCorrections} established measure rigidity for hyperbolic abelian actions using positive entropy and additional ergodicity or total nonsymplecticity assumptions.
+
+Einsiedler and Lindenstrauss \cite[Theorem 1.3]{EL} treated commuting automorphisms of solenoids with no virtually cyclic factors, including reducible actions. For an ergodic invariant probability measure, passage to a finite-index subgroup gives a decomposition into finitely many ergodic components, each invariant under translations by a closed subgroup, with a zero-entropy quotient. This measure statement does not give a finite description of arbitrary closed invariant sets: a measure supported on such a set need not have positive entropy or full support. Theorem~\ref{thm:structure} gives a closed-set classification for the scalar actions considered here.
+
+\subsection{Proof outline}
+For $r>d$, we first prove that every proper closed $\Gamma_L$-invariant set is contained in finitely many kernels of nonzero integer rows; see Proposition~\ref{prop:finite-cover}. Its proof is by induction on $d$. In each smaller dimension $k\le d-1$, the inequality $r\ge k+2$ gives room to expand one prime block while keeping the others bounded.
+
+In Section~\ref{sec:arithmetic}, we establish estimates that make this expansion uniform near rational subgroups. Lemma~\ref{lem:normalization} gives bounded rational relations between normalized rows. Lemma~\ref{lem:escape} then gives uniform escape from a finite union of row kernels, and Proposition~\ref{prop:stopping} combines this escape with expansion to a prescribed scale. Controlling an orbit while avoiding known invariant subsets also appears in \cite[Lemma 5.5]{LW}. Here the subsets to be avoided may have positive dimension, and the estimates are used through the dimension induction.
+
+In Section~\ref{sec:structure}, we describe the union of the positive-dimensional rational fibers contained in a proper invariant set as a union of rational torsion cosets; see Lemma~\ref{lem:complete-fibers}. Near the cosets used in the induction, and away from lower-dimensional subsets, Lemma~\ref{lem:local-normal} shows that the quotient coordinate belongs to the image of the real factor. Together with Proposition~\ref{prop:local-saturation}, this gives density for points with no nonzero torsion relation. Lemma~\ref{lem:finiteization} then gives the finite covering. Applying the covering inside its rational cosets proves Theorem~\ref{thm:structure}; applying it to the positive tails proves Theorem~\ref{thm:main}~\textup{(i)}.
+
+For Theorem~\ref{thm:main}~\textup{(ii)}, it suffices to construct a counterexample in dimension $r$. Maucourant's construction \cite[\S4]{Maucourant} uses two coordinates for each generator. We instead use the $r+1$ rows
+$$
+-\ell_1-\cdots-\ell_r,\quad \ell_1,\ldots,\ell_r,
+$$
+where $\ell_1,\ldots,\ell_r$ are the coordinate rows. Any $r$ of them form a unimodular matrix. We assign $r$ rows to the generators and successively exchange an assigned row with the unused one. Lemma~\ref{lem:exchange} uses congruences to make each exchange while controlling all orbit points in a finite exponent box. The resulting rational points converge to a totally irrational point whose orbit stays in a fixed small neighborhood of the row kernels.
+
+Section~\ref{sec:prelim} records the preliminary results. Section~\ref{sec:arithmetic} contains the arithmetic estimates, Section~\ref{sec:structure} proves the structure and density results, and Section~\ref{sec:sharpness} constructs the counterexamples. The elementary solenoid calculations are given in Appendix~\ref{app:coordinates}.
+
+\section{Preliminaries}\label{sec:prelim}
+We fix the notation and record the preliminary results. The elementary solenoid properties are proved in Appendix~\ref{app:coordinates}.
+
+\subsection{General notation}
+We write $\N=\{1,2,\ldots\}$, $\N_0=\{0,1,2,\ldots\}$, and use $\Z,\Q,\R$ for the integers, rational numbers and real numbers. All logarithms are natural. The closure of a set $A$ is denoted by $\overline A$. A set is called nowhere dense if the interior of its closure is empty. For positive $b_j$, the notation $a_j=o(b_j)$ means $a_j/b_j\to0$ in the indicated limit.
+
+Vectors are columns unless specified as rows. Thus $mx=\sum_jm_jx_j$ for a row $m=(m_1,\ldots,m_d)$ and a column $x=(x_1,\ldots,x_d)^{\mathsf T}$. We use $\operatorname{GL}_d(\Z)$ for the integer $d\times d$ matrices with determinant $1$ or $-1$. These matrices are called unimodular, and their inverses also have integer entries. The vectors $e_j$ are the standard coordinate columns. For a subgroup $N\le\Z^d$, its rank is $\dim_\Q(\spanQ N)$.
+
+Throughout Sections~\ref{sec:prelim}--\ref{sec:structure}, fix pairwise coprime integers $a_1,\ldots,a_r\ge2$, with $r\ge2$. Put
+$$
+B=\prod_{i=1}^ra_i,\qquad S_i=\{p\text{ prime}:p\mid a_i\},\qquad
+S=\bigcup_{i=1}^rS_i.
+$$
+We call each $S_i$ a prime block. These sets are nonempty and pairwise disjoint. The localization
+$$
+R_S=\Z[B^{-1}]=\{c/B^n:c\in\Z,\ n\in\N_0\}
+$$
+consists of the rational numbers whose reduced denominators have prime divisors only in $S$. A nonzero element $u\in R_S$ is called a unit if $u^{-1}\in R_S$. For $L\ge1$, we use
+$$
+\Gamma_L=\left\{\prod_i a_i^{Ln_i}:n_i\in\Z\right\},\qquad
+\Gamma_L^+=\left\{\prod_i a_i^{Ln_i}:n_i\in\N_0\right\},
+$$
+and write $\Gamma_{-i,L}=\{\prod_{j\ne i}a_j^{Ln_j}:n_j\in\Z\}$ when generator $a_i$ is omitted.
+
+\subsection{Local coordinates and characters}
+For background on $p$-adic numbers, see~\cite[Chapters 3--4]{Gouvea}. For a prime $p$, write a nonzero rational number as $x=p^na/b$, where $p\nmid ab$. The exponent $n$ is uniquely determined. Define
+$$
+v_p(x)=n,\qquad |x|_p=p^{-n},\qquad v_p(0)=+\infty,\qquad |0|_p=0.
+$$
+The completion of $\Q$ for this absolute value is denoted by $\Q_p$, and $\Z_p=\{x\in\Q_p:|x|_p\le1\}$ is the ring of $p$-adic integers. For $x\in\Q_p$, the fractional part $\{x\}_p$ is the sum of the negative-power terms in its $p$-adic expansion. It satisfies
+$$
+\{x\}_p\in\Z[p^{-1}]\cap[0,1),\qquad x-\{x\}_p\in\Z_p.
+$$
+Fractional parts of vectors are taken coordinatewise. Set $\Q_\infty=\R$ and
+$$
+\|v\|_\nu=\max_j|v_j|_\nu\qquad(v\in\Q_\nu^d),
+$$
+where $|\cdot|_\infty$ is the usual absolute value. For a real row $m$, let $\|m\|_1=\sum_j|m_j|$.
+
+We use the standard solenoid model described in~\cite[Chapter II, \S1]{Berend84}. Put
+$$
+\mathbb A_S^d=\R^d\times\prod_{p\in S}\Q_p^d,\qquad
+\Delta c=(c,(c)_{p\in S}),\qquad
+X_{S,d}=\mathbb A_S^d/\Delta R_S^d.
+$$
+We use $X_{S,0}=\{0\}$. Write $\mathfrak q_{S,d}$ for the quotient map and $[v]$ for the class of $v$. Thus $[v]=[w]$ exactly when $v-w=\Delta c$ for some $c\in R_S^d$. An integer matrix acts on every local component by the same formula:
+$$
+A[v]=[(Av_\nu)_\nu].
+$$
+Multiplication by an element of $R_S$ is well defined; multiplication by a unit is an automorphism. In particular, $\Gamma_L$ acts by automorphisms, and $\Gamma_M\subseteq\Gamma_L$ whenever $L\mid M$.
+
+A character of a topological abelian group is a continuous homomorphism to the unit circle. Its character group $\widehat G$ carries the compact-open topology. This is pointwise convergence when $G$ is discrete, and $\widehat G$ is discrete when $G$ is compact. Pontryagin duality identifies a locally compact abelian group with its double dual by evaluation; see~\cite[Chapter 6]{Morris}. In the present coordinates, the character associated with a row $\xi\in R_S^d$ is
+\begin{equation}\label{eq:characters}
+\chi_\xi([v])=\exp\left(2\pi i\left(\xi v_\infty-\sum_{p\in S}\{\xi v_p\}_p\right)\right).
+\end{equation}
+For a subgroup $H\le X_{S,d}$, its annihilator is
+$$
+H^\perp=\{\xi\in R_S^d:\chi_\xi(h)=1\text{ for every }h\in H\}.
+$$
+For the annihilator identities used below, see~\cite[Chapter 7, Proposition 38 and Theorem 27]{Morris}.
+
+\begin{lem}\label{lem:coordinates}
+The subgroup $\Delta R_S^d$ is discrete and closed, and $X_{S,d}$ is a compact connected metrizable abelian group. Formula~\eqref{eq:characters} defines continuous characters and identifies $\widehat{X_{S,d}}$ with the discrete group $R_S^d$. These characters separate points. Moreover, for every subgroup $H\le X_{S,d}$,
+$$
+\overline H=\bigcap_{\xi\in H^\perp}\ker\chi_\xi.
+$$
+\end{lem}
+
+For $\nu\in S\cup\{\infty\}$, let $\iota_\nu:\Q_\nu^d\to X_{S,d}$ send a vector to the class with that vector at $\nu$ and zero at every other place. For a prime block $S_i$, put
+$$
+V_i^{(d)}=\prod_{p\in S_i}\Q_p^d,\qquad
+\jmath_i(v)=\sum_{p\in S_i}\iota_p(v_p).
+$$
+For every representative $v$, we have $[v]=\iota_\infty(v_\infty)+\sum_i\jmath_i(v_{S_i})$. The components depend on the representative. Put
+$$
+\mathcal B_d=(-1/3,1/3)^d\times\prod_{p\in S}\Z_p^d.
+$$
+
+\begin{lem}\label{lem:local-representatives}
+The maps $\iota_\nu$ and $\jmath_i$ are continuous and injective, with torsion-free images. The restriction of $\mathfrak q_{S,d}$ to $\mathcal B_d$ is a homeomorphism onto an open neighborhood of zero.
+\end{lem}
+
+Define the following maps to the torus:
+$$
+\pi_0([v])=v_\infty-\sum_{p\in S}\{v_p\}_p+\Z^d,\qquad
+\pi_j^{(M)}(z)=\pi_0(B^{-Mj}z)\quad(M\ge1,\ j\ge0).
+$$
+The map $\pi_0:X_{S,d}\to\T^d$ is a continuous surjective homomorphism and commutes with integer matrices. Recall that
+$$
+\varprojlim(\T^d,\times B^M)
+=\{(x_j)_{j\ge0}:x_j\in\T^d,\ B^Mx_{j+1}=x_j\text{ for all }j\ge0\}
+$$
+has the subspace topology inherited from the product. For an open set $U\subseteq\T^d$, the set $(\pi_j^{(M)})^{-1}(U)$ is called a cylinder at depth $j$.
+
+\begin{lem}\label{lem:torus-coordinates}
+For every $M\ge1$, the following hold.
+\begin{enumerate}[(i)]
+\item The map
+$
+z\longmapsto(\pi_j^{(M)}(z))_{j\ge0}
+$
+is an isomorphism of topological groups from $X_{S,d}$ onto $\varprojlim(\T^d,\times B^M)$.
+
+\item The coordinates $\pi_j^{(M)}$ separate points, and the cylinders form a basis for the topology of $X_{S,d}$.
+
+\item If a compact subset $K\subseteq X_{S,d}$ satisfies
+$$
+\pi_j^{(M)}(K)=\T^d
+\qquad\text{for every }j\ge0,
+$$
+then $K=X_{S,d}$.
+\end{enumerate}
+\end{lem}
+
+The three lemmas are proved in Subsection \ref{app:local}. We fix compatible translation-invariant metrics on the solenoids and denote their distances by $\dist$. For a nonempty set $K$, write $\dist(x,K)=\inf_{y\in K}\dist(x,y)$. For nonempty compact subsets, the Hausdorff distance is
+$$
+d_{\rm H}(K_1,K_2)=\max\left\{\sup_{x\in K_1}\dist(x,K_2),\ \sup_{y\in K_2}\dist(y,K_1)\right\}.
+$$
+We shall use the following standard properties. The nonempty compact subsets of a compact metric space form a compact metric space under $d_{\rm H}$. A Hausdorff limit of compact subgroups is again a compact subgroup.
+
+\subsection{Rational subgroups and quotients}\label{sec:annihilator}
+Let $E$ be a $k$-dimensional $\Q$-linear subspace of $\Q^d$. Its annihilator in the rational row space is
+$$
+E^\perp=\{m\in\Q^d:mv=0\text{ for every }v\in E\}.
+$$
+For $K=\R$ or $\Q_p$, the notation $E\otimes_\Q K$ means the $K$-linear span of a rational basis of $E$. Recall the rational subgroup
+$$
+H_E^S=\{z\in X_{S,d}:mz=0\text{ for every }m\in E^\perp\cap\Z^d\}.
+$$
+Here and below, a row equation on a solenoid takes values in $X_{S,1}$.
+
+A subgroup $N\le\Z^d$ is said to be saturated if $qm\in N$, where $q\in\Z\setminus\{0\}$ and $m\in\Z^d$, implies $m\in N$. It is standard that a saturated subgroup $N\le\Z^d$ is a direct summand of $\Z^d$. Therefore, any basis of $N$ over $\Z$ can be extended to a basis of $\Z^d$ over $\Z$.
+
+The lattice $E^\perp\cap\Z^d$ is saturated of rank $d-k$. Choose a basis $m_1,\ldots,m_{d-k}$ and let $A_E$ have these rows. Extend them to the last rows of $U_E\in\operatorname{GL}_d(\Z)$, and put
+$$
+A_E=\begin{pmatrix}m_1\\ \vdots\\m_{d-k}\end{pmatrix},\qquad
+J_E=U_E^{-1}(0\ I_{d-k})^{\mathsf T}.
+$$
+Then $\ker_\Q A_E=E$ and $A_EJ_E=I_{d-k}$. The matrices are chosen from $E$ alone, independently of the prime set. We use $A_Ez$ as the quotient coordinate of $z$ modulo $H_E^S$.
+
+\begin{lem}\label{lem:rational-coordinates}
+For every rational subspace $E\le\Q^d$ of dimension $k$,
+$$
+U_E(H_E^S)=X_{S,k}\times\{0\}^{d-k},
+\qquad
+\ker A_E=H_E^S.
+$$
+The homomorphism $A_E:X_{S,d}\to X_{S,d-k}$ is surjective and induces a topological group isomorphism
+$$
+X_{S,d}/H_E^S\cong X_{S,d-k}.
+$$
+\end{lem}
+
+By Lemma \ref{lem:rational-coordinates}, $H_E^S$ is connected and $\Gamma_L$-invariant. We also need the following identities.
+
+\begin{lem}\label{lem:rational-identities}
+For rational subspaces $E,F\le\Q^d$,
+$$
+(H_E^S)^\perp=R_S^d\cap E^\perp,\qquad
+\overline{\iota_\infty(E\otimes_\Q\R)}=H_E^S.
+$$
+Furthermore,
+$$
+H_E^S+H_F^S=H_{E+F}^S.
+$$
+\end{lem}
+
+Both lemmas are proved in Subsection \ref{app:integer}.
+
+\subsection{Torsion points and row kernels}
+For an abelian group $X$ and a nonzero integer $n$, put
+$$
+X[n]=\{x\in X:nx=0\},\qquad \Tor(X)=\bigcup_{n\ge1}X[n].
+$$
+We have the following properties of torsion points.
+
+\begin{lem}\label{lem:torsion}
+For every nonzero integer $n$, multiplication by $n$ on $X_{S,d}$ is surjective, and
+\begin{equation}\label{eq:torsion}
+X_{S,d}[n]\cong R_S^d/nR_S^d
+\cong(\Z/n_0\Z)^d,
+\end{equation}
+where $n_0$ is the largest divisor of $|n|$ coprime to $B$. The torsion points of $X_{S,d}$ are precisely the classes
+$[\Delta q]$ with $q\in\Q^d$, and their orders are coprime to $B$.
+In particular, $\Tor(X_{S,d})$ is countable. For every $L\ge1$ and every finite set of torsion points, some $\Gamma_M$ with $L\mid M$ fixes all these points.
+\end{lem}
+
+For a rational torsion coset $\tau+H_E^S$, we call $E$ its direction. The coset is a rational torsion hyperplane when $\dim E=d-1$. For $z\in X_{S,d}$, define the lattice of torsion relations by
+$$
+N(z)=\{m\in\Z^d:mz\in\Tor(X_{S,1})\}.
+$$
+Thus $N(z)=\{0\}$ if and only if $z$ has no nonzero torsion relation. The following lemma gives a corresponding choice of coordinates.
+
+\begin{lem}\label{lem:torsion-splitting}
+The subgroup $N(z)\le\Z^d$ is saturated. Let $e=d-\rank N(z)$. There exists $U\in\operatorname{GL}_d(\Z)$ whose first $d-e$ rows form a basis of $N(z)$ and such that
+$$
+Uz=(\theta,\eta)\in X_{S,d-e}\times X_{S,e},
+\qquad
+\theta\in\Tor(X_{S,d-e}),\quad N(\eta)=\{0\}.
+$$
+\end{lem}
+
+We will use finite unions of kernels of nonzero integer rows:
+\begin{equation}\label{eq:kernel-obstacle}
+C=\bigcup_{j=1}^h\ker(m_j:X_{S,k}\to X_{S,1}),\qquad 0\ne m_j\in\Z^k.
+\end{equation}
+We allow $h=0$, giving the empty set. A nonzero integer row is called primitive if the greatest common divisor of its entries is $1$. For a row that is not primitive, its kernel may have several connected components.
+
+\begin{lem}\label{lem:row-kernels}
+The kernel of every nonzero integer row $m:X_{S,k}\to X_{S,1}$ is a finite union of rational torsion hyperplanes. Every set $C$ in \eqref{eq:kernel-obstacle} is closed, $\Gamma_L$-invariant for every $L\ge1$, and has empty interior. Conversely, every proper rational torsion coset in $X_{S,k}$ is contained in the kernel of a nonzero integer row.
+\end{lem}
+
+The three torsion and row-kernel lemmas are proved in Subsection \ref{app:torsion}.
+
+\subsection{Normalized prime blocks}
+For each prime block, we use the following gauge. For $p\in S_i$, put
+$$
+\omega_{i,p}=\frac{v_p(a_i)\log p}{\log a_i}>0,\qquad
+\sum_{p\in S_i}\omega_{i,p}=1.
+$$
+For $v=(v_p)_{p\in S_i}\in V_i^{(k)}$, define
+\begin{equation}\label{eq:block-gauge}
+\|v\|_{(i)}=\max_{p\in S_i}\|v_p\|_p^{1/\omega_{i,p}}.
+\end{equation}
+For a rational scalar $c$, use the same notation $\|c\|_{(i)}=\max_{p\in S_i}|c|_p^{1/\omega_{i,p}}$. If $g=\prod_j a_j^{Ln_j}\in\Gamma_L$, set
+$$
+g_\infty=g,\qquad \rho_i(g)=a_i^{-Ln_i}.
+$$
+Coprimality determines the exponents uniquely. Thus $\rho_i$ is well defined and is multiplicative.
+
+Recall that a metric is an ultrametric if $d(x,z)\le\max\{d(x,y),d(y,z)\}$. The block gauges have the following properties.
+
+\begin{lem}\label{lem:block-metrics}
+The function $(v,w)\mapsto\|v-w\|_{(i)}$ is an ultrametric on $V_i^{(k)}$ inducing the product topology, and its closed balls are compact. For any finite family $v^{(j)}\in V_i^{(k)}$ and rational coefficients $\lambda_j$ satisfying $|\lambda_j|_p\le1$ for every $p\in S_i$,
+$$
+\left\|\sum_j\lambda_jv^{(j)}\right\|_{(i)}
+\le\max_j\|v^{(j)}\|_{(i)}.
+$$
+For every $g\in\Gamma_L$ and $v\in V_i^{(k)}$,
+\begin{equation}\label{eq:block-scaling}
+\|gv\|_{(i)}=\rho_i(g)\|v\|_{(i)},\qquad
+g_\infty\prod_{j=1}^r\rho_j(g)=1.
+\end{equation}
+\end{lem}
+
+If $S_i=\{p\}$, then $\omega_{i,p}=1$ and \eqref{eq:block-gauge} is the usual $p$-adic maximum norm. We also have the following bound.
+
+\begin{lem}\label{lem:block-product}
+Let $Q_0\ge1$ be an integer coprime to $B$. For every nonzero $c\in Q_0^{-1}R_S$,
+\begin{equation}\label{eq:block-product}
+|c|_\infty\prod_{i=1}^r\|c\|_{(i)}
+\ge Q_0^{-1}.
+\end{equation}
+\end{lem}
+
+The proofs are given in Subsection \ref{app:blocks}.
+
+\subsection{Local saturation}
+We first deduce the one-dimensional case from Furstenberg's theorem.
+
+\begin{lem}\label{lem:circle}
+For every $L\ge1$, every proper closed $\Gamma_L$-invariant subset of $X_{S,1}$ is a finite set of torsion points.
+\end{lem}
+
+\begin{proof}
+Let $Y\subsetneq X_{S,1}$ be closed and $\Gamma_L$-invariant, and put $F=\pi_0(Y)$. Then $F$ is closed and $a_i^LF=F$ for every $i$. Coprimality makes $a_1^L,a_2^L$ multiplicatively independent. By Furstenberg's theorem~\cite{Furstenberg}, either $F$ is finite or $F=\T$.
+
+Since $B^{-Lj}\in\Gamma_L$, all inverse-limit projections of $Y$ agree:
+$$
+\pi_j^{(L)}(Y)=\pi_0(B^{-Lj}Y)=F\qquad(j\ge0).
+$$
+If $F=\T$, Lemma \ref{lem:torus-coordinates}\textup{(iii)} gives $Y=X_{S,1}$. Thus $F$ is finite. When $F\ne\varnothing$, multiplication by $B^L$ permutes $F$, so $(B^{Lh}-1)F=0$ for some $h\ge1$. Every inverse-limit coordinate of $(B^{Lh}-1)y$ then vanishes for $y\in Y$. Coordinate separation gives
+$$
+Y\subseteq X_{S,1}[B^{Lh}-1],
+$$
+a finite group by Lemma \ref{lem:torsion}. The empty case is immediate.
+\end{proof}
+
+For a real vector or a vector in a prime block, respectively, define
+\begin{align*}
+\Env(v)&=\{m\in\Q^d:mv=0\}^\perp,\\
+\Env((v_p)_{p\in S_i})&=\{m\in\Q^d:mv_p=0\text{ for every }p\in S_i\}^\perp.
+\end{align*}
+Here $m$ is a rational row, and the orthogonal complement is taken in the rational column space. We call $\Env(v)$ the rational envelope of $v$. Its meaning is given by the next lemma.
+
+\begin{lem}\label{lem:local-spans}
+The space $\Env(v)$ is the smallest rational subspace $W\le\Q^d$ satisfying $v\in W\otimes_\Q\R$ in the real case, or $v_p\in W\otimes_\Q\Q_p$ for every $p\in S_i$ in the block case. Also, $\Env(v)=\{0\}$ if and only if $v=0$.
+
+The following identities hold:
+$$
+\overline{\{\iota_\infty(tv):t>0\}}=H_{\Env(v)}^S
+\qquad(v\in\R^d),
+$$
+$$
+\overline{\jmath_i\left(\prod_{p\in S_i}\Q_pv_p\right)}
+=H_{\Env(v)}^S
+\qquad(v\in V_i^{(d)}).
+$$
+\end{lem}
+
+\begin{proof}
+Let $N_v$ be the row space in the definition and set $E=N_v^\perp$. A rational matrix with row space $N_v$ has the same rank over $\Q$, $\R$ and $\Q_p$: its nonzero rational minors remain nonzero in each field. Its nullspace over $K=\R$ or $\Q_p$ is therefore $E\otimes_\Q K$. If another rational subspace $F$ contains the local vectors after scalar extension, then $F^\perp\subseteq N_v$ and hence $E\subseteq F$. This proves minimality, and also $E=0$ exactly when $v=0$.
+
+For real $v$, let $K$ be the closure of $\{\iota_\infty(tv):t>0\}$. It contains zero and is closed under addition. For $x\in K$, choose strictly increasing positive integers $n_j$ for which $n_jx$ converges. Then
+$$
+(n_{j+1}-n_j)x\to0,\qquad (n_{j+1}-n_j-1)x\to-x.
+$$
+The second sequence belongs to $K$, so $K$ is a subgroup. Its annihilator is
+$$
+K^\perp=\{\xi\in R_S^d:\exp(2\pi it\xi v)=1\text{ for every }t>0\}
+=R_S^d\cap E^\perp.
+$$
+Lemmas~\ref{lem:coordinates} and~\ref{lem:rational-identities} give $K=H_E^S$.
+
+For a finite block, put $W_v=\jmath_i(\prod_{p\in S_i}\Q_pv_p)$. If $\xi v_p=0$ for every $p$, then $\chi_\xi$ is trivial on $W_v$. If $\xi v_p\ne0$ at one prime, taking $t=(p\xi v_p)^{-1}$ at that place gives
+$$
+\chi_\xi(\iota_p(tv_p))=\exp(-2\pi i/p)\ne1.
+$$
+Thus $W_v^\perp=R_S^d\cap E^\perp$, and the same two lemmas give $\overline{W_v}=H_E^S$.
+\end{proof}
+
+\begin{prop}\label{prop:local-saturation}
+Let $Y\subseteq X_{S,d}$ be closed and $\Gamma_L$-invariant, and let $\tau\in\Tor(X_{S,d})$. If $\tau+\iota_\infty(v)\in Y$ for some $v\in\R^d$, then
+$$
+\tau+H_{\Env(v)}^S\subseteq Y.
+$$
+The same conclusion holds if $\tau+\jmath_i(v)\in Y$ for some $v\in V_i^{(d)}$.
+\end{prop}
+
+\begin{proof}
+Put $E=\Env(v)$. There is nothing to prove if $v=0$. By Lemma \ref{lem:torsion}, choose a multiple $M$ of $L$ such that $\Gamma_M$ fixes $\tau$.
+
+The irrationality of $\log a_1/\log a_2$ implies that $\Gamma_M$ is dense in $\R_{>0}$. Thus $\tau+\iota_\infty(tv)\in Y$ for every $t>0$. Lemma~\ref{lem:local-spans} gives $\tau+H_E^S\subseteq Y$.
+
+Let $v\in V_i^{(d)}$ and choose $j\ne i$. A positive power $h$ of $a_j^M$ satisfies $h\equiv1\pmod p$ for every $p\in S_i$, and $h\equiv1\pmod4$ if $2\in S_i$. Put $t_p=v_p(h-1)$. Corollary \ref{cor:independent-units} gives
+$$
+\overline{\{(h^n)_{p\in S_i}:n\in\Z\}}=\prod_{p\in S_i}(1+p^{t_p}\Z_p).
+$$
+For a fixed $N\ge0$, apply $a_i^{-MN}h^n\in\Gamma_M$ to the given point and take limits. This gives $\tau+c_N+K_N\subseteq Y$, where
+$$
+c_N=\jmath_i((a_i^{-MN}v_p)_p),\qquad
+K_N=\jmath_i\left(\prod_{p\in S_i}a_i^{-MN}p^{t_p}\Z_pv_p\right).
+$$
+Each $K_N$ is a compact additive subgroup. Since $v_p(a_i)>0$ at every prime of the block, these subgroups increase with $N$ and
+$$
+\bigcup_{N\ge0}K_N=\jmath_i\left(\prod_{p\in S_i}\Q_pv_p\right).
+$$
+By Lemma \ref{lem:local-spans}, this union is dense in $H_E^S$. A finite $\varepsilon$-net for $H_E^S$ can be chosen from the union and is contained in a single $K_N$. It follows that $d_{\rm H}(K_N,H_E^S)\to0$. Since $c_N\in H_E^S$, translation invariance gives
+$$
+d_{\rm H}(c_N+K_N,H_E^S)=d_{\rm H}(K_N,H_E^S)\longrightarrow0.
+$$
+Taking limits in $\tau+c_N+K_N\subseteq Y$ proves the assertion.
+\end{proof}
+
+\section{Arithmetic separation}\label{sec:arithmetic}
+In this section, we prove Lemma \ref{lem:escape} and Proposition \ref{prop:stopping}. They will be used to keep orbit points a fixed distance from a finite union of row kernels.
+
+\subsection{Row normalization and uniform escape}
+We first choose multiples of the rows so that the coefficients of their relations are integral at every prime in $S$.
+
+\begin{lem}\label{lem:normalization}
+Let $m_1,\ldots,m_h\in\Z^k\setminus\{0\}$. There exist integers $K,Q_0\ge1$ with $\gcd(Q_0,B)=1$ and a constant $H\ge2$ such that the rows $n_i=B^{Ki}m_i$ satisfy the following properties.
+
+\begin{enumerate}[(i)]
+\item $\ker n_i=\ker m_i$ on $X_{S,k}$ for every $1\le i\le h$.
+
+\item Given $j_0,\ldots,j_k\in\{1,\ldots,h\}$, not necessarily distinct, there exist an index $s\in\{0,\ldots,k\}$ and coefficients $\lambda_t\in Q_0^{-1}\Z$, $t\ne s$, such that
+\begin{equation}\label{eq:row-dependence}
+n_{j_s}=\sum_{t\ne s}\lambda_tn_{j_t},
+\qquad
+1+\sum_{t\ne s}|\lambda_t|\le H.
+\end{equation}
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+If $h\le k$, any $k+1$ selected indices have a repetition. Take $K=Q_0=1$ and $H=2$, and express one repeated row as the other. Assume henceforth that $h\ge k+1$.
+
+For each $I=\{i_0<\cdots<i_k\}\subseteq\{1,\ldots,h\}$, choose a relation
+$$
+m_{i_s}=\sum_{t<s}c_tm_{i_t}
+$$
+with rational coefficients. Such a relation exists by taking the first row dependent on its predecessors. There are only finitely many choices of $I$. Choose $K\ge1$ so large that
+$$
+|B^{K(i_s-i_t)}c_t|_p\le1\qquad(p\in S)
+$$
+for every coefficient in the chosen relations. With $n_i=B^{Ki}m_i$, these become
+$$
+n_{i_s}=\sum_{t<s}\lambda_tn_{i_t},\qquad
+|\lambda_t|_p\le1\quad(p\in S),\qquad
+\lambda_t=B^{K(i_s-i_t)}c_t.
+$$
+All $\lambda_t$ are integral at the primes in $S$. Their denominators therefore have a common multiple $Q_0$ coprime to $B$. Choose $H\ge2$ bounding $1+\sum_{t<s}|\lambda_t|$ in every relation.
+
+For $k+1$ distinct indices, use the corresponding relation and give coefficient zero to unused rows. A repeated index is treated by a coefficient $1$. This proves~\textup{(ii)}. Since multiplication by $B^{Ki}$ is an automorphism of $X_{S,1}$, the identity $\ker n_i=\ker m_i$ proves~\textup{(i)}.
+\end{proof}
+
+For $t+\Z\in\T$, write $\|t+\Z\|_\T=\min_{n\in\Z}|t-n|$. Fix a nonempty union $C=\bigcup_{i=1}^h\ker m_i\subseteq X_{S,k}$ and take the normalized rows $n_i$ from Lemma \ref{lem:normalization}. Define
+$$
+f(y)=\min_{1\le i\le h}\|n_iy\|_\T\qquad(y\in\T^k).
+$$
+\begin{lem}\label{lem:escape}
+Suppose $r>k$ and $L\ge1$. There exist constants $\eta_L,\varepsilon_{C,L}>0$ such that
+\begin{enumerate}[(i)]
+\item for every $y\in\T^k$ with $f(y)>0$, some $D\in\Gamma_L^+$ satisfies $f(Dy)\ge\eta_L$;
+
+\item for every $x\in X_{S,k}\setminus C$, some $g\in\Gamma_L$ satisfies
+$$
+\dist(gx,C)\ge\varepsilon_{C,L}.
+$$
+\end{enumerate}
+The constants are independent of $x$ and $y$.
+\end{lem}
+
+\begin{proof}
+We first prove (i), and then deduce (ii).
+
+\smallskip
+\noindent\textbf{Step 1. Escape on the torus.}
+Choose $k+1$ distinct generators and denote their $L$th powers by $b_0,\ldots,b_k$. Let $Q_0,H$ be the constants in Lemma \ref{lem:normalization}, and choose $\eta=\eta_L>0$ with
+$$
+HQ_0b_0\cdots b_k\eta<1.
+$$
+We claim that
+\begin{equation}\label{eq:positive-expansion}
+0<f(y)<\eta\quad\Longrightarrow\quad
+f(b_sy)=b_sf(y)\text{ for some }0\le s\le k.
+\end{equation}
+The inequality $f(b_sy)\le b_sf(y)$ always holds. Suppose that it is strict for every $s$. Choose a real lift $\widetilde y$ and a row $n_{j_s}$ attaining $f(b_sy)$. Taking a nearest integer to $b_sn_{j_s}\widetilde y$ gives
+$$
+n_{j_s}\widetilde y=c_s+d_s,\qquad c_s\in b_s^{-1}\Z,\qquad
+|d_s|=b_s^{-1}f(b_sy)<f(y).
+$$
+Use \eqref{eq:row-dependence} for these $k+1$ rows. For its selected index $s$, put
+$$
+J=c_s-\sum_{t\ne s}\lambda_tc_t=-d_s+\sum_{t\ne s}\lambda_td_t.
+$$
+Then
+$$
+J\in(Q_0b_0\cdots b_k)^{-1}\Z,\qquad
+|J|<Hf(y)<(Q_0b_0\cdots b_k)^{-1},
+$$
+so $J=0$. For $p\mid b_s$, all $c_t$ with $t\ne s$ and all $\lambda_t$ are $p$-integral, by coprimality. Therefore
+$$
+c_s=\sum_{t\ne s}\lambda_tc_t\in\Z_p\qquad(p\mid b_s).
+$$
+Together with $c_s\in b_s^{-1}\Z$, this implies $c_s\in\Z$. It follows that
+$$
+f(y)\le\|n_{j_s}y\|_\T\le|d_s|<f(y),
+$$
+a contradiction proving \eqref{eq:positive-expansion}.
+
+If $f(y)\ge\eta$, take $D=1$. Otherwise, repeatedly use \eqref{eq:positive-expansion} as long as the value is below $\eta$. At each step,
+$$
+f(y_{n+1})=b_{s_n}f(y_n)\ge2f(y_n),\qquad y_{n+1}=b_{s_n}y_n.
+$$
+Since $f\le1/2$, the procedure stops after finitely many steps. The product of the selected $b_{s_n}$ belongs to $\Gamma_L^+$ and proves~\textup{(i)}.
+
+\smallskip
+\noindent\textbf{Step 2. Escape on the solenoid.}
+Set
+$$
+K_* =\{w\in X_{S,k}:f(\pi_0w)\ge\eta_L\}.
+$$
+The zero set of each $y\mapsto n_iy$ is a proper closed subgroup of $\T^k$, so their finite union has empty interior. Thus some $y$ satisfies $f(y)>0$. Part~\textup{(i)} and surjectivity of $\pi_0$ show that $K_*$ is nonempty. It is compact and disjoint from $C$, so
+$$
+\varepsilon_{C,L}=\dist(K_*,C)>0.
+$$
+For $x\notin C$, all $n_ix$ are nonzero. Lemma \ref{lem:torus-coordinates} gives, for each $i$, a depth $j_i$ with $\pi_{j_i}^{(L)}(n_ix)\ne0$. The bonding relations imply nonvanishing at every larger depth. Taking $j=\max_i j_i$ gives
+$$
+f(\pi_0(B^{-Lj}x))=\min_i\|\pi_j^{(L)}(n_ix)\|_\T>0.
+$$
+By part~\textup{(i)}, some $D\in\Gamma_L^+$ satisfies $f(\pi_0(DB^{-Lj}x))\ge\eta$. Hence $g=DB^{-Lj}\in\Gamma_L$ has $gx\in K_*$ and $\dist(gx,C)\ge\varepsilon_{C,L}$.
+\end{proof}
+
+As a consequence of Lemma \ref{lem:escape}, we obtain the following finite covering result.
+
+\begin{lem}\label{lem:finiteization}
+Suppose $r>k$ and $L\ge1$. If a closed $\Gamma_L$-invariant set $Z\subseteq X_{S,k}$ is covered by kernels of nonzero integer rows, then finitely many such kernels cover $Z$.
+\end{lem}
+
+\begin{proof}
+Suppose, for a contradiction, that $Z$ is not covered by finitely many row kernels. Let $\mathcal F$ be the family of closed $\Gamma_L$-invariant subsets of $Z$ with this property. Every member is still covered by row kernels, since it is contained in $Z$.
+
+Let $\{F_\alpha\}$ be a nonempty decreasing chain in $\mathcal F$, and fix a nonempty finite union $C$ of row kernels. Every $F_\alpha$ contains a point outside $C$. Invariance and Lemma \ref{lem:escape}\textup{(ii)} give
+$$
+F_\alpha\cap\{x:\dist(x,C)\ge\varepsilon_{C,L}\}\ne\varnothing.
+$$
+The constant is independent of $\alpha$. These compact sets form a chain, so their intersection is nonempty. Thus $\bigcap_\alpha F_\alpha$ is not contained in $C$. As this holds for every finite union $C$, the intersection belongs to $\mathcal F$. Zorn's lemma gives a minimal member $Z_0$.
+
+By Baire category, some member of the countable closed cover
+$$
+Z_0=\bigcup_{0\ne m\in\Z^k}(Z_0\cap\ker m)
+$$
+has nonempty relative interior in $Z_0$. For this $m$, the set
+$$
+Z_1=\overline{Z_0\setminus\ker m}
+=Z_0\setminus\operatorname{int}_{Z_0}(Z_0\cap\ker m)
+$$
+is a proper closed $\Gamma_L$-invariant subset of $Z_0$. By minimality, $Z_1$ is covered by finitely many row kernels. Together with $\ker m$, these kernels cover $Z_0$, a contradiction.
+\end{proof}
+
+\subsection{Expansion of one block}
+We next prove Proposition \ref{prop:stopping}. For $t\ge1$ and $z=[v]\in X_{S,1}$, define
+\begin{equation}\label{eq:quotient-distance}
+\|z\|_t=\inf_{c\in R_S}\max\left\{
+\frac{|v_\infty-c|}{t},\ \max_{1\le i\le r}\|v_{S_i}-c\|_{(i)}\right\}.
+\end{equation}
+The maximum in \eqref{eq:quotient-distance} is the distance from $v$ to $\Delta c$ for a translation-invariant metric on $\mathbb A_S^1$. By Lemma \ref{lem:block-metrics}, this metric is compatible with the product topology. The triangle inequality passes to the quotient. If $\|[v]\|_t=0$, some $\Delta c_n$ converge to $v$; closedness of $\Delta R_S$ then gives $[v]=0$. Open quotient balls are the images of open balls upstairs. Thus $d_t(z,w)=\|z-w\|_t$ is a compatible translation-invariant metric on $X_{S,1}$, and
+$$
+t^{-1}\|z\|_1\le\|z\|_t\le\|z\|_1.
+$$
+For a nonempty $C=\bigcup_{j=1}^h\ker m_j$, take the normalized rows $n_j$ and set
+$$
+F_t(x)=\min_{1\le j\le h}\|n_jx\|_t.
+$$
+This is a continuous function with zero set $C$, and $F_1\ge F_t$.
+
+\begin{prop}\label{prop:stopping}
+Suppose $r\ge k+2$ and $L\ge1$. Let $C\subseteq X_{S,k}$ be a finite union of kernels of nonzero integer rows, possibly empty, and let $K\subseteq X_{S,k}\setminus C$ be nonempty and compact. Fix $1\le i\le r$. There exist a compact set $K'\subseteq X_{S,k}\setminus C$ and constants $R_i,D_i>1$ such that, for every $x\in K$ and all real numbers $0<\sigma<\delta$, some $g\in\Gamma_L$ satisfies
+\begin{equation}\label{eq:stopping}
+\begin{aligned}
+gx&\in K',& 1&\le g_\infty<R_i,\\
+\delta&\le\rho_i(g)\sigma<D_i\delta,&
+\rho_j(g)&\le1\quad(j\ne i).
+\end{aligned}
+\end{equation}
+The set $K'$ and the constants $R_i,D_i$ are independent of $x,\sigma,\delta$.
+\end{prop}
+
+\begin{proof}
+We prove the proposition in three steps.
+
+\smallskip
+\noindent\textbf{Step 1. Choose the multipliers.}
+Put $R_i=a_i^L$. Choose distinct indices $j_0,\ldots,j_k$ different from $i$, and powers $b_s=a_{j_s}^{Lq_s}>R_i$. For $1\le t<R_i$, set
+$$
+\ell_s(t)=\lfloor\log_{R_i}(b_st)\rfloor,\qquad u_s(t)=b_sR_i^{-\ell_s(t)}.
+$$
+Then $\ell_s(t)\ge1$, $u_s(t)\in\Gamma_L$, and
+\begin{equation}\label{eq:candidates}
+\begin{aligned}
+1&\le u_s(t)t<R_i,& R_i&\le\rho_i(u_s(t))<R_ib_s,\\
+\rho_{j_s}(u_s(t))&=b_s^{-1},&
+\rho_j(u_s(t))&=1\quad(j\notin\{i,j_s\}).
+\end{aligned}
+\end{equation}
+
+\smallskip
+\noindent\textbf{Step 2. Preserve separation from the kernels.}
+Assume first that $C\ne\varnothing$. Take $Q_0,H$ from Lemma \ref{lem:normalization}, and choose $\eta_0>0$ with
+$$
+HR_i\left(\prod_{s=0}^kb_s\right)\eta_0^{r+1}<Q_0^{-1}.
+$$
+We claim that, for $0<\eta\le\eta_0$,
+\begin{equation}\label{eq:selection}
+F_t(x)\ge\eta\quad\Longrightarrow\quad
+F_{u_s(t)t}(u_s(t)x)\ge\eta\text{ for some }0\le s\le k.
+\end{equation}
+Suppose every choice fails. For each $s$, select a normalized row $n_{\alpha_s}$ satisfying
+$$
+\|n_{\alpha_s}u_s(t)x\|_{u_s(t)t}<\eta.
+$$
+Fix a representative $\widetilde x$. Use \eqref{eq:quotient-distance} and divide by the unit $u_s(t)$ to write
+$$
+n_{\alpha_s}\widetilde x=\Delta c_s+\varepsilon_s,\qquad c_s\in R_S.
+$$
+The bounds in \eqref{eq:candidates} give
+\begin{equation}\label{eq:local-errors}
+\begin{aligned}
+|\varepsilon_{s,\infty}|&<t\eta,&
+\|\varepsilon_{s,S_i}\|_{(i)}&<\eta/R_i,\\
+\|\varepsilon_{s,S_{j_s}}\|_{(j_s)}&<b_s\eta,&
+\|\varepsilon_{s,S_j}\|_{(j)}&<\eta\quad(j\notin\{i,j_s\}).
+\end{aligned}
+\end{equation}
+Only block $j_s$ may have error larger than $\eta$. Apply \eqref{eq:row-dependence} to the selected rows and let $s_*$ be its distinguished index. The resulting rational error is
+$$
+J=c_{s_*}-\sum_{s\ne s_*}\lambda_sc_s\in Q_0^{-1}R_S,\qquad
+\Delta J=-\varepsilon_{s_*}+\sum_{s\ne s_*}\lambda_s\varepsilon_s.
+$$
+By \eqref{eq:local-errors}, the real triangle inequality and the ultrametric inequalities on the prime blocks give
+$$
+|J|_\infty<Ht\eta,\qquad
+\prod_{j=1}^r\|J\|_{(j)}\le\left(\prod_{s=0}^kb_s\right)\eta^r.
+$$
+Here the coefficients $\lambda_s$ are integral at every prime in $S$. Since $t<R_i$,
+$$
+|J|_\infty\prod_{j=1}^r\|J\|_{(j)}
+<HR_i\left(\prod_{s=0}^kb_s\right)\eta^{r+1}<Q_0^{-1}.
+$$
+Lemma \ref{lem:block-product} forces $J=0$.
+
+At block $j_{s_*}$, every $\varepsilon_s$ with $s\ne s_*$ has gauge below $\eta$. Since $J=0$, we have
+$$
+\|\varepsilon_{s_*,S_{j_{s_*}}}\|_{(j_{s_*})}
+\le\max_{s\ne s_*}\|\varepsilon_{s,S_{j_{s_*}}}\|_{(j_{s_*})}<\eta.
+$$
+The errors on all prime blocks for row $n_{\alpha_{s_*}}$ are below $\eta$, and its real error is below $t\eta$. Consequently $F_t(x)\le\|n_{\alpha_{s_*}}x\|_t<\eta$, a contradiction proving \eqref{eq:selection}.
+
+\smallskip
+\noindent\textbf{Step 3. Stop at the required scale.}
+Choose $0<\eta\le\eta_0$ with $\eta<\min_KF_1$, and put
+$$
+K'=\{x:F_1(x)\ge\eta\},\qquad D_i=R_i\max_{0\le s\le k}b_s.
+$$
+The set $K'$ is compact and disjoint from $C$. Put $g_0=1$ and $t_0=1$. Inductively, suppose
+$$
+F_{t_n}(g_nx)\ge\eta,\qquad
+1\le t_n=(g_n)_\infty<R_i,\qquad
+\rho_i(g_n)\ge R_i^n,\qquad
+\rho_j(g_n)\le1\quad(j\ne i).
+$$
+By \eqref{eq:selection}, choose $s_n$ and put
+$$
+g_{n+1}=u_{s_n}(t_n)g_n,\qquad
+ t_{n+1}=u_{s_n}(t_n)t_n
+$$
+so that $F_{t_{n+1}}(g_{n+1}x)\ge\eta$. Formula~\eqref{eq:candidates} preserves the other inequalities. Since $F_1\ge F_{t_n}$, we also have $g_nx\in K'$ for every $n$.
+
+Because $\rho_i(g_n)\ge R_i^n$, there is a least $n\ge1$ with $\rho_i(g_n)\sigma\ge\delta$. The preceding step and \eqref{eq:candidates} give
+$$
+\delta\le\rho_i(g_n)\sigma
+=\rho_i(u_{s_{n-1}}(t_{n-1}))\rho_i(g_{n-1})\sigma
+<D_i\delta.
+$$
+Thus $g=g_n$ satisfies \eqref{eq:stopping}. The choices of $K',R_i,D_i$ are independent of $x,\sigma,\delta$.
+
+If $C=\varnothing$, take $K'=X_{S,k}$ and choose any $u_s(t)$ at each stage. The same scaling bounds and stopping rule prove \eqref{eq:stopping}.
+\end{proof}
+
+\section{Proofs of Theorem~\ref{thm:structure} and Theorem~\ref{thm:main}~\textup{(i)}}
+\label{sec:structure}
+In this section, we prove Theorem~\ref{thm:structure} and Theorem~\ref{thm:main}~\textup{(i)}. To do this, we first establish the following proposition.
+
+\begin{prop}\label{prop:finite-cover}
+Suppose $r>d$ and $L\ge1$. Every proper closed $\Gamma_L$-invariant
+set in $X_{S,d}$ is contained in a finite union of kernels of nonzero
+integer rows $X_{S,d}\to X_{S,1}$.
+\end{prop}
+
+The case $d=1$ follows from Lemma \ref{lem:circle}. We use induction on $d$. The induction hypothesis is as follows.
+
+\smallskip
+\noindent\textbf{Hypothesis $(H_d)$.}
+Proposition \ref{prop:finite-cover} holds in every dimension $1\le k<d$, for every tuple of $r>k$ pairwise coprime generators and every $L\ge1$.
+
+\smallskip
+Notice that $(H_d)$ applies to every tuple of pairwise coprime generators, including the tuple obtained by omitting one generator. It has the following consequence.
+
+\begin{lem}\label{lem:orbit-density}
+Assume $(H_d)$. For every $1\le k<d$, $r>k$,
+and $L\ge1$, every $x\in X_{S,k}$ with $N(x)=\{0\}$
+satisfies
+$
+\overline{\Gamma_Lx}=X_{S,k}.
+$
+\end{lem}
+
+\begin{proof}
+If the orbit closure were proper, $(H_d)$ would put it inside $\bigcup_{j=1}^h\ker m_j$ for nonzero integer rows $m_j$. Then $m_jx=0$ for some $j$, contrary to $N(x)=\{0\}$.
+\end{proof}
+
+Throughout the next three subsections, assume $d\ge2$, $r>d$, $L\ge1$ and $(H_d)$, and fix a proper closed $\Gamma_L$-invariant set $Y\subsetneq X_{S,d}$.
+
+\subsection{Rational fibers}
+A set $x+H_E^S$ is called a rational fiber. It is the fiber $A_E^{-1}(A_Ex)$ of the quotient map $A_E$. Here $x$ is arbitrary; it is not required to be a torsion point. Let
+$$
+\mathcal A(Y)=\{x\in X_{S,d}:x+H_E^S\subseteq Y\text{ for some }0\ne E\le\Q^d\}.
+$$
+Thus $\mathcal A(Y)$ is the union of the positive-dimensional rational fibers contained in $Y$. Since $gH_E^S=H_E^S$, the set $\mathcal A(Y)$ is $\Gamma_L$-invariant. The following lemma does not require $(H_d)$.
+
+\begin{lem}\label{lem:fibers-closed}
+For every closed set $Y\subseteq X_{S,d}$, the set $\mathcal A(Y)$ is closed.
+\end{lem}
+
+\begin{proof}
+Let $x_n\to x$ with $x_n+H_{E_n}^S\subseteq Y$ and $E_n\ne0$. Passing to a subsequence, the compact subgroups $H_{E_n}^S$ converge in Hausdorff distance to a compact subgroup $H$.
+
+Fix a character $\chi_\xi$, with $\xi\in R_S^d$. Each $H_{E_n}^S$ is connected, so its character image is either $\{1\}$ or the whole unit circle. Uniform continuity gives Hausdorff convergence of these images to $\chi_\xi(H)$. Since the two possible images have positive Hausdorff distance, Lemma \ref{lem:rational-identities} yields
+$$
+\chi_\xi|_H=1\quad\Longleftrightarrow\quad
+\xi E_n=0\text{ for all sufficiently large }n.
+$$
+For $k\ge1$, put $W_k=\spanQ\bigcup_{n\ge k}E_n$. The spaces $W_k$ are nonzero and decreasing. A strict inclusion lowers their dimension, so they eventually stabilize at a nonzero rational subspace $W$. Hence
+$$
+\xi E_n=0\text{ eventually}\quad\Longleftrightarrow\quad\xi W=0,
+$$
+and therefore
+$$
+H^\perp=R_S^d\cap W^\perp=(H_W^S)^\perp.
+$$
+Character separation gives $H=H_W^S$. For $h\in H_W^S$, choose $h_n\in H_{E_n}^S$ with $h_n\to h$. Closedness of $Y$ gives $x+h=\lim_n(x_n+h_n)\in Y$. Thus $x+H_W^S\subseteq Y$ and $x\in\mathcal A(Y)$.
+\end{proof}
+
+Under $(H_d)$, we have the following description of $\mathcal A(Y)$.
+
+\begin{lem}\label{lem:complete-fibers}
+Under the standing assumptions,
+$$
+\mathcal A(Y)
+=
+\bigcup_{\substack{
+\tau\in\Tor(X_{S,d}),\ E\le\Q^d\\
+0<\dim E<d,\ \tau+H_E^S\subseteq Y
+}}
+(\tau+H_E^S).
+$$
+In particular, $\mathcal A(Y)$ is a countable union of rational torsion cosets, and every point of $\mathcal A(Y)$ has a nonzero torsion relation.
+\end{lem}
+
+\begin{proof}
+Choose $x\in\mathcal A(Y)$ and $0\ne E\le\Q^d$ with $x+H_E^S\subseteq Y$. Properness gives $\dim E<d$. For every $g\in\Gamma_L$,
+$$
+gx+H_E^S=g(x+H_E^S)\subseteq Y,
+$$
+so $\overline{\Gamma_Lx}+H_E^S\subseteq Y$.
+
+Suppose $N(x)=\{0\}$. A nonzero torsion relation $\ell A_Ex$ would give a nonzero relation on $x$, since $A_E$ has full row rank. Thus $N(A_Ex)=\{0\}$, and Lemma \ref{lem:orbit-density} gives
+$$
+A_E(\overline{\Gamma_Lx})=\overline{\Gamma_LA_Ex}=X_{S,d-\dim E}.
+$$
+Because $\ker A_E=H_E^S$, every point of the ambient solenoid differs from a point of $\overline{\Gamma_Lx}$ by an element of $H_E^S$. This implies
+$$
+X_{S,d}=\overline{\Gamma_Lx}+H_E^S\subseteq Y,
+$$
+a contradiction. Hence $N(x)\ne\{0\}$.
+
+If $x$ is torsion, the original fiber $x+H_E^S$ already has the required form. Otherwise, Lemma \ref{lem:torsion-splitting} gives $U\in\operatorname{GL}_d(\Z)$ with
+$$
+Ux=(\theta,\eta)\in X_{S,d-e}\times X_{S,e},\qquad
+\theta\text{ torsion},\quad N(\eta)=\{0\},\quad 1\le e<d.
+$$
+Choose a multiple $M$ of $L$ fixing $\theta$. Lemma \ref{lem:orbit-density} gives $\overline{\Gamma_M\eta}=X_{S,e}$. Since $U$ commutes with the scalar action,
+$$
+\overline{\Gamma_Mx}=U^{-1}(\overline{\Gamma_M(\theta,\eta)})
+=U^{-1}(\{\theta\}\times X_{S,e}).
+$$
+Put
+$$
+\tau=U^{-1}(\theta,0),\qquad F=U^{-1}(\{0\}\times\Q^e).
+$$
+The definition of the rational subgroup gives
+$$
+H_F^S=U^{-1}(\{0\}\times X_{S,e}).
+$$
+Consequently,
+$$
+x\in\tau+H_F^S=\overline{\Gamma_Mx}\subseteq Y.
+$$
+Here $\tau$ is torsion and $0<\dim F<d$.
+
+The reverse inclusion follows from the definition of $\mathcal A(Y)$. There are countably many torsion points by Lemma \ref{lem:torsion}, and countably many rational subspaces because each is spanned by a finite list from $\Q^d$. Finally, a nonzero row annihilating the direction of a proper rational torsion coset takes a torsion value at every point of that coset.
+\end{proof}
+
+\subsection{Deleting a prime block}
+Fix $i$ and put
+$$
+T=S\setminus S_i,\qquad R_T=\Z\bigl[(\prod_{j\ne i}a_j)^{-1}\bigr].
+$$
+By Lemma \ref{lem:coordinates}, $X_{S,d}$ is identified with the character group of the discrete group $R_S^d$. The dual of the embedding map from $R_T^d$ to $R_S^d$ gives a map $\varpi_i:X_{S,d}\to X_{T,d}$; see~\cite[Chapter 7, Theorem 27]{Morris}. Its coordinate formula and the following properties are proved in Subsection \ref{app:deletion}.
+
+\begin{lem}\label{lem:block-deletion}
+The map $\varpi_i$ is a surjective homomorphism commuting with integer
+matrices and $\Gamma_{-i,L}$. For every rational subspace $E\le\Q^d$,
+\begin{equation}\label{eq:deletion}
+\ker\varpi_i=\jmath_i\left(\prod_{p\in S_i}\Z_p^d\right),
+\qquad \varpi_i(H_E^S)=H_E^T.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:deletion-limit}
+X_{S,d}\cong\varprojlim(X_{T,d},\times a_i),\qquad
+\varpi_{i,n}=\varpi_i\circ a_i^{-n},\qquad
+a_i\varpi_{i,n+1}=\varpi_{i,n},
+\end{equation}
+and the coordinates $\varpi_{i,n}$ separate points. Finally,
+\begin{equation}\label{eq:deleted-torsion}
+\varpi_i\jmath_i(v)\in\Tor(X_{T,d})\qquad(v\in V_i^{(d)}).
+\end{equation}
+\end{lem}
+
+In \eqref{eq:deletion-limit}, division by $a_i^n$ occurs on $X_{S,d}$. The bonding map on $X_{T,d}$ is not assumed invertible. We will use all the coordinates $\varpi_{i,n}$ in the next lemma.
+
+\begin{lem}\label{lem:original-point}
+Let $z\in Y$. If $\varpi_i(z)$ has a nonzero torsion relation,
+then either $z$ is torsion or there exist a torsion point $b$ and a
+rational subspace $F$ with $0<\dim F<d$ such that
+$$
+z\in b+H_F^S\subseteq\overline{\Gamma_Lz}\subseteq Y.
+$$
+\end{lem}
+
+\begin{proof}
+Assume that $z$ is not torsion and put $Y_z=\overline{\Gamma_Lz}$. We divide the proof into two steps.
+
+\smallskip
+\noindent\textbf{Step 1. Obtain a rational fiber.}
+Set $\xi_n=\varpi_{i,n}z$. Since $a_i^n\xi_n=\xi_0$, the torsion-relation lattice is independent of $n$. Indeed, a torsion value $m\xi_n$ makes $m\xi_0$ torsion; conversely, $qm\xi_0=0$ implies $qa_i^nm\xi_n=0$. Write
+$$
+N=N(\xi_0),\qquad E=(\spanQ N)^\perp,\qquad e=\dim E<d.
+$$
+The basis construction in Lemma \ref{lem:torsion-splitting}, applied to this single lattice, gives one integer change of coordinates valid at every depth. In those coordinates,
+$$
+\xi_n=(\theta_n,\eta_n)\in X_{T,d-e}\times X_{T,e},\qquad
+\theta_n\text{ torsion},\quad N(\eta_n)=\{0\},
+$$
+and $E=\{0\}\times\Q^e$.
+
+For each $n$, choose a multiple $M_n$ of $L$ such that $\Gamma_{-i,M_n}$ fixes $\theta_n$. If $e>0$, Lemma \ref{lem:orbit-density} applies because $r-1\ge d>e$. If $e=0$, use $X_{T,0}=\{0\}$. Thus
+$$
+\overline{\Gamma_{-i,M_n}\xi_n}=\{\theta_n\}\times X_{T,e}.
+$$
+The maps $\varpi_{i,n}$ commute with $\Gamma_{-i,L}$, so
+\begin{equation}\label{eq:depth-fiber}
+\varpi_{i,n}(z+H_E^S)=\{\theta_n\}\times X_{T,e}
+\subseteq\varpi_{i,n}(Y_z).
+\end{equation}
+For any $y\in z+H_E^S$, the compact sets
+$$
+Y_z\cap\varpi_{i,n}^{-1}(\varpi_{i,n}y)\qquad(n\ge0)
+$$
+are nonempty by \eqref{eq:depth-fiber}. They are nested by \eqref{eq:deletion-limit}. Compactness makes their intersection nonempty, and coordinate separation makes it equal to $\{y\}$. Hence $z+H_E^S\subseteq Y_z$. Applying $g\in\Gamma_L$ gives $gz+H_E^S\subseteq Y_z$. Taking closures yields
+\begin{equation}\label{eq:fiber-invariance}
+Y_z+H_E^S=Y_z.
+\end{equation}
+
+\smallskip
+\noindent\textbf{Step 2. Obtain a torsion translate.}
+Write $z=(\alpha,\beta)$ in the same coordinates. The value $\varpi_i(\alpha)=\theta_0$ is torsion. By \eqref{eq:deletion}, there are $q\ge1$ and $v\in\prod_{p\in S_i}\Z_p^{d-e}$ such that
+$$
+q\alpha=\jmath_i(v).
+$$
+Set $\tau_0=\alpha-\jmath_i(v/q)$, so $q\tau_0=0$. Then
+$$
+z=b+h+\jmath_i(w),\qquad
+b=(\tau_0,0),\quad h=(0,\beta)\in H_E^S,\quad w_p=(v_p/q,0).
+$$
+By \eqref{eq:fiber-invariance}, $b+\jmath_i(w)\in Y_z$. Proposition \ref{prop:local-saturation} gives $b+H_{\Env(w)}^S\subseteq Y_z$. Adding $H_E^S$ and using Lemma \ref{lem:rational-identities}, we obtain
+$$
+z\in b+H_{E+\Env(w)}^S\subseteq Y_z.
+$$
+The direction is nonzero, since otherwise $z=b$ would be torsion. It is proper because $Y_z\subseteq Y\ne X_{S,d}$. Returning to the original integer coordinates proves the assertion.
+\end{proof}
+
+\begin{cor}\label{cor:hyperplane-lift}
+Let $A:X_{S,d}\to X_{S,d-1}$ be induced by an integer matrix of rank
+$d-1$. If $A(Y)=X_{S,d-1}$, then $Y$ contains a rational torsion
+hyperplane $b+H_F^S$ satisfying $A(F)=\Q^{d-1}$.
+\end{cor}
+
+\begin{proof}
+Choose $p\in S_i$ and $v=(v_1,\ldots,v_{d-1})^\top\in\Z_p^{d-1}$ with coordinates independent over $\Q$. They can be chosen successively because each finite rational span is countable and $\Z_p$ is uncountable. By $A(Y)=X_{S,d-1}$, choose $z\in Y$ with $Az=\iota_p(v)$. Injectivity and torsion-freeness of $\iota_p$ show that $z$ is not torsion. Since $v$ is $p$-integral, \eqref{eq:deletion} gives
+$$
+A\varpi_i(z)=\varpi_i(Az)=0.
+$$
+As $A$ has positive rank, $\varpi_i(z)$ has a nonzero torsion relation. Lemma \ref{lem:original-point} supplies
+$$
+z\in b+H_F^S\subseteq Y,\qquad 0<\dim F<d.
+$$
+If $A(F)\ne\Q^{d-1}$, choose $0\ne\ell\in\Z^{d-1}$ annihilating $A(F)$. Then
+$$
+\iota_p(\ell v)=\ell Az=\ell Ab
+$$
+is torsion, forcing $\ell v=0$. This contradicts the choice of $v$. Hence $A(F)=\Q^{d-1}$ and $\dim F=d-1$.
+\end{proof}
+
+\subsection{Quotient coordinates near a rational torsion coset}
+Write $\mathcal A=\mathcal A(Y)$. For each positive-dimensional rational torsion coset $Q\subseteq Y$, put
+$$
+D_Q=Q\cap\overline{\mathcal A\setminus Q},
+$$
+and let $\mathcal Q(Y)$ consist of the cosets with $D_Q\ne Q$. We first show that
+\begin{equation}\label{eq:dense-cosets}
+\overline{\bigcup_{Q\in\mathcal Q(Y)}Q}=\mathcal A.
+\end{equation}
+Indeed, Lemmas~\ref{lem:fibers-closed} and~\ref{lem:complete-fibers} make $\mathcal A$ compact and cover it by countably many closed rational torsion cosets. A nonempty relatively open subset $O\subseteq\mathcal A$ is locally compact, hence a Baire space. Some $O\cap Q$ has nonempty interior in $O$, and therefore in $\mathcal A$. An interior point is outside $\overline{\mathcal A\setminus Q}$, so $Q\in\mathcal Q(Y)$ and $Q$ meets $O$. This proves \eqref{eq:dense-cosets}.
+
+Fix $Q=\tau+H_E^S\in\mathcal Q(Y)$, with $k=\dim E$. Then $1\le k<d$. Choose a multiple $M$ of $L$ fixing $\tau$. The sets $Q,D_Q$ are $\Gamma_M$-invariant. Apply $(H_d)$ to $D_Q-\tau\subsetneq H_E^S\cong X_{S,k}$ to obtain
+\begin{equation}\label{eq:internal-obstacle}
+D_Q\subseteq C_Q\subsetneq Q,
+\end{equation}
+where $C_Q-\tau$ is a finite union of kernels of nonzero integer rows on $H_E^S\cong X_{S,k}$. We take $C_Q=\varnothing$ when $D_Q=\varnothing$. Fix such a $C_Q$ for each coset used below.
+
+Recall the notation $A_E$ and $H_E^S$ from Subsection~\ref{sec:annihilator}.
+
+\begin{lem}\label{lem:normal-spanning}
+If $Y=\overline{\Gamma_Lz}$ is proper and $N(z)=\{0\}$, then
+$$
+\spanQ\bigcup_{\tau+H_E^S\in\mathcal Q(Y)}E^\perp=\Q^d.
+$$
+\end{lem}
+
+\begin{proof}
+If their span were proper, there would be a rational line $V$ contained in every direction $E$ occurring in $\mathcal Q(Y)$. Each such coset is invariant under addition of $H_V^S$ by Lemma \ref{lem:rational-identities}. Taking closures in \eqref{eq:dense-cosets} gives
+$$
+\mathcal A+H_V^S=\mathcal A.
+$$
+The full row rank of $A_V$ and $N(z)=\{0\}$ imply $N(A_Vz)=\{0\}$. $(H_d)$ and Lemma~\ref{lem:orbit-density} therefore gives $A_V(Y)=X_{S,d-1}$. Corollary \ref{cor:hyperplane-lift} supplies a hyperplane $P=\tau_0+H_F^S\subseteq Y$ with $A_V(F)=\Q^{d-1}$. Thus $F+V=\Q^d$. Since $P\subseteq\mathcal A$, and Lemma \ref{lem:rational-identities} implies
+$$
+X_{S,d}=P+H_V^S\subseteq\mathcal A\subseteq Y,
+$$
+a contradiction.
+\end{proof}
+
+The following lemma is the key step in the proof of Proposition \ref{prop:finite-cover}.
+
+\begin{lem}\label{lem:local-normal}
+Let $Q=\tau+H_E^S\in\mathcal Q(Y)$, put $k=\dim E$, and choose
+$C_Q$ as in \eqref{eq:internal-obstacle}. For every nonempty compact
+$K\subseteq Q\setminus C_Q$, there exists an open neighborhood $U$
+of $K$ in $X_{S,d}$ such that
+$$
+A_E(w-\tau)\in\iota_\infty(\R^{d-k})
+\qquad(w\in U\cap Y).
+$$
+\end{lem}
+
+\begin{proof}
+Write $A=A_E$, $J=J_E$ and $l=d-k$. We argue by contradiction.
+
+\smallskip
+\noindent\textbf{Step 1. Choose local representatives.}
+By Lemma \ref{lem:local-representatives}, near $Q$ the coordinate $A(w-\tau)$ has a unique representative
+$$
+v(w)=\bigl(v_\infty(w),(v_{S_j}(w))_{j=1}^r\bigr)\in\mathcal B_l.
+$$
+It varies continuously and is zero on $Q$. Since $AJ=I_l$, the map
+$$
+x(w)=w-\iota_\infty(Jv_\infty(w))-
+\sum_{j=1}^r\jmath_j(Jv_{S_j}(w))
+$$
+takes values in $Q$ and is the identity there.
+
+If the conclusion fails, choose $w_n\in Y$ approaching $K$ with $A(w_n-\tau)\notin\iota_\infty(\R^l)$. Then $x_n=x(w_n)$ approaches $K$, and every component of $v(w_n)$ tends to zero. At least one finite-block component is nonzero. Passing to a subsequence, fix $i$ with $v_{S_i}(w_n)\ne0$ for every $n$. Choose a compact neighborhood $K_0$ of $K$ relative to $Q$, contained in $Q\setminus C_Q$. Then $x_n\in K_0$ eventually.
+
+\smallskip
+\noindent\textbf{Step 2. Expand the block and recover a fiber.}
+Choose a multiple $M$ of $L$ fixing $\tau$. Apply Proposition \ref{prop:stopping} in $H_E^S\cong X_{S,k}$ to $K_0-\tau$, $C_Q-\tau$, block $i$ and $\Gamma_M$. Its rank condition holds because $r\ge d+1\ge k+2$. After translating back, it gives a compact set $K'\subseteq Q\setminus C_Q$ and constants $R_i,D_i>1$.
+
+Put $F_0=\overline{\mathcal A\setminus Q}$. Since $K'\cap F_0=\varnothing$, choose $\delta>0$ small enough that
+\begin{equation}\label{eq:avoid-fibers}
+a+\jmath_i(Ju)\notin F_0
+\qquad(a\in K',\ \|u\|_{(i)}\le D_i\delta).
+\end{equation}
+The choice is uniform in $a$ by compactness of $K'$ and continuity of the local embedding.
+
+Set $\sigma_n=\|v_{S_i}(w_n)\|_{(i)}$. Then $0<\sigma_n\to0$. For all large $n$, Proposition \ref{prop:stopping} gives $g_n\in\Gamma_M$ with
+$$
+\begin{gathered}
+g_nx_n\in K',\qquad 1\le(g_n)_\infty<R_i,\\
+\delta\le\rho_i(g_n)\sigma_n<D_i\delta,\qquad
+\rho_j(g_n)\le1\quad(j\ne i).
+\end{gathered}
+$$
+Since $(g_n)_\infty<R_i$, the real components of $g_nv(w_n)$ tend to zero. The finite components outside $S_i$ also tend to zero. The $S_i$ components lie in a compact annulus, so along a subsequence
+$$
+g_nx_n\to a\in K',\qquad g_nv_{S_i}(w_n)\to u,\qquad
+\delta\le\|u\|_{(i)}\le D_i\delta.
+$$
+It follows that
+$$
+g_nw_n\longrightarrow y=a+\jmath_i(Ju)\in Y.
+$$
+Now $A(y-\tau)=\jmath_i(u)\ne0$, so $y\notin Q$. Equation~\eqref{eq:avoid-fibers} gives $y\notin F_0$ as well. Hence $y\notin\mathcal A$.
+
+On the other hand, $Ay=A\tau+\jmath_i(u)$ is not torsion: $u\ne0$ and $\jmath_i$ has torsion-free image. Thus $y$ is not torsion. By \eqref{eq:deleted-torsion}, $A\varpi_i(y)$ is torsion. Since $A$ has positive rank, $\varpi_i(y)$ has a nonzero torsion relation. Lemma \ref{lem:original-point} puts $y$ in a positive-dimensional rational torsion coset contained in $Y$, contradicting $y\notin\mathcal A$.
+\end{proof}
+
+\subsection{The finite covering and the orbit closures}
+We now prove Proposition~\ref{prop:finite-cover} and Theorem~\ref{thm:structure}.
+
+\begin{proof}[Proof of Proposition \ref{prop:finite-cover}]
+The case $d=1$ follows from Lemma \ref{lem:circle}. Assume $(H_d)$, fix $r>d$ and $L\ge1$, and proceed in two steps.
+
+\smallskip
+\noindent\textbf{Step 1. Prove density in the absence of torsion relations.}
+Suppose $N(z)=\{0\}$ but $Y=\overline{\Gamma_Lz}\ne X_{S,d}$. Lemma \ref{lem:normal-spanning} gives linearly independent integer rows $m_1,\ldots,m_d$ with
+$$
+m_j\in E_j^\perp,\qquad Q_j=\tau_j+H_{E_j}^S\in\mathcal Q(Y).
+$$
+For each $j$, choose $x_j\in Q_j\setminus C_{Q_j}$ and a neighborhood $U_j$ from Lemma \ref{lem:local-normal}. Since $x_j\in\overline{\Gamma_Lz}$, choose $g_j\in\Gamma_L$ with $g_jz\in U_j$. The row $m_j$ is an integer combination of the basis rows of $A_{E_j}$, so
+$$
+m_j(g_jz-\tau_j)=\iota_\infty(t_j)\qquad(t_j\in\R).
+$$
+Multiplying by $g_j^{-1}$ gives
+\begin{equation}\label{eq:normal-equations}
+m_jz=b_j+\iota_\infty(s_j),\qquad
+b_j=g_j^{-1}m_j\tau_j\text{ torsion},\quad s_j=t_j/(g_j)_\infty.
+\end{equation}
+The multipliers $g_j$ may differ; each equation concerns the same point $z$.
+
+Let $M_0$ be the integer matrix with rows $m_j$. Since $\det M_0\ne0$, solve over $\R$
+$$
+M_0v=(s_1,\ldots,s_d)^{\mathsf T}.
+$$
+Choose $q\ge1$ annihilating every $b_j$. Equation~\eqref{eq:normal-equations} gives $qM_0(z-\iota_\infty(v))=0$. The integer adjugate satisfies $\operatorname{adj}(M_0)M_0=\det(M_0)I$, and hence
+$$
+q\det(M_0)(z-\iota_\infty(v))=0.
+$$
+Thus $z=b+\iota_\infty(v)$ for a torsion point $b$. If $\Env(v)\ne\Q^d$, a nonzero integer row annihilating $v$ would give a torsion relation on $z$. Therefore $\Env(v)=\Q^d$. Proposition \ref{prop:local-saturation} yields
+$$
+X_{S,d}=b+H_{\Env(v)}^S\subseteq Y,
+$$
+a contradiction.
+
+\smallskip
+\noindent\textbf{Step 2. Make the row covering finite.}
+Let $Z\subsetneq X_{S,d}$ be closed and invariant. By Step 1, every $x\in Z$ has a nonzero torsion relation. Multiplying its row by the order of its value gives a nonzero integer row vanishing on $x$. Hence
+$$
+Z\subseteq\bigcup_{0\ne m\in\Z^d}\ker m.
+$$
+Lemma \ref{lem:finiteization} gives the finite covering and completes the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:structure}]
+Induct on $d$, simultaneously for all tuples of pairwise coprime generators and all $L\ge1$. The base case is Lemma \ref{lem:circle}. For $d\ge2$, Proposition \ref{prop:finite-cover} and Lemma \ref{lem:row-kernels} cover a proper closed invariant set $Y$ by finitely many rational torsion hyperplanes $Q_j=\tau_j+H_{E_j}^S$. Choose a multiple $M$ of $L$ fixing all $\tau_j$. Then
+$$
+(Y\cap Q_j)-\tau_j\subseteq H_{E_j}^S\cong X_{S,d-1}
+$$
+is closed and $\Gamma_M$-invariant. If it is proper, the induction hypothesis gives a finite torsion-coset decomposition; if it equals the whole subgroup, it is already one coset. The integer coordinate maps preserve rational subspaces and torsion points. Translate back by $\tau_j$ and take the finite union.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:group-density}]
+If $\overline{\Gamma_Lz}$ is proper, Theorem \ref{thm:structure} puts $z$ in some $\tau+H_E^S$ with $E\ne\Q^d$. For $0\ne m\in E^\perp\cap\Z^d$, we have $mz=m\tau\in\Tor(X_{S,1})$.
+
+Conversely, suppose $qmz=0$ for $q\ge1$ and $m\ne0$. Commutation with scalars gives $m(\Gamma_Lz)\subseteq X_{S,1}[q]$, which is finite by Lemma \ref{lem:torsion}. The homomorphism $m:X_{S,d}\to X_{S,1}$ is onto: one nonzero entry of $m$ suffices, since multiplication by a nonzero integer is onto. A dense orbit would have dense image under $m$, a contradiction.
+\end{proof}
+
+% We present the following corollary, which is a special case of Theorem \ref{thm:structure}. It states that for an orbit closure, through the decomositon of Theorem \ref{thm:structure}, the directions can be made the same. 
+
+% \begin{cor}\label{cor:orbit-formula}
+% Suppose $r>d$ and $L\ge1$. For $z\in X_{S,d}$, put
+% $$
+% E(z)=(\spanQ N(z))^\perp.
+% $$
+% There exists a torsion point $b$ with
+% $z\in b+H_{E(z)}^S$ such that
+% \begin{equation}\label{eq:group-orbit}
+% \overline{\Gamma_Lz}
+% =\bigcup_{g\in\Gamma_L}(gb+H_{E(z)}^S).
+% \end{equation}
+% The union consists of finitely many cosets of the same direction.
+% \end{cor}
+
+% \begin{proof}
+% By Lemma \ref{lem:torsion-splitting}, write $Uz=(\theta,\eta)\in X_{S,d-e}\times X_{S,e}$ with $\theta$ torsion and $N(\eta)=\{0\}$. Put $b=U^{-1}(\theta,0)$. Then
+% $$
+% H_{E(z)}^S=U^{-1}(\{0\}\times X_{S,e}),\qquad z\in b+H_{E(z)}^S.
+% $$
+% The right-hand side of \eqref{eq:group-orbit} is closed and contains $\Gamma_Lz$: it is a finite union because $b$ has finite orbit.
+
+% Choose a multiple $M$ of $L$ fixing $\theta$. Corollary \ref{cor:group-density} in dimension $e$ gives $\overline{\Gamma_M\eta}=X_{S,e}$; for $e=0$, use the one-point convention. Thus
+% $$
+% \overline{\Gamma_Mz}=b+H_{E(z)}^S.
+% $$
+% Apply every $g\in\Gamma_L$ to this inclusion in $\overline{\Gamma_Lz}$. This supplies all cosets on the right of \eqref{eq:group-orbit} and proves the other inclusion.
+% \end{proof}
+
+Finally, we prove Theorem~\ref{thm:main}~\textup{(i)} to conclude this section.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}~\textup{(i)}]
+Let $x\in\T^d$ be totally irrational, and choose a lift $\widetilde x\in X_{S,d}$. For $N\ge0$, set
+$$
+Y_N=\overline{\{a_1^{n_1}\cdots a_r^{n_r}\widetilde x:
+n_i\ge N\text{ for all }i\}},
+\qquad Z=\bigcap_{N\ge0}Y_N.
+$$
+The sets $Y_N$ are nonempty compact and decreasing. Moreover,
+$$
+a_iY_N\subseteq Y_N,
+\qquad a_i^{-1}Y_{N+1}\subseteq Y_N.
+$$
+Taking the intersection gives $a_iZ=Z$ for every $i$.
+Thus $Z$ is a nonempty closed $\Gamma_1$-invariant set.
+
+If $Z\ne X_{S,d}$, Proposition~\ref{prop:finite-cover} gives nonzero integer rows $m_1,\ldots,m_h$ such that $Z\subseteq\bigcup_{j=1}^h\ker(m_j:X_{S,d}\to X_{S,1})$. Let $n_j$ be the normalization of $m_j$ given by Lemma \ref{lem:normalization} and $f(y)=\min_j\|n_jy\|_\T$ on $\T^d$. The function $f\circ\pi_0$ vanishes on $Z$. Decreasing compactness and continuity give
+\begin{equation}\label{eq:vanishing-tail}
+\sup_{w\in Y_N}f(\pi_0w)\longrightarrow0\qquad(N\to\infty).
+\end{equation}
+
+Choose $N$ for which the supremum in \eqref{eq:vanishing-tail} is less than the constant $\eta$ in Lemma~\ref{lem:escape} with $L=1$, and take an actual orbit point $w=a_1^{n_1}\cdots a_r^{n_r}\widetilde x$ with every $n_i\ge N$. Its torus projection remains totally irrational, so $f(\pi_0w)>0$. Lemma~\ref{lem:escape} supplies $D\in\Gamma_1^+$ with $f(\pi_0(Dw))\ge\eta$. All exponents have only increased, so $Dw\in Y_N$, contradicting
+our choice of $N$.
+
+Therefore $Z=X_{S,d}$ and every $Y_N=X_{S,d}$. Projecting by $\pi_0$ proves part~\textup{(i)}.
+\end{proof}
+
+
+\section{Counterexamples at the critical dimension}\label{sec:sharpness}
+In this section, we prove the following theorem. It gives the counterexample in Theorem \ref{thm:main} when $r=d\ge2$.
+
+\begin{thm}\label{thm:critical}
+Let $r\ge2$, and let $b_1,\ldots,b_r\ge2$ be pairwise coprime integers.
+There exists a totally irrational point $z\in\T^r$ whose orbit closure
+$$
+\overline{\{b_1^{n_1}\cdots b_r^{n_r}z:n_1,\ldots,n_r\ge0\}}
+$$
+is nowhere dense in $\T^r$.
+\end{thm}
+
+\subsection{Integer rows and rational points}
+Let $b_1,\ldots,b_r\ge2$ be pairwise coprime integers, $\ell_i$ be the $i$th coordinate row on $\R^r$, for $1\le i\le r$, and put
+$$
+\ell_0=-\sum_{i=1}^r\ell_i,\qquad
+f(y)=\min_{0\le j\le r}\|\ell_jy\|_\T\quad(y\in\T^r).
+$$
+Every $r$ of these rows form a unimodular matrix. We assign $r$ rows to the generators and leave one row unused. Denote the assigned rows by $m_1,\ldots,m_r$ and the unused row by $c$. Then $c=-\sum_i m_i$. We first record the following observation.
+
+\begin{lem}\label{lem:exchange-directions}
+Let $m_1,\ldots,m_r$ be distinct rows from
+$\ell_0,\ldots,\ell_r$, and let $c$ be the unused row.
+For each $1\le i\le r$ there is a unique $v\in\Z^r$ such that
+\begin{equation}\label{eq:replace-vec}
+m_iv=1,\quad m_jv=0\quad(j\ne i),
+\quad cv=-1,\quad\|v\|_\infty=1,
+\quad |\ell_jv|\le1\quad(0\le j\le r).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Let $M$ have rows $m_1,\ldots,m_r$. Since $M$ is unimodular, the unique solution is $v=M^{-1}e_i\in\Z^r$. By $c=-\sum_jm_j$, we have $cv=-1$. If $c=\ell_0$ and $m_i=\ell_k$, then $v=e_k$. If $c=\ell_k$ with $k\ge1$, then
+$$
+v=-e_k\quad\text{when }m_i=\ell_0,\qquad
+v=e_j-e_k\quad\text{when }m_i=\ell_j,
+$$
+where $j\ne k$ in the second case. Thus $\|v\|_\infty=1$ and $|\ell_jv|\le1$ for every fixed row $\ell_j$.
+
+\end{proof}
+
+\subsection{A congruence lemma}
+We need the following congruence lemma. Put
+$$
+S_i=\{p\text{ prime}:p\mid b_i\},\qquad S=\bigcup_iS_i,\qquad
+P_i=\prod_{p\in S_i}p,\qquad P=\prod_{p\in S}p.
+$$
+
+\begin{lem}\label{lem:bounded-residue}
+There is an integer $C\ge1$, depending only on
+$b_1,\ldots,b_r$, with the following property.
+Let $e\ge1$ satisfy $\gcd(e,P)=1$, and put $a_j=b_j^e$.
+Fix an index $i$, positive integers $A_j$ for $j\ne i$, and
+$$
+H=\prod_{j\ne i}a_j^{A_j}.
+$$
+For every integer $U$ coprime to $H$, there exists an integer
+$1\le\sigma\le C$, with $\gcd(\sigma,P)=1$, for which
+\begin{equation}\label{eq:bounded-residue}
+a_i^MU\equiv\sigma\pmod H
+\end{equation}
+has arbitrarily large positive integer solutions $M$.
+In particular, $C$ is independent of $e$, $U$, and the exponents $A_j$.
+\end{lem}
+
+\begin{proof}
+Choose a positive even integer $h$ divisible by $p-1$ for every $p\in S$. For $p\in S\setminus S_i$, put
+$$
+t_{i,p}=v_p(b_i^h-1),\qquad
+D_i=\prod_{p\in S\setminus S_i}p^{t_{i,p}},\qquad
+C=\max_i P_iD_i.
+$$
+The numbers $t_{i,p}$, $D_i$ and $C$ depend only on $b_1,\ldots,b_r$. We have $t_{i,p}\ge1$, and $t_{i,2}\ge2$ when $2\in S\setminus S_i$. Since $p\nmid e$, it follows from Lemma \ref{lem:unit-powers} that
+$$
+v_p((b_i^{he})^k-1)=t_{i,p}+v_p(k)\qquad(k\ge1).
+$$
+Consequently, modulo $p^N$, the subgroup generated by $b_i^{he}$ is
+$$
+\{u\in(\Z/p^N\Z)^\times:u\equiv1\pmod{p^{\min(t_{i,p},N)}}\},
+$$
+and has order $p^{\max(N-t_{i,p},0)}$.
+
+Since $\gcd(D_i,P_i)=1$, choose by the Chinese remainder theorem
+$$
+\sigma\equiv U\pmod{D_i},\qquad \sigma\equiv1\pmod{P_i},\qquad
+1\le\sigma\le P_iD_i\le C.
+$$
+For $p\in S\setminus S_i$, we have $p\mid H$, and hence $p\nmid U$. The first congruence gives $p\nmid\sigma$. The second congruence gives the same conclusion for $p\in S_i$. Thus $\gcd(\sigma,P)=1$.
+
+For $p\mid H$, put $N_p=v_p(H)$. Since $\sigma U^{-1}\equiv1\pmod{p^{\min(t_{i,p},N_p)}}$, the residue $\sigma U^{-1}$ belongs to the subgroup above. Therefore
+$$
+(b_i^{he})^kU\equiv\sigma\pmod{p^{N_p}}
+$$
+holds for one residue class of $k$ modulo $p^{\max(N_p-t_{i,p},0)}$. These moduli are pairwise coprime. By the Chinese remainder theorem, there are arbitrarily large positive integers $k$ satisfying all these congruences. Taking $M=hk$, we obtain \eqref{eq:bounded-residue}.
+\end{proof}
+
+\subsection{Exchanging an assigned row}
+Fix for now an exponent $e$ as in Lemma~\ref{lem:bounded-residue} and let $a_i=b_i^e$. Put
+$$
+B=\prod_{i=1}^ra_i,\qquad D(n)=\prod_{i=1}^ra_i^{n_i}\quad(n\in\N_0^r),
+\qquad \Phi(y)=\sup_{n\in\N_0^r}f(D(n)y).
+$$
+A rational vector $z\in\Q^r$ is also regarded as its class in $\T^r$. Suppose that distinct rows $m_1,\ldots,m_r$ have been chosen from $\ell_0,\ldots,\ell_r$, and that a rational point $z$ satisfies
+\begin{equation}\label{eq:assigned-values}
+m_iz\equiv\frac{X_i}{a_i^{A_i}}\pmod1,\qquad
+A_i\ge1,\quad X_i\in\Z,\quad\gcd(X_i,b_i)=1.
+\end{equation}
+Set
+$$
+Q=\prod_i a_i^{A_i},\ 
+A=(A_1,\ldots,A_r)\in\N^r,\ 
+\mathcal I(A)=\{n\in\Z^r:0\le n_i<A_i\text{ for every }i\}.
+$$
+Since $Qm_iz\in\Z$ for each $i$ and the matrix with rows $m_1,\ldots,m_r$ is unimodular, we have $Qz\in\Z^r$. If $n\in\N_0^r\setminus\mathcal I(A)$, then $n_i\ge A_i$ for some $i$, and hence $m_iD(n)z\in\Z$. It follows that
+\begin{equation}\label{eq:finite-box}
+\Phi(z)=\max_{n\in\mathcal I(A)}f(D(n)z).
+\end{equation}
+
+We fix the $C$ in Lemma~\ref{lem:bounded-residue} for $b_1,\ldots,b_r$. The next lemma allows us to replace one assigned row by the unused row while keeping all other assigned values unchanged.
+
+\begin{lem}\label{lem:exchange}
+Let $z\in\Q^r$ satisfy \eqref{eq:assigned-values}, and let $c$ be the unused
+row. Fix $1\le i\le r$. There are arbitrarily large integers $M>A_i$ for which one can replace $m_i$ by $c$ and $A_i$ by $M$, leaving all other assigned rows and exponents unchanged, and obtain a new rational point $z'$ satisfying
+\eqref{eq:assigned-values} for the new assignments.
+
+More precisely, put $Q'=a_i^M\prod_{j\ne i}a_j^{A_j}$, and let
+$v\in\Z^r$ satisfy \eqref{eq:replace-vec}.
+One can choose
+\begin{equation}\label{eq:displacement}
+z'-z=-\frac{\sigma}{Q'}v,\qquad 1\le\sigma\le C.
+\end{equation}
+Furthermore,
+\begin{equation}\label{eq:exchange-estimate}
+\Phi(z')\le\max\left\{\frac CB,\ \Phi(z)+\frac{CQ}{BQ'}\right\}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+
+\smallskip
+\noindent\textbf{Step 1. Change the prescribed value.}
+Put
+$$
+H=\prod_{j\ne i}a_j^{A_j},\qquad
+U=\sum_{j\ne i}X_j\frac{H}{a_j^{A_j}}.
+$$
+For $p\mid H$, there is a unique $j\ne i$ with $p\mid a_j$. All other terms in $U$ are divisible by $p$. Since $\gcd(X_j,b_j)=1$, the $j$th term is not divisible by $p$. Thus $\gcd(U,H)=1$. Apply Lemma \ref{lem:bounded-residue} to choose $\sigma$ and $M>A_i$ such that $a_i^MU\equiv\sigma\pmod H$.
+
+Take $v$ from Lemma \ref{lem:exchange-directions} which satisfies \eqref{eq:replace-vec}, put $Q'=a_i^MH$, and define $z'=z-\sigma v/Q'$. Then $m_jz'=m_jz$ for $j\ne i$. Since $cv=-1$ and $c=-\sum_jm_j$,
+$$
+cz'\equiv-\frac{X_i}{a_i^{A_i}}-\frac UH+\frac{\sigma}{a_i^MH}
+=\frac{X_i'}{a_i^M}\pmod1,
+$$
+where
+$$
+X_i'=-X_i a_i^{M-A_i}-\frac{a_i^MU-\sigma}{H}\in\Z.
+$$
+For $p\mid b_i$, the denominator $H$ is invertible modulo $p$, and $M>A_i$ gives
+$$
+X_i'\equiv\sigma H^{-1}\not\equiv0\pmod p.
+$$
+Hence $\gcd(X_i',b_i)=1$, and the new assigned values satisfy \eqref{eq:assigned-values}.
+
+\smallskip
+\noindent\textbf{Step 2. Control the enlarged box.}
+Let $\mathcal I'$ be obtained from $\mathcal I(A)$ by replacing $A_i$ with $M$. By the new assigned values, $f(D(n)z')=0$ for $n\notin\mathcal I'$. For $n\in\mathcal I'\setminus\mathcal I(A)$, we have $n_i\ge A_i$, and hence $m_iD(n)z\in\Z$. Since $m_i$ is one of the rows defining $f$ and $D(n)\le Q'/B$, we obtain
+$$
+f(D(n)z')\le\|m_iD(n)z'\|_\T
+\le\frac{\sigma D(n)}{Q'}\le\frac CB.
+$$
+For $n\in\mathcal I(A)$, choose a row $\ell_j$ such that $f(D(n)z)=\|\ell_jD(n)z\|_\T$. By $|\ell_jv|\le1$ and $D(n)\le Q/B$, we have
+$$
+f(D(n)z')\le \|\ell_jD(n)z\|_\T+\frac{\sigma D(n)}{Q'}
+\le\Phi(z)+\frac{CQ}{BQ'}.
+$$
+Combining these inequalities with \eqref{eq:finite-box}, applied to the new data, we obtain \eqref{eq:exchange-estimate}.
+\end{proof}
+
+\subsection{The limiting point}
+
+\begin{proof}[Proof of Theorem \ref{thm:critical}]
+We divide the proof into four steps.
+
+\smallskip
+\noindent\textbf{Step 1. Construct the approximations.}
+Take $C$ from Lemma \ref{lem:bounded-residue} and put $\eta=1/(4(r+1))$. Choose $e\ge1$ coprime to $P$ so large that, for $a_i=b_i^e$ and $B=\prod_i a_i$,
+$$
+\frac1{\max_i a_i}<\eta,\qquad \frac CB<\eta,\qquad \frac1{2B^2}<\eta.
+$$
+
+Start with $z_0=(a_1^{-1},\ldots,a_r^{-1})$, $m_i=\ell_i$, $A_i=1$, and $X_i=1$. Then $Q_0=B$ and \eqref{eq:finite-box} gives
+$$
+\Phi(z_0)=f(z_0)\le1/\max_i a_i<\eta.
+$$
+Apply Lemma \ref{lem:exchange} successively in the order $i=1,\ldots,r,1,\ldots,r,\ldots$. At each stage, we can choose the new denominator so that
+\begin{equation}\label{eq:growth}
+Q_{j+1}>4CQ_j^2,
+\end{equation}
+where $Q_j$ is the product of the current denominators. The points satisfy
+$$
+Q_jz_j\in\Z^r,\qquad
+z_{j+1}-z_j=-\frac{\sigma_{j+1}}{Q_{j+1}}v_{j+1},\qquad
+1\le\sigma_{j+1}\le C,\quad\|v_{j+1}\|_\infty=1.
+$$
+Since $Q_{j+1}>2Q_j$, the series $\sum_j\|z_{j+1}-z_j\|_\infty$ converges. Thus $z_j$ converges to some $z\in\R^r$. Moreover,
+\begin{equation}\label{eq:approximation}
+\|z-z_j\|_\infty\le C\sum_{k>j}\frac1{Q_k}
+\le\frac{2C}{Q_{j+1}}=o(Q_j^{-1}).
+\end{equation}
+
+\smallskip
+\noindent\textbf{Step 2. Total irrationality.}
+In any complete round of $r$ updates, write $w_1,\ldots,w_r$ for the assigned rows at the beginning of that round, and $v_1',\ldots,v_r'$ for its successive displacement directions. At the $i$th update, the rows assigned to indices $i,i+1,\ldots,r$ have not yet changed. Therefore
+$$
+w_i v_i'=1,\qquad w_jv_i'=0\quad(j>i).
+$$
+The matrix $(w_jv_i')_{r\times r}$ is upper triangular with diagonal entries one. Consequently $v_1',\ldots,v_r'$ are linearly independent. This holds in every round.
+
+Suppose that an integer row $u\in\Z^r$ satisfies $uz=\alpha/\beta$ for integers $\alpha$ and $\beta\ge1$. Since $uz_j\in Q_j^{-1}\Z$, either $uz_j=uz$ or
+$$
+|uz_j-uz|\ge\frac1{\beta Q_j}.
+$$
+By \eqref{eq:approximation}, $|u(z_j-z)|\le\|u\|_1\|z_j-z\|_\infty=o(Q_j^{-1})$, so the latter alternative is impossible for all sufficiently large $j$. Hence $uz_j=uz$ eventually. Then $u(z_{j+1}-z_j)=0$. Since $\sigma_{j+1}\ne0$, we have $uv_{j+1}=0$ for all sufficiently large $j$. The directions in a complete round span $\Q^r$, forcing $u=0$. This proves that the image of $z$ in $\T^r$ is totally irrational.
+
+\smallskip
+\noindent\textbf{Step 3. Keep the orbit in a proper closed set.}
+By \eqref{eq:exchange-estimate}, \eqref{eq:growth} and $C/B<\eta$,
+$$
+\begin{aligned}
+\Phi(z_j)&\le\eta+\sum_{k<j}\frac{CQ_k}{BQ_{k+1}}\\
+&<\eta+\frac1{4B}\sum_{k\ge0}\frac1{Q_k}
+\le\eta+\frac1{2B^2}<2\eta.
+\end{aligned}
+$$
+For every fixed $n\in\N_0^r$, by continuity, we have $f(D(n)z)=\lim_jf(D(n)z_j)\le2\eta$. Hence
+$$
+K=\overline{\{D(n)z:n\in\N_0^r\}}
+\subseteq\{y\in\T^r:f(y)\le2\eta\}.
+$$
+Let $y_*=(1/(r+1),\ldots,1/(r+1))$. Then $\|\ell_jy_*\|_\T=1/(r+1)=4\eta$ for $0\le j\le r$. Thus $y_*\notin K$, and hence $K\ne\T^r$.
+
+Now we show that $K$ is nowhere dense. Otherwise, since $K$ is closed, it contains the image modulo $\Z^r$ of an open box $I_1\times\cdots\times I_r$. Choose $q$ such that $a_1^q|I_j|>1$ for every $j$. Since $a_1K\subseteq K$, we have
+$$
+\T^r=a_1^q\bigl((I_1\times\cdots\times I_r)\bmod\Z^r\bigr)
+\subseteq a_1^qK\subseteq K,
+$$
+a contradiction. Thus $K$ is nowhere dense.
+
+\smallskip
+\noindent\textbf{Step 4. Return to the prescribed generators.}
+For a positive integer $D$, the set $DK$ is compact and
+$$
+T_D^{-1}(DK)=\bigcup_{\tau\in\ker T_D}(K+\tau).
+$$
+The right-hand side is a finite union of nowhere dense closed sets. If $DK$ contained a nonempty open set, its inverse image under the continuous surjection $T_D$ would be nonempty and open, a contradiction. Hence $DK$ is nowhere dense.
+
+Writing each exponent as $n_i=eq_i+s_i$, with $q_i\ge0$ and $0\le s_i<e$, gives
+$$
+\overline{\{b_1^{n_1}\cdots b_r^{n_r}z:n_i\ge0\}}
+=\bigcup_{0\le s_i<e}b_1^{s_1}\cdots b_r^{s_r}K.
+$$
+Each set in this finite union is closed and nowhere dense. This proves the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}~\textup{(ii)}]
+It suffices to prove the case $d=r$. For $r\ge2$, apply Theorem~\ref{thm:critical}. For $r=1$, put $a=a_1$ and take
+$$
+x=\sum_{k=1}^{\infty}a^{-2^k}\in\T.
+$$
+Its base-$a$ expansion is not eventually periodic, so $x$ is irrational. Every shifted expansion has digits in $\{0,1\}$ and has no consecutive ones. Hence
+$$
+\{a^nx\}\le\sum_{j=0}^{\infty}a^{-(2j+1)}
+=\frac a{a^2-1}<1\qquad(n\ge0),
+$$
+where $\{\cdot\}$ denotes the representative in $[0,1)$. Thus the orbit closure $K$ is proper. If $K$ contained an interval $I$ of positive length, then $a^nI=\T$ for all sufficiently large $n$, contradicting $a^nK\subseteq K$. Therefore $K$ is nowhere dense.
+\end{proof}
+
+\appendix
+\section{Elementary properties of solenoids}\label{app:coordinates}
+We prove the elementary solenoid properties used in Sections~\ref{sec:prelim} and~\ref{sec:structure}.
+
+\subsection{Local coordinates and duality}\label{app:local}
+Every nonzero $x\in\Q_p$ has a unique expansion
+$$
+x=\sum_{j=j_0}^\infty b_jp^j,\qquad
+b_j\in\{0,\ldots,p-1\},\quad b_{j_0}\ne0.
+$$
+The negative-power part is $\{x\}_p\in\Z[p^{-1}]\cap[0,1)$, and the remaining part belongs to $\Z_p$. Since $\Z[p^{-1}]\cap\Z_p=\Z$,
+$$
+\{x+y\}_p-\{x\}_p-\{y\}_p\in\Z.
+$$
+Thus fractional parts are additive modulo integers. The character $x\mapsto\exp(2\pi i\{x\}_p)$ is constant on cosets of $\Z_p$, hence continuous.
+
+For $n\ge1$, reduction modulo $p^n$ gives
+$$
+\Z_p=\bigcup_{b=0}^{p^n-1}(b+p^n\Z_p),\qquad
+\Z_p/p^n\Z_p\cong\Z/p^n\Z.
+$$
+It follows that $\Z_p$ is totally bounded. Since $\Z_p$ is complete, it is compact. Every bounded subset of $\Q_p^d$ is contained in $p^{-N}\Z_p^d$ for some $N$. Thus every closed bounded subset of $\Q_p^d$ is compact.
+
+\begin{proof}[Proof of Lemma \ref{lem:coordinates}]
+\noindent\textbf{Step 1. The lattice and the compact quotient.}
+If $c\in R_S$ and $c\in\Z_p$ for every $p\in S$, then the reduced denominator of $c$ has no prime divisors. Hence
+$$
+R_S\cap\bigcap_{p\in S}\Z_p=\Z.
+$$
+Therefore $\Delta R_S^d$ meets $(-1,1)^d\times\prod_{p\in S}\Z_p^d$ only at zero, so it is discrete. To show that it is closed, let $(w_n)$ be a convergent sequence in $\Delta R_S^d$. For all sufficiently large $m,n$, the difference $w_m-w_n$ belongs to this neighborhood, and hence equals zero. Thus $(w_n)$ is eventually constant, and its limit belongs to $\Delta R_S^d$.
+
+For $v\in\mathbb A_S^d$, put
+$$
+b=\sum_{p\in S}\{v_p\}_p,\qquad
+c=b+\lfloor v_\infty-b\rfloor\in R_S^d,
+$$
+where the floor is coordinatewise. At a prime $p$, all terms $\{v_q\}_q$ with $q\ne p$ are $p$-integral. Subtracting $\Delta b$ makes every finite component integral; subtracting the remaining integer vector puts the real component in $[0,1)^d$. Thus
+$$
+v-\Delta c\in[0,1)^d\times\prod_{p\in S}\Z_p^d.
+$$
+The compact set $[0,1]^d\times\prod_{p\in S}\Z_p^d$ maps onto the quotient. Since the lattice is closed, the quotient is Hausdorff, and hence is a compact abelian group.
+
+\smallskip
+\noindent\textbf{Step 2. The characters separate points.}
+For $q\in R_S$, we have $q-\sum_{p\in S}\{q\}_p\in R_S\cap\bigcap_{p\in S}\Z_p=\Z$. Since fractional parts are additive modulo integers, \eqref{eq:characters} is unchanged by adding $\Delta c$ for $c\in R_S^d$. Thus \eqref{eq:characters} defines a homomorphism on $X_{S,d}$. It is continuous, since each local term is continuous.
+
+Choose a representative $v$ with $v_\infty\in[0,1)^d$ and $v_p\in\Z_p^d$ for every $p\in S$. Suppose $\chi_\xi([v])=1$ for every $\xi\in R_S^d$. Taking $\xi=e_j^{\mathsf T}$, we obtain $v_{\infty,j}=0$. For $p\in S$ and $n\ge1$, the character for $p^{-n}e_j^{\mathsf T}$ then gives
+$$
+\exp(-2\pi i\{p^{-n}v_{p,j}\}_p)=1.
+$$
+Since the fractional part belongs to $[0,1)$, it is zero. Hence $v_{p,j}\in p^n\Z_p$ for every $n$, which implies $v_{p,j}=0$. Thus the characters separate points. Distinct rows give distinct characters because their restrictions to the real factor are $v\mapsto\exp(2\pi i\xi v)$.
+
+\smallskip
+\noindent\textbf{Step 3. Identify the dual and prove connectedness.}
+The pairing defines a continuous injection $\Phi:X_{S,d}\to\widehat{R_S^d}$. Its image is compact and hence closed. Suppose that the image is proper. By character separation on the compact quotient, there is a nontrivial character of $\widehat{R_S^d}$ which is trivial on the image. By Pontryagin duality, it is evaluation at some $0\ne\xi\in R_S^d$. Then $\chi_\xi$ is trivial on $X_{S,d}$, contradicting Step 2. Thus $\Phi$ is an isomorphism of topological groups and $\widehat{X_{S,d}}=R_S^d$. The latter group is countable, so its dual is a closed subspace of a countable product of circles and is metrizable.
+
+Character separation on the quotient by a closed subgroup gives
+$$
+\overline H=\bigcap_{\xi\in H^\perp}\ker\chi_\xi.
+$$
+If $\exp(2\pi i\xi v)=1$ for every $v\in\R^d$, then $\xi=0$. Thus the image of $\R^d$ has trivial annihilator, and hence is dense in $X_{S,d}$. Since this image is connected, $X_{S,d}$ is connected.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:local-representatives}]
+The local maps are continuous homomorphisms by definition. If $n\iota_\nu(w)=0$ for $n\ne0$, the vector with component $nw$ at $\nu$ and zero elsewhere is $\Delta c$ for some $c\in R_S^d$. The zero components outside $\nu$ give $c=0$, and hence $w=0$. For $\jmath_i$, the same argument applies using its zero real component. Taking $n=1$ proves injectivity. Taking arbitrary $n\ne0$ proves that the image is torsion-free.
+
+If $v,w\in\mathcal B_d$ represent the same point, $v-w=\Delta c$ for some $c\in R_S^d$ where $c\in R_S\cap \bigcap_{p\in S}\Z_p=\Z^d$, then $\|c\|_\infty<2/3$. gives $c=0$. The quotient map is open, since the inverse image of the image of an open set is the union of its lattice translates. Therefore its restriction to the open set $\mathcal B_d$ is a continuous open bijection onto an open neighborhood of zero.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:torus-coordinates}]
+By \eqref{eq:characters}, the dual of the inclusion $\Z^d\hookrightarrow R_S^d$ gives the torus projection $\pi_0$. It is onto because $\pi_0\iota_\infty(t)=t+\Z^d$. The identity
+$$
+\exp(2\pi i\,m\pi_0z)=\chi_m(z)\qquad(m\in\Z^d)
+$$
+also shows that $\pi_0$ commutes with integer matrices.
+
+Fix $M\ge1$. The relation $R_S^d=\bigcup_{j\ge0}B^{-Mj}\Z^d$ gives the coordinate system, and $B^M\pi_{j+1}^{(M)}=\pi_j^{(M)}$. Conversely, for a compatible sequence $(x_j)$ define a character on $R_S^d$ by
+$$
+\Psi(B^{-Mj}m)=\exp(2\pi i\,mx_j).
+$$
+If $B^{-Mi}m=B^{-Mj}n$ with $i\le j$, then $n=B^{M(j-i)}m$ and $nx_j=mx_i$ in $\T$, proving that the definition is independent of the representation. Placing two arguments at a common depth proves the homomorphism property. Duality supplies a unique $z\in X_{S,d}$ with these evaluations, whose inverse-limit coordinates are $(x_j)$. The resulting continuous bijection is a homeomorphism by compactness.
+
+The bonding relations express any finite collection of coordinate conditions at its largest depth. Thus cylinders form a basis and the coordinates separate points. A compact set projecting onto every coordinate meets every nonempty cylinder. It is therefore both dense and closed, and equals $X_{S,d}$.
+\end{proof}
+
+\subsection{Rational subgroups}\label{app:integer}
+
+\begin{proof}[Proof of Lemma \ref{lem:rational-coordinates}]
+The lattice $E^\perp\cap\Z^d$ is saturated and has rank $d-k$: clear denominators in a rational basis of $E^\perp$. Extending its chosen basis to the rows of $U_E$, with these rows last, gives $U_EE=\Q^k\times\{0\}$. Every integer row in $E^\perp$ is an integer combination of the rows of $A_E$. Hence
+$$
+H_E^S=\ker A_E=U_E^{-1}(X_{S,k}\times\{0\}).
+$$
+Both $U_E$ and its inverse act on the solenoid. Thus this is an isomorphism with $X_{S,k}$.
+
+By definition, $A_E=(0\ I_{d-k})U_E$ and $J_E=U_E^{-1}(0\ I_{d-k})^{\mathsf T}$, so $A_EJ_E=I_{d-k}$. Therefore $A_E$ is onto and induces a continuous bijection
+$$
+X_{S,d}/H_E^S\longrightarrow X_{S,d-k}.
+$$
+By compactness, this map is a homeomorphism. The matrices depend only on $E$. Their actions commute with scalar multiplication and the local embeddings for every prime set.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:rational-identities}]
+Clear the $S$-denominators in a row $\xi\in R_S^d\cap E^\perp$ by a power of $B$. This gives
+$$
+R_S^d\cap E^\perp=\sum_{m\text{ a row of }A_E}R_Sm.
+$$
+The identity $\chi_t(mz)=\chi_{tm}(z)$ shows that this module annihilates $H_E^S$. Conversely, a character trivial on $H_E^S$ is trivial on $\iota_\infty(E\otimes_\Q\R)$. Its real linear form must be zero on that subspace, so $\xi E=0$. Thus
+$$
+(H_E^S)^\perp=R_S^d\cap E^\perp.
+$$
+The real subgroup has the same annihilator, so Lemma \ref{lem:coordinates} gives $\overline{\iota_\infty(E\otimes_\Q\R)}=H_E^S$. This also proves connectedness.
+
+The sum $H_E^S+H_F^S$ is compact. Its annihilator is
+$$
+R_S^d\cap E^\perp\cap F^\perp=R_S^d\cap(E+F)^\perp,
+$$
+so character separation gives $H_E^S+H_F^S=H_{E+F}^S$. Scalar automorphisms commute with the defining row equations and therefore preserve each rational subgroup in both directions.
+
+\end{proof}
+
+\subsection{Torsion and row kernels}\label{app:torsion}
+
+\begin{proof}[Proof of Lemma \ref{lem:torsion}]
+For $n\ne0$, the inclusion $n\Delta R_S^d\subseteq\Delta R_S^d$ makes multiplication by $n$ well defined. The representative $v/n$ maps to $[v]$, proving surjectivity. The relation $n[v]=0$ means $nv=\Delta c$ for some $c\in R_S^d$. Hence the $n$-torsion points are $[\Delta(c/n)]$, with two such points equal exactly when the numerators differ by $nR_S^d$. This proves $X_{S,d}[n]\cong R_S^d/nR_S^d$.
+
+Write $|n|=n_Sn_0$, where the prime factors of $n_S$ lie in $S$ and $\gcd(n_0,B)=1$. Since $n_S$ is a unit of $R_S$, $nR_S=n_0R_S$. The map
+$$
+R_S\longrightarrow\Z/n_0\Z,\qquad A/B^j\longmapsto A(B^j)^{-1}\pmod{n_0}
+$$
+is well defined by cross-multiplication, is onto, and has kernel $n_0R_S$. This proves \eqref{eq:torsion}.
+
+The calculation above shows that every torsion point is of the form $[\Delta q]$ with $q\in\Q^d$. Conversely, multiplying such a point by a common denominator of the coordinates of $q$ gives zero. For $p\in S$, \eqref{eq:torsion} gives $X_{S,d}[p]=\{0\}$. A torsion point of order divisible by $p$ would produce a nonzero $p$-torsion point, so every torsion order is coprime to $B$. Each $X_{S,d}[n]$ is finite; their countable union is $\Tor(X_{S,d})$.
+
+For a finite set of torsion points, let $q$ be the least common multiple of their orders. If $q=1$, any multiple $M$ of $L$ works. Otherwise choose $M$ divisible by $L$ and by the orders of all $a_i$ in $(\Z/q\Z)^\times$. Then $a_i^M\equiv1\pmod q$, so each $a_i^M$ and its inverse fix every given point. Thus $\Gamma_M$ fixes them all.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:torsion-splitting}]
+Since the torsion points form a subgroup, $N(z)$ is a subgroup of $\Z^d$. If $qm\in N(z)$ with $q\ne0$ and $m\in \Z^d$, then $nqmz=0$ for some $n\ge1$. Thus $mz$ is torsion, and hence $m\in N(z)$. It follows that $N(z)$ is saturated. Extend its basis to the rows of $U\in\operatorname{GL}_d(\Z)$, placing that basis first, as in Subsection \ref{app:integer}.
+
+The first $d-e$ coordinates of $Uz$ are torsion and form a torsion vector $\theta\in X_{S,d-e}$. Write the remaining coordinates as $\eta\in X_{S,e}$. By the choice of $U$,
+$$
+N(Uz)=N(z)U^{-1}=\Z^{d-e}\times\{0\}^e.
+$$
+A torsion relation $\ell\eta$ would put $(0,\ell)$ in this lattice, forcing $\ell=0$. Thus $N(\eta)=\{0\}$. The convention $X_{S,0}=\{0\}$ also covers $e=0$ and $e=d$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:row-kernels}]
+Write $m=nm_0$, where $n\ge1$ and $m_0$ is primitive. Choose a column $j\in\Z^k$ with $m_0j=1$. Since $mx=0$ exactly when $m_0x\in X_{S,1}[n]$,
+$$
+\ker m=\bigcup_{\theta\in X_{S,1}[n]}m_0^{-1}(\theta)
+=\bigcup_{\theta\in X_{S,1}[n]}(j\theta+\ker m_0).
+$$
+If $cm_0$ is an integer row for $c\in\Q$, then $c=(cm_0)j\in\Z$. Hence $m_0$ is a basis of $(\ker_\Q m_0)^\perp\cap\Z^k$, and
+$$
+\ker m_0=H_{\ker_\Q m_0}^S.
+$$
+Each $j\theta$ is torsion, and $X_{S,1}[n]$ is finite by Lemma \ref{lem:torsion}. This gives the finite union of rational torsion hyperplanes.
+
+A proper closed subgroup of a connected group has empty interior. Indeed, a subgroup with nonempty interior is open, and its complement is a union of open cosets, contradicting connectedness. After translations and finite unions, $C$ is again nowhere dense and closed. Moreover, $m(gx)=g(mx)$ and $g$ is invertible on $X_{S,1}$ for $g\in\Gamma_L$. Thus each row kernel, and hence $C$, is $\Gamma_L$-invariant.
+
+For a proper rational torsion coset $\tau+H_E^S$, choose $0\ne m\in E^\perp\cap\Z^k$ and $n\ge1$ with $nm\tau=0$. Then the nonzero row $nm$ vanishes throughout the coset.
+\end{proof}
+
+\subsection{Block gauges and the product bound}\label{app:blocks}
+
+\begin{proof}[Proof of Lemma \ref{lem:block-metrics}]
+The factorization of $a_i$ gives $\sum_{p\in S_i}\omega_{i,p}=1$. At each prime the absolute value is ultrametric, so
+$$
+\|v+w\|_{(i)}\le\max\{\|v\|_{(i)},\|w\|_{(i)}\}.
+$$
+It is clear that the gauge is zero only at zero. Taking positive powers of the local norms does not change the topology. A closed ball of radius $R\ge0$ is
+$$
+\prod_{p\in S_i}\{v_p:\|v_p\|_p\le R^{\omega_{i,p}}\},
+$$
+a finite product of compact sets. If $|\lambda_j|_p\le1$ at every prime of the block, multiplication by $\lambda_j$ does not increase any term in the maximum. The ultrametric inequality then proves the finite-sum estimate.
+
+For $g=\prod_j a_j^{Ln_j}$ and $p\in S_i$, coprimality gives
+$$
+|g|_p=p^{-Ln_iv_p(a_i)},\qquad
+|g|_p^{1/\omega_{i,p}}=a_i^{-Ln_i}=\rho_i(g).
+$$
+Taking the maximum over $p\in S_i$ gives the first identity in \eqref{eq:block-scaling}. The second follows from
+$$
+g_\infty\prod_{j=1}^r\rho_j(g)
+=\left(\prod_{j=1}^ra_j^{Ln_j}\right)
+ \left(\prod_{j=1}^ra_j^{-Ln_j}\right)=1.
+$$
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:block-product}]
+The weighted geometric mean is bounded by the maximum, so
+$$
+\prod_{p\in S_i}|c|_p
+=\prod_{p\in S_i}\bigl(|c|_p^{1/\omega_{i,p}}\bigr)^{\omega_{i,p}}
+\le\|c\|_{(i)}.
+$$
+Write $Q_0c=A/\prod_{p\in S}p^{n_p}$ with $0\ne A\in\Z$ and $n_p\ge0$. Since $|Q_0|_p=1$ for $p\in S$,
+$$
+|c|_\infty\prod_{p\in S}|c|_p
+=\frac{|A|}{Q_0}\prod_{p\in S}p^{-v_p(A)}\ge Q_0^{-1}.
+$$
+Combining the two inequalities above, we obtain \eqref{eq:block-product}.
+\end{proof}
+
+\subsection{Powers of local units}
+The unit group of $\Z_p$ is $\Z_p^\times=\{u\in\Q_p:|u|_p=1\}$. For $N,t\ge1$, set
+$$
+U_p(N,t)=\{w\in(\Z/p^N\Z)^\times:
+w\equiv1\pmod{p^{\min(t,N)}}\}.
+$$
+Then $U_p(N,t)$ has $p^{\max(N-t,0)}$ elements. We will use the following lemma.
+
+\begin{lem}\label{lem:unit-powers}
+Let $u\in\Z_p^\times$ and $t=v_p(u-1)<\infty$.
+Assume $t\ge1$ if $p$ is odd, and $t\ge2$ if $p=2$. Then
+\begin{equation}\label{eq:valuation-lift}
+v_p(u^n-1)=t+v_p(n)\qquad(n\ge1).
+\end{equation}
+For every $N\ge1$,
+\begin{equation}\label{eq:finite-units}
+\langle u\bmod p^N\rangle=U_p(N,t).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+If $p\nmid n$, then $1+u+\cdots+u^{n-1}\equiv n\pmod p$ is a unit, so factoring $u^n-1$ gives valuation $t$.
+
+Write $u=1+p^tc$ with $c\in\Z_p^\times$. For odd $p$, the linear term in the binomial expansion of $u^p-1$ has valuation $t+1$. Every term of degree $2\le j<p$ has valuation at least $1+jt>t+1$, and the last has valuation $pt>t+1$. For $p=2$,
+$$
+u^2-1=2^{t+1}c+2^{2t}c^2,
+$$
+and $2t>t+1$ by $t\ge2$. Thus taking a $p$th power increases the valuation by exactly one. Write $n=p^sm$ with $p\nmid m$, apply the first observation to $u^m-1$, and then take $p$th powers $s$ times. This proves \eqref{eq:valuation-lift}.
+
+Modulo $p^N$, all powers of $u$ lie in $U_p(N,t)$, and
+$$
+u^n\equiv1\pmod{p^N}\quad\Longleftrightarrow\quad
+p^{\max(N-t,0)}\mid n.
+$$
+Their subgroup therefore has the same order as $U_p(N,t)$, proving \eqref{eq:finite-units}.
+\end{proof}
+
+\begin{cor}\label{cor:independent-units}
+Let $P_0$ be a finite set of primes and let $h>1$ be an integer
+with $h\equiv1\pmod p$ for all $p\in P_0$, and
+$h\equiv1\pmod4$ if $2\in P_0$. Put $t_p=v_p(h-1)$. Then
+$$
+\overline{\{(h^n)_{p\in P_0}:n\in\Z\}}=\prod_{p\in P_0}(1+p^{t_p}\Z_p).
+$$
+\end{cor}
+
+\begin{proof}
+For each $p\in P_0$, fix $w_p\in1+p^{t_p}\Z_p$ and an integer $N_p\ge1$. Lemma~\ref{lem:unit-powers} shows that
+$$
+h^n\equiv w_p\pmod{p^{N_p}}
+$$
+has a solution, and its solutions form one residue class modulo $p^{\max(N_p-t_p,0)}$. These moduli are pairwise coprime after the trivial moduli are omitted. The Chinese remainder theorem therefore gives a common nonnegative integer $n$. Since the $w_p$ and $N_p$ were arbitrary, the nonnegative powers of $h$ are dense in the stated product.
+
+Conversely, $h\in1+p^{t_p}\Z_p$ and
+$$
+h^{-1}-1=-\frac{h-1}{h}\in p^{t_p}\Z_p,
+$$
+since $h\in\Z_p^\times$. Thus every integer power belongs to the closed subgroup $1+p^{t_p}\Z_p$ at each prime. This proves the equality.
+\end{proof}
+
+\subsection{Deleting a prime block}\label{app:deletion}
+
+\begin{proof}[Proof of Lemma \ref{lem:block-deletion}]
+Fix $i$, set $T=S\setminus S_i$ and $R_T=\Z[(\prod_{j\ne i}a_j)^{-1}]$. The map $\varpi_i$ is the dual of the inclusion $R_T^d\hookrightarrow R_S^d$.
+
+\smallskip
+\noindent\textbf{Step 1. Describe the map and its kernel.}
+For $v\in\mathbb A_S^d$, put $b_i=\sum_{p\in S_i}\{v_p\}_p$. Subtracting $\Delta b_i$ makes every component at $S_i$ integral. A character row in $R_T^d$ is integral at those primes, so the deleted places contribute zero fractional part. Thus
+$$
+\varpi_i([v])=[(v_\infty-b_i,(v_p-b_i)_{p\in T})]\in X_{T,d}.
+$$
+Two representatives whose $S_i$ components are integral differ diagonally by some
+$$
+c\in R_S^d\cap\prod_{p\in S_i}\Z_p^d=R_T^d.
+$$
+Their remaining coordinates therefore give the same target class. Appending zero coordinates at $S_i$ to a target representative proves surjectivity. The character restriction also commutes with integer matrices and $\Gamma_{-i,L}$, since their dual actions preserve $R_T^d$.
+
+An integral vector supported on $S_i$ maps to zero. Conversely, for a point in the kernel, the remaining components of an adjusted representative equal $\Delta c$ for some $c\in R_T^d$. Subtracting this vector leaves only integral components on $S_i$. This proves
+$$
+\ker\varpi_i=\jmath_i\left(\prod_{p\in S_i}\Z_p^d\right).
+$$
+The integer matrix $U_E$ identifies $H_E^S$ and $H_E^T$ with the same coordinate subgroups. The coordinatewise surjectivity just proved then gives $\varpi_i(H_E^S)=H_E^T$, completing \eqref{eq:deletion}.
+
+\smallskip
+\noindent\textbf{Step 2. Recover the inverse limit and the torsion assertion.}
+We have $R_S^d=\bigcup_{n\ge0}a_i^{-n}R_T^d$. Given $x_n\in X_{T,d}$ with $a_ix_{n+1}=x_n$, define
+$$
+\Psi(a_i^{-n}\xi)=\chi_\xi(x_n)\qquad(\xi\in R_T^d).
+$$
+If $a_i^{-m}\xi=a_i^{-n}\eta$ and $m\le n$, then $\eta=a_i^{n-m}\xi$, and
+$$
+\chi_\eta(x_n)=\chi_\xi(a_i^{n-m}x_n)=\chi_\xi(x_m).
+$$
+Thus $\Psi$ is well defined and a homomorphism by passing to a common depth. Duality gives a unique point $z\in X_{S,d}$ with evaluations $\Psi$, and its coordinates satisfy $\varpi_i(a_i^{-n}z)=x_n$. The continuous bijection with the inverse limit is a homeomorphism by compactness. The bonding relations move finitely many coordinate conditions to the deepest one, so the coordinates separate points and their cylinders form a basis. This proves \eqref{eq:deletion-limit}.
+
+Finally, for $v\in V_i^{(d)}$, choose $N$ with $a_i^Nv_p\in\Z_p^d$ for every $p\in S_i$. The kernel formula gives $a_i^N\varpi_i\jmath_i(v)=0$, which is \eqref{eq:deleted-torsion}.
+\end{proof}
+
+
+\section*{Declaration of AI use}
+
+The main mathematical ideas and overall proof strategy
+of this work were developed by the authors.
+During the preparation of this paper, the authors
+used ChatGPT (GPT-6) to check mathematical arguments
+and to assist with certain technical steps in the
+proofs of Proposition~\ref{prop:stopping} and
+Lemma~\ref{lem:exchange}.
+The authors independently verified all AI-assisted
+arguments and incorporated them into their own proofs.
+The entire manuscript was written by the authors
+themselves, without AI-generated text.
+The authors take full responsibility for all
+mathematical arguments, references, and conclusions
+presented in this paper.
+
+\begin{thebibliography}{99}
+
+\bibitem{ABK}
+M. Abramoff, D. Berend and G. Kolesnik, Density modulo 1 and Hardy fields,
+Israel J. Math. 267 (2025), no. 1, 171--203.
+
+\bibitem{Berend83}
+D. Berend, Multi-invariant sets on tori,
+Trans. Amer. Math. Soc. 280 (1983), no. 2, 509--532.
+
+\bibitem{Berend84}
+D. Berend, Multi-invariant sets on compact abelian groups,
+Trans. Amer. Math. Soc. 286 (1984), no. 2, 505--535.
+
+\bibitem{BerendMinimal}
+D. Berend, Minimal sets on tori,
+Ergodic Theory Dynam. Systems 4 (1984), no. 4, 499--507.
+
+\bibitem{Boshernitzan}
+M. D. Boshernitzan, Elementary proof of Furstenberg's Diophantine result,
+Proc. Amer. Math. Soc. 122 (1994), no. 1, 67--70.
+
+\bibitem{BLMV}
+J. Bourgain, E. Lindenstrauss, P. Michel and A. Venkatesh,
+Some effective results for $\times a\times b$,
+Ergodic Theory Dynam. Systems 29 (2009), no. 6,
+1705--1722.
+
+\bibitem{EL}
+M. Einsiedler and E. Lindenstrauss, Rigidity properties for commuting
+automorphisms on tori and solenoids, Ergodic Theory Dynam. Systems
+42 (2022), no. 2, 691--736.
+
+\bibitem{FHR}
+D.-J. Feng, W. Huang and H. Rao,
+Affine embeddings and intersections of Cantor sets,
+J. Math. Pures Appl. (9) 102 (2014), no. 6, 1062--1079.
+
+\bibitem{FHK}
+N. Frantzikinakis, B. Host and B. Kra,
+Bohr recurrence and density of non-lacunary semigroups of $\N$,
+Proc. Amer. Math. Soc. 153 (2025), no. 1, 181--192.
+
+\bibitem{Furstenberg}
+H. Furstenberg, Disjointness in ergodic theory, minimal sets,
+and a problem in Diophantine approximation,
+Math. Systems Theory 1 (1967), 1--49.
+
+\bibitem{FurstenbergCantor}
+H. Furstenberg, Intersections of Cantor sets and transversality of semigroups,
+in Problems in Analysis (Sympos. Salomon Bochner, Princeton Univ.,
+Princeton, NJ, 1969), Princeton Univ. Press, Princeton, NJ,
+1970, 41--59.
+
+\bibitem{Gouvea}
+F. Q. Gouv\^ea, $p$-adic Numbers: An Introduction,
+3rd ed., Universitext, Springer, Cham, 2020.
+
+\bibitem{HS}
+M. Hochman and P. Shmerkin, Local entropy averages and projections
+of fractal measures, Ann. of Math. (2) 175 (2012), no. 3, 1001--1059.
+
+\bibitem{Host}
+B. Host, Nombres normaux, entropie, translations,
+Israel J. Math. 91 (1995), no. 1--3, 419--428.
+
+\bibitem{Host2000}
+B. Host, Some results of uniform distribution in the multidimensional torus,
+Ergodic Theory Dynam. Systems 20 (2000), no. 2, 439--452.
+
+\bibitem{Johnson}
+A. S. A. Johnson,
+Measures on the circle invariant under multiplication by a
+nonlacunary subsemigroup of the integers,
+Israel J. Math. 77 (1992), no. 1--2, 211--240.
+
+\bibitem{KS}
+A. Katok and R. J. Spatzier, Invariant measures for higher-rank
+hyperbolic abelian actions, Ergodic Theory Dynam. Systems
+16 (1996), no. 4, 751--778.
+
+\bibitem{KSCorrections}
+A. Katok and R. J. Spatzier, Corrections to ``Invariant measures for
+higher-rank hyperbolic abelian actions'', Ergodic Theory Dynam. Systems
+18 (1998), no. 2, 503--507.
+
+\bibitem{Katz}
+A. Katz, Generalizations of Furstenberg's Diophantine result,
+Ergodic Theory Dynam. Systems 38 (2018), no. 3, 1012--1024.
+
+\bibitem{Kra}
+B. Kra, A generalization of Furstenberg's Diophantine theorem,
+Proc. Amer. Math. Soc. 127 (1999), no. 7, 1951--1956.
+
+\bibitem{LindenstraussOWR}
+E. Lindenstrauss, Around Furstenberg's $\times2\times3$ theorem,
+in Diophantische Approximationen, Oberwolfach Rep.
+13 (2016), no. 2, 1127--1128;
+
+
+\bibitem{LW}
+E. Lindenstrauss and Z. Wang, Topological self-joinings of
+Cartan actions by toral automorphisms,
+Duke Math. J. 161 (2012), no. 7, 1305--1350.
+
+\bibitem{Lyons}
+R. Lyons, On measures simultaneously 2- and 3-invariant,
+Israel J. Math. 61 (1988), no. 2, 219--224.
+
+\bibitem{Maucourant}
+F. Maucourant, A nonhomogeneous orbit closure of a diagonal
+subgroup, Ann. of Math. (2) 171 (2010), no. 1, 557--570.
+
+\bibitem{MP}
+D. Meiri and Y. Peres, Bi-invariant sets and measures have integer
+Hausdorff dimension, Ergodic Theory Dynam. Systems 19
+(1999), no. 2, 523--534.
+
+\bibitem{Morris}
+S. A. Morris, Pontryagin Duality and the Structure of Locally
+Compact Abelian Groups, London Mathematical Society Lecture Note
+Series, vol. 29, Cambridge University Press, Cambridge, 1977.
+
+\bibitem{Parry}
+W. Parry, Squaring and cubing the circle---Rudolph's theorem,
+in Ergodic Theory and $\Z^d$ Actions,
+M. Pollicott and K. Schmidt (eds.), London Math. Soc. Lecture Note Ser.,
+vol. 228, Cambridge University Press, Cambridge, 1996, 177--184.
+
+\bibitem{Rudolph}
+D. J. Rudolph,
+$\times2$ and $\times3$ invariant measures and entropy,
+Ergodic Theory Dynam. Systems 10 (1990), no. 2,
+395--406.
+
+\bibitem{Schmidt}
+K. Schmidt, Dynamical Systems of Algebraic Origin,
+Progress in Mathematics, vol. 128, Birkh\"auser, Basel, 1995.
+
+\bibitem{Shmerkin}
+P. Shmerkin, On Furstenberg's intersection conjecture,
+self-similar measures, and the $L^q$ norms of convolutions,
+Ann. of Math. (2) 189 (2019), no. 2, 319--391.
+
+\bibitem{Wu}
+M. Wu, A proof of Furstenberg's conjecture on the intersections of
+$\times p$- and $\times q$-invariant sets,
+Ann. of Math. (2) 189 (2019), no. 3, 707--751.
+
+\bibitem{Yu}
+H. Yu, Times two, three, five orbits on $\T^2$,
+Adv. Math. 399 (2022), Paper No. 108289, 17 pp.
+
+\end{thebibliography}
+
+\end{document}
